@@ -1,0 +1,20 @@
+{
+  "squarepoint": {
+    "name": "Squarepoint Capital",
+    "short": "Squarepoint",
+    "aliases": ["Squarepoint"],
+    "about": "Quant hedge fund. Its OAs mix algorithm problems with fintech flavoured parsing tasks (FIX messages, VWAP)."
+  },
+  "inmobi": {
+    "name": "InMobi",
+    "short": "InMobi",
+    "aliases": ["InMobi"],
+    "about": "Ad-tech company. The IIT (BHU) assessment ran on DoSelect with full stdin/stdout programs."
+  },
+  "american-express": {
+    "name": "American Express",
+    "short": "Amex",
+    "aliases": ["Amex", "AmEx"],
+    "about": "Data Science & Analytics OAs are mostly MCQs (Python, pandas, SQL, ML, aptitude) plus one SQL question."
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "id": "amex-2026-07-14",
+  "title": "Amex OA · 14 Jul 2026",
+  "description": "A 31-question set tagged SDE but full of data-science questions: Python, SQL and databases, ML and statistics, and quantitative aptitude.",
+  "companies": ["american-express"],
+  "source": "OAHelper: \"Amex_14july\" (14 Jul 2026)",
+  "added": "2026-10-29",
+  "timeLimitMin": 35,
+  "marking": { "correct": 1, "wrong": 0 },
+  "notes": "Only the correct answers were in the crib sheet; the other options are reconstructed distractors. Two keys were marked uncertain in the source (the GBM and family-relation questions) and are flagged here too.",
+  "questions": [
+    {
+      "id": "py-iterator", "type": "single", "topic": "python", "difficulty": "easy",
+      "prompt": "A custom iterator `NumberSeries(start=1, step=2, limit=9)` yields values from `start` in steps of `step`, and raises `StopIteration` once the current value is greater than `limit`. What does looping over it print?",
+      "options": ["1 3 5 7 9", "1 3 5 7", "3 5 7 9", "1 3 5 7 9 11"], "answer": 0,
+      "explanation": "9 is not greater than 9, so it is printed; the next value, 11, stops the iteration.", "optionsReconstructed": true
+    },
+    {
+      "id": "py-mro", "type": "single", "topic": "python", "difficulty": "medium",
+      "prompt": "What does this print?\n\n```python\nclass V:\n    def process(self): return \"Processed by V\"\nclass X(V):\n    def process(self): return \"Processed by X\"\nclass Y(V):\n    def process(self): return \"Processed by Y\"\nclass Z(X, Y):\n    def process(self): return super().process()\nclass W(Z, Y):\n    pass\n\nprint(W().process())\n```",
+      "options": ["Processed by X", "Processed by Y", "Processed by Z", "Processed by V"], "answer": 0,
+      "explanation": "W's MRO is W → Z → X → Y → V. `super()` inside Z means the next class in that MRO after Z, which is X.",
+      "optionsReconstructed": true, "promptReconstructed": true
+    },
+    {
+      "id": "py-mutable-default", "type": "single", "topic": "python", "difficulty": "easy",
+      "prompt": "Why should you avoid writing `def f(x=[]):`?",
+      "options": [
+        "Default arguments cannot be lists",
+        "The list is created once, when the function is defined, so every call shares it",
+        "It makes every call noticeably slower",
+        "Python silently converts x to a tuple"
+      ],
+      "answer": 1,
+      "explanation": "Defaults are evaluated once. Use `x=None`, then `if x is None: x = []`.", "optionsReconstructed": true
+    },
+    {
+      "id": "pytest-collect", "type": "single", "topic": "python", "difficulty": "easy",
+      "prompt": "Which function name does pytest collect as a test automatically?",
+      "options": ["`test_add`", "`add_test`", "`check_add`", "`_test_add`"], "answer": 0,
+      "explanation": "pytest collects functions whose names start with `test` (in files named `test_*.py` or `*_test.py`).", "optionsReconstructed": true
+    },
+    {
+      "id": "mssql-transaction", "type": "single", "topic": "sql", "difficulty": "easy",
+      "prompt": "Which of these is a valid transaction mode in Microsoft SQL Server?",
+      "options": ["Implicit Transaction", "Auto Transaction", "Deferred Commit Transaction", "Lazy Transaction"], "answer": 0,
+      "explanation": "SQL Server's modes are autocommit, explicit, implicit and batch-scoped transactions. \"Auto Transaction\" is a distractor.", "optionsReconstructed": true
+    },
+    {
+      "id": "sql-begin-transaction", "type": "single", "topic": "sql", "difficulty": "easy",
+      "prompt": "Several updates on the `Orders` table must succeed or fail together. What starts that unit of work?",
+      "options": ["`BEGIN TRANSACTION`", "`SAVEPOINT ALL`", "`LOCK TABLE Orders`", "`SET AUTOCOMMIT ON`"], "answer": 0,
+      "explanation": "`BEGIN TRANSACTION` … `COMMIT` / `ROLLBACK`: the atomicity in ACID.", "optionsReconstructed": true
+    },
+    {
+      "id": "sql-primary-key", "type": "single", "topic": "sql", "difficulty": "easy",
+      "prompt": "In a `Books` table every book has a unique ISBN. Which primary key fits?",
+      "options": ["`PRIMARY KEY (ISBN)`", "`FOREIGN KEY (ISBN)`", "`UNIQUE (Title)`", "`PRIMARY KEY (Title, Author)`"], "answer": 0,
+      "explanation": "ISBN is a natural unique key. FOREIGN KEY is for references to another table.", "optionsReconstructed": true
+    },
+    {
+      "id": "db-quorum", "type": "single", "topic": "databases", "difficulty": "medium",
+      "prompt": "A multi-region SQL database needs strong consistency and high availability. Which approach, with its mitigation, fits?",
+      "options": [
+        "Quorum reads and writes, with read repair",
+        "Asynchronous replication with last-write-wins",
+        "CRDTs for every table",
+        "Single-leader writes with eventually consistent read replicas"
+      ],
+      "answer": 0,
+      "explanation": "With R + W > N the read and write sets always overlap, giving strong consistency while tolerating some failed replicas. CRDTs and async replication only give eventual consistency.", "optionsReconstructed": true
+    },
+    {
+      "id": "ml-gbm-shift", "type": "single", "topic": "machine-learning", "difficulty": "medium",
+      "prompt": "A gradient boosting model (100 trees, learning rate 0.1, max depth 3) struggles during sudden market shifts. Which change helps most?",
+      "options": ["Increase `max_depth` from 3 to 5", "Lower the learning rate to 0.01", "Raise `min_samples_split`", "Cut the number of trees to 50"], "answer": 0,
+      "explanation": "Deeper trees capture the more complex interactions of volatile periods. Lowering the learning rate or raising min_samples_split makes the model less adaptive. The source marks this key as \"likely\".",
+      "optionsReconstructed": true, "uncertain": true
+    },
+    {
+      "id": "ml-knn-highdim", "type": "single", "topic": "machine-learning", "difficulty": "easy",
+      "prompt": "KNN on thousands of high-dimensional review vectors performs poorly. What is the best fix?",
+      "options": ["Dimensionality reduction (for example PCA)", "Increase k to 100", "Switch to Manhattan distance", "Add more features"], "answer": 0,
+      "explanation": "The curse of dimensionality: in high dimensions all distances look alike, so reduce dimensions first.", "optionsReconstructed": true
+    },
+    {
+      "id": "stats-heavy-tails", "type": "single", "topic": "statistics", "difficulty": "medium",
+      "prompt": "A Bayesian regression on skewed, heavy-tailed returns models the tails poorly. What change helps most?",
+      "options": [
+        "Use a heavier-tailed prior or likelihood, such as a Student-t",
+        "Fit a quantile regression at 0.5",
+        "Add more predictors",
+        "Use a Gaussian prior with a smaller variance"
+      ],
+      "answer": 0,
+      "explanation": "Heavy tails need a heavy-tailed distribution. Quantile 0.5 only gives the median, and more predictors do not fix the tails.", "optionsReconstructed": true
+    },
+    {
+      "id": "lp-feed-mix", "type": "single", "topic": "optimisation", "difficulty": "medium",
+      "prompt": "Feed A provides 36 units of X, 3 of Y and 20 of Z per bag at cost 20; feed B provides 6 of X, 12 of Y and 10 of Z at cost 40. The diet needs at least 108 X, 36 Y and 100 Z. With `a` and `b` bags, which formulation is correct?",
+      "options": [
+        "Minimise 20a + 40b subject to 36a + 6b ≥ 108, 3a + 12b ≥ 36, 20a + 10b ≥ 100, a, b ≥ 0",
+        "Maximise 20a + 40b subject to 36a + 6b ≥ 108, 3a + 12b ≥ 36, 20a + 10b ≥ 100, a, b ≥ 0",
+        "Minimise 20a + 40b subject to 36a + 6b ≤ 108, 3a + 12b ≤ 36, 20a + 10b ≤ 100, a, b ≥ 0",
+        "Minimise 108a + 36b + 100c subject to 36a + 3b + 20c ≥ 20, 6a + 12b + 10c ≥ 40"
+      ],
+      "answer": 0,
+      "explanation": "\"At least\" means ≥, cost means minimise, and the cost vector goes in the objective.", "optionsReconstructed": true
+    },
+    {
+      "id": "calc-lnx-over-x", "type": "single", "topic": "calculus", "difficulty": "easy",
+      "prompt": "Where does f(x) = ln x / x reach its maximum for x > 1?",
+      "options": ["x = e", "x = 1", "x = e²", "x = √e"], "answer": 0,
+      "explanation": "f′(x) = (1 − ln x) / x² = 0 gives ln x = 1, so x = e.", "optionsReconstructed": true
+    },
+    {
+      "id": "stats-normal-68", "type": "single", "topic": "statistics", "difficulty": "easy",
+      "prompt": "Battery life is normally distributed with mean 15 h and standard deviation 4 h. What share of batteries last between 11 and 19 hours?",
+      "options": ["68%", "95%", "50%", "99.7%"], "answer": 0,
+      "explanation": "11 to 19 is μ ± 1σ, which covers about 68%. (±2σ is 95%, ±3σ is 99.7%.)", "optionsReconstructed": true
+    },
+    {
+      "id": "prob-weighted-die", "type": "single", "topic": "probability", "difficulty": "medium",
+      "prompt": "A die is weighted so that P(i) is proportional to i for i = 1, …, 6. What is E[X]?",
+      "options": ["13/3", "7/2", "4", "91/36"], "answer": 0,
+      "explanation": "E[X] = Σ i² / Σ i = 91 / 21 = 13/3.", "optionsReconstructed": true
+    },
+    {
+      "id": "runners-second-meeting", "type": "single", "topic": "quant", "difficulty": "hard",
+      "prompt": "X and Y are 0.5 km apart. Two runners start at the same time from X (36 km/h) and from Y (54 km/h) towards each other, and each turns back on reaching the far end. How far from X is their second meeting?",
+      "options": ["0.4 km", "0.1 km", "0.3 km", "0.2 km"], "answer": 0,
+      "explanation": "Before the nth meeting they cover (2n − 1)·D together = 1.5 km. The X runner covers 36/90 of it = 0.6 km: all 0.5 km to Y, then 0.1 km back, so 0.4 km from X.", "optionsReconstructed": true
+    },
+    {
+      "id": "die-product-12", "type": "single", "topic": "probability", "difficulty": "hard",
+      "prompt": "An 11-sided die shows 1 to 11. It is rolled repeatedly and the running product is tracked. What is the probability that the product first becomes divisible by 12 on the third roll?",
+      "options": ["252/1331", "187/1331", "439/1331", "1/12"], "answer": 0,
+      "explanation": "P(divisible by roll 3) − P(divisible by roll 2) = 439/1331 − 187/1331 = 252/1331.", "optionsReconstructed": true
+    },
+    {
+      "id": "calendar-seven-years", "type": "single", "topic": "quant", "difficulty": "medium",
+      "prompt": "A date in April falls on a Thursday this year and fell on a Tuesday last year. Which weekday will it be 7 years from now?",
+      "options": ["Friday", "Thursday", "Saturday", "Wednesday"], "answer": 0,
+      "explanation": "A two-day shift means this year is a leap year. The next 7 years contain one leap year, so 7 + 1 = 8 odd days, a shift of +1: Friday.", "optionsReconstructed": true
+    },
+    {
+      "id": "laps-lcm", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "Two runners take 20 minutes and 25 minutes per lap. If they start together, when are they next at the start together?",
+      "options": ["After 100 minutes", "After 45 minutes", "After 50 minutes", "After 500 minutes"], "answer": 0,
+      "explanation": "LCM(20, 25) = 100.", "optionsReconstructed": true
+    },
+    {
+      "id": "mean-after-leaving", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "500 people have a mean age of 35. A group of 100 people with mean age 25 leaves. What is the new mean age?",
+      "options": ["37.5", "36", "37", "40"], "answer": 0,
+      "explanation": "(17500 − 2500) / 400 = 37.5.", "optionsReconstructed": true
+    },
+    {
+      "id": "mean-after-joining", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "600 people have a mean age of 40. A group of 150 people with mean age 30 joins. What is the new mean age?",
+      "options": ["38", "35", "36", "39"], "answer": 0,
+      "explanation": "(24000 + 4500) / 750 = 38.", "optionsReconstructed": true
+    },
+    {
+      "id": "ratio-flowers", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "Daisies, lilies and tulips are in the ratio 6 : 3 : 2, and there are 144 more daisies than tulips. How many tulips are there?",
+      "options": ["72", "36", "108", "48"], "answer": 0,
+      "explanation": "6x − 2x = 4x = 144, so x = 36 and tulips = 2x = 72.", "optionsReconstructed": true
+    },
+    {
+      "id": "election-kidnap", "type": "single", "topic": "quant", "difficulty": "hard",
+      "prompt": "In an election with 4800 voters and two candidates, A would have won a fair vote. Instead one-third of A's voters are kidnapped and do not vote, and some of A's other voters defect to B, exactly doubling B's votes. A then loses by half the margin by which A would have won. What are the final votes?",
+      "options": ["A 1200, B 2400", "A 2400, B 1200", "A 1600, B 2400", "A 1200, B 3600"], "answer": 0,
+      "explanation": "With fair votes a and b (a + b = 4800): the defectors number b, so A ends with 2a/3 − b and B with 2b. Then 2b − (2a/3 − b) = (a − b)/2 gives a = 3b, so a = 3600 and b = 1200. Final: A = 2400 − 1200 = 1200, B = 2400.",
+      "optionsReconstructed": true, "promptReconstructed": true
+    },
+    {
+      "id": "ages-ratio", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "Two ages are in the ratio 3 : 5 and add up to 64. What will the ratio be after 8 years?",
+      "options": ["2 : 3", "3 : 5", "4 : 7", "5 : 7"], "answer": 0,
+      "explanation": "The ages are 24 and 40; in 8 years they are 32 and 48, which is 2 : 3.", "optionsReconstructed": true
+    },
+    {
+      "id": "average-speed", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "A car goes 150 km at 50 km/h and returns at 75 km/h. What is its average speed for the round trip?",
+      "options": ["60 km/h", "62.5 km/h", "65 km/h", "55 km/h"], "answer": 0,
+      "explanation": "For equal distances the average is 2ab / (a + b) = 2·50·75 / 125 = 60.", "optionsReconstructed": true
+    },
+    {
+      "id": "same-cost-plus-minus", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "Two articles cost $500 each. One is sold at a 20% profit and the other at a 20% loss. What is the overall result?",
+      "options": ["No gain, no loss", "4% loss", "4% gain", "2% loss"], "answer": 0,
+      "explanation": "Same cost price with ±x% gives zero overall. (Same selling price with ±x% would give a loss of x²/100 %.)", "optionsReconstructed": true
+    },
+    {
+      "id": "work-together", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "A can finish a job in 15 days and B in 20 days. They work together for 5 days, then B leaves. How many more days does A need?",
+      "options": ["6.25", "5", "7", "8.75"], "answer": 0,
+      "explanation": "In 5 days they finish 5 · 7/60 = 7/12. The remaining 5/12 takes A 5/12 × 15 = 6.25 days.", "optionsReconstructed": true
+    },
+    {
+      "id": "half-loss-half-profit", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "Goods worth $4000 are split in half: one half is sold at a 10% loss and the other at a 15% profit. What is the overall result?",
+      "options": ["2.5% gain", "5% gain", "2.5% loss", "No gain, no loss"], "answer": 0,
+      "explanation": "Equal halves, so the overall percentage is the average: (−10 + 15) / 2 = 2.5% gain.", "optionsReconstructed": true
+    },
+    {
+      "id": "man-days", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "12 workers working 7 hours a day finish a job in 15 days. How many days do 18 workers working 10 hours a day need for the same job?",
+      "options": ["7", "8", "10", "6"], "answer": 0,
+      "explanation": "M₁D₁H₁ = M₂D₂H₂: 12 · 15 · 7 = 1260 = 18 · D · 10, so D = 7.", "optionsReconstructed": true
+    },
+    {
+      "id": "boat-round-trip", "type": "single", "topic": "quant", "difficulty": "easy",
+      "prompt": "A boat travels upstream at 5 km/h and downstream at 10 km/h. A round trip takes 6 hours. How far is it one way?",
+      "options": ["20 km", "15 km", "25 km", "30 km"], "answer": 0,
+      "explanation": "d/5 + d/10 = 6 gives 3d/10 = 6, so d = 20.", "optionsReconstructed": true
+    },
+    {
+      "id": "family-relation", "type": "single", "topic": "reasoning", "difficulty": "easy",
+      "prompt": "M is N's grandfather, O is M's only son, and P is O's daughter. How is N related to P?",
+      "options": ["Sibling", "Cousin", "Uncle or aunt", "Cannot be determined"], "answer": 0,
+      "explanation": "The intended key is sibling (N is O's child). Strictly, N could also be a cousin through a daughter of M, so \"cannot be determined\" is arguable.",
+      "optionsReconstructed": true, "uncertain": true
+    }
+  ]
+}

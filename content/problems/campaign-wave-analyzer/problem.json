@@ -1,0 +1,23 @@
+{
+  "id": "campaign-wave-analyzer",
+  "title": "Campaign Wave Analyzer",
+  "number": 9,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming", "arrays"],
+  "companies": ["inmobi"],
+  "source": "InMobi OA, IIT (BHU) on DoSelect · Question 2",
+  "added": "2026-10-29",
+  "limits": { "timeMs": 1000, "memoryMB": 256 },
+  "checker": { "type": "tokens" },
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "hints": [
+    "This is a maximum-subarray-sum problem with a shape rule: the chosen days go up, then down, then up, each part with at least one step. The answer can be negative.",
+    "Track three values for each day: the best sum of a partial wave ending exactly there while still in the first rise, in the fall, or in the second rise.",
+    "A rising step extends the first rise (or starts one at the previous day) and extends the second rise (or begins it from the fall). A falling step extends the fall (or begins it from the first rise). Equal neighbours break every phase."
+  ],
+  "notes": [
+    "The statement does not say what to print when no wave exists (for example a strictly increasing array). Every test here contains at least one wave."
+  ]
+}

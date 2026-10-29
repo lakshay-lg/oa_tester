@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Example 1",
+      "input": { "threadSize": [3, 1, 4, 5, 5, 2] },
+      "output": 3,
+      "explanation": "At most two specials. Add 2 to index 2 and 1 to index 4, giving [3, 1, 6, 5, 6, 2]."
+    },
+    {
+      "id": "ex2",
+      "kind": "example",
+      "title": "Example 2 (Sample 0)",
+      "input": { "threadSize": [3, 2, 1, 2, 3] },
+      "output": 4,
+      "explanation": "n is odd, so peaks are forced at indices 1 and 3; each needs +2."
+    },
+    {
+      "id": "n3",
+      "kind": "edge",
+      "title": "n = 3, already special",
+      "input": { "threadSize": [1, 5, 1] },
+      "output": 0
+    },
+    {
+      "id": "n3-raise",
+      "kind": "edge",
+      "title": "n = 3, needs a raise",
+      "input": { "threadSize": [5, 1, 5] },
+      "output": 5
+    },
+    {
+      "id": "n4",
+      "kind": "edge",
+      "title": "n = 4: one peak, two choices",
+      "input": { "threadSize": [1, 1, 9, 1] },
+      "output": 0
+    },
+    {
+      "id": "flat",
+      "kind": "edge",
+      "title": "All equal",
+      "input": { "threadSize": [7, 7, 7, 7, 7, 7, 7, 7] },
+      "note": "equal neighbours are not special",
+      "output": 3
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Values at 10⁹",
+      "input": { "threadSize": [1000000000, 1, 1000000000, 1, 1000000000, 1] },
+      "note": "costs pass 32 bits",
+      "output": 0
+    },
+    {
+      "id": "even-switch",
+      "kind": "edge",
+      "title": "Even n, switch in the middle",
+      "input": { "threadSize": [1, 9, 1, 1, 1, 1, 9, 1] },
+      "output": 1
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 3, "maxV": 8 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "expected": [11, 11, 2, 7, 0, 7, 9, 2, 10, 7, 4, 7]
+    },
+    {
+      "id": "random-wide",
+      "kind": "random",
+      "title": "Random small, values up to 10⁹",
+      "generator": "random",
+      "params": { "n": 11, "nMin": 3, "maxV": 1000000000 },
+      "seeds": [1, 2, 3, 4],
+      "expected": [401505879, 0, 170957449, 418530074]
+    },
+    {
+      "id": "random-medium",
+      "kind": "random",
+      "title": "Random n = 5000",
+      "brute": false,
+      "generator": "random",
+      "params": { "n": 5000, "maxV": 1000 },
+      "seeds": [1, 2],
+      "expected": [605603, 607114]
+    },
+    {
+      "id": "stress-even",
+      "kind": "stress",
+      "title": "n = 2·10⁵ (even), random",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 1000000000 },
+      "seeds": [1],
+      "expected": [24932300977230]
+    },
+    {
+      "id": "stress-odd",
+      "kind": "stress",
+      "title": "n = 199 999 (odd), random",
+      "generator": "random",
+      "params": { "n": 199999, "maxV": 1000000000 },
+      "seeds": [1],
+      "expected": [24960772333412]
+    },
+    {
+      "id": "stress-stairs",
+      "kind": "stress",
+      "title": "n = 2·10⁵, increasing",
+      "generator": "staircase",
+      "params": { "n": 200000, "step": 5000 },
+      "seeds": [1],
+      "expected": [500094999]
+    },
+    {
+      "id": "stress-zigzag",
+      "kind": "stress",
+      "title": "n = 2·10⁵, zigzag",
+      "generator": "zigzag",
+      "params": { "n": 200000, "low": 10, "high": 1000000000 },
+      "seeds": [1],
+      "expected": [0]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "maxV": 1000000000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 2,
+    "expected": [3105870606579, 6198918592174, 12371124728934, 24794944331296]
+  }
+}

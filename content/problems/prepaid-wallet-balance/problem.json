@@ -1,0 +1,25 @@
+{
+  "id": "prepaid-wallet-balance",
+  "title": "Prepaid Wallet Balance",
+  "number": 11,
+  "type": "sql",
+  "difficulty": "medium",
+  "topics": ["sql", "aggregation", "group-by"],
+  "companies": ["american-express"],
+  "source": "Amex DS&A OA, 27 Oct 2026 (IIT Roorkee) · SQL question (SQLite, 42% acceptance)",
+  "added": "2026-10-29",
+  "sql": {
+    "dialect": "sqlite",
+    "tables": { "wallet_log": [["amount", "INTEGER"], ["entry_date", "TEXT"]] },
+    "ordered": false
+  },
+  "limits": { "timeMs": 2000 },
+  "hints": [
+    "Start from the plain sum of `amount`, then subtract the upkeep charges. How many of the 12 months are charged?",
+    "A month is waived only if it has at least 3 purchases (negative amounts) AND those purchases total at least 100 in absolute value. Group purchases by `strftime('%m', entry_date)` and filter with HAVING.",
+    "Watch the traps: top-ups are not purchases, an empty table sums to NULL (wrap it in COALESCE), and the rule needs AND, not OR."
+  ],
+  "notes": [
+    "The original sample rows were not in the write-up, only the answer 375 − 11 × 5 = 320. The sample rows here are reconstructed to give the same answer."
+  ]
+}

@@ -1,0 +1,16 @@
+# Optional CI. To enable it, create .github/workflows/validate.yml with this content (GitHub web UI:
+# Add file → Create new file). It re-runs every reference solution, brute force and stored expected
+# output on each push.
+name: Validate content
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/arena.mjs check

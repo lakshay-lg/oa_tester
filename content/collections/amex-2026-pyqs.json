@@ -1,0 +1,14 @@
+{
+  "id": "amex-2026-pyqs",
+  "title": "Amex 2026 MCQ sets (14 Jul, 20 Aug, 31 Aug)",
+  "company": "american-express",
+  "date": "2026",
+  "platform": "MCQ sections of the Amex OA",
+  "durationMin": 45,
+  "summary": "Earlier 2026 Amex sets: 31 questions from 14 July and 4 readable ones from August.",
+  "notes": "**Formulas these papers keep reusing**\n\n| Topic | Formula |\n|---|---|\n| Expected value | E = Σ x·p; weighted die P(i) ∝ i gives Σi²/Σi |\n| Normal rule | ±1σ 68%, ±2σ 95%, ±3σ 99.7% |\n| Same-colour draw | Σ C(nᵢ, 2) / C(N, 2) |\n| Average speed, equal legs | 2ab / (a + b) |\n| nth meeting, opposite ends | combined distance = (2n − 1)·D, split in the speed ratio |\n| Work | M·D·H is constant; rates add (1/a + 1/b) |\n| Boats | up = b − s, down = b + s; time = d/up + d/down |\n| Successive % | multiply (1 + r₁)(1 + r₂)…, divide back for the base year |\n| Profit/loss pairs | same CP ±x% gives 0; same SP ±x% gives a loss of x²/100 % |\n| Group mean | work with totals: (n₁m₁ ± n₂m₂) / (n₁ ± n₂) |\n| Calendar | normal year +1 day, leap year +2 (dates after February) |\n| Directions | bearings N 0, E 90, S 180, W 270; clockwise +, anticlockwise − |\n\n**ML MCQs** usually want the textbook fix: KNN → scale features; high-dimensional → PCA; fat tails → heavier-tailed distribution; regime shifts → more model capacity.\n\n**Seen in the 20 Aug set, but unclear in the source** (solve live, do not memorise answers):\n\n- Number series whose transcribed terms fit none of their options: `12, 29, 50, _, 122, 161` · `1, 3, 10, _, 382` · `2, 5, 12, _, _, 38` · `3, 10, _, _, 33, _`. Try in order: differences, second differences, alternate positions, n² / n³ ± k, ×k + c.\n- Differential equation `dy/dx = (x² − 5)/y²`: separate the variables to get y³ = x³ − 15x + C, and pick the only option with both y³ and x³ (`4y³ − 3x³ + 60x − c = 0` in the source).\n- ABC vs XYZ revenue 2000–05 (bar chart; options 0.635 / 0.628 / 0.620) and a publisher pie chart in degrees: the exact questions are cropped. For pies, value = (angle / 360) × total.\n- Figure series (rotation) and mirror image across a line: visual only. For mirrors, left and right swap, top and bottom stay.",
+  "items": [
+    { "type": "mcq", "id": "amex-2026-07-14", "section": "14 Jul 2026 · 31 MCQs" },
+    { "type": "mcq", "id": "amex-2026-08", "section": "20 & 31 Aug 2026 · 4 MCQs" }
+  ]
+}

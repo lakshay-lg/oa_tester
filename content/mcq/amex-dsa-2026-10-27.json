@@ -1,0 +1,103 @@
+{
+  "id": "amex-dsa-2026-10-27",
+  "title": "Amex DS&A OA · 27 Oct 2026 (IIT Roorkee)",
+  "description": "The Data Engineer / Data Science & Analytics MCQ section: about a third Python, pandas and SQL, a third aptitude, plus judgement and GenAI questions. The paper also had one SQL question (Prepaid Wallet Balance).",
+  "companies": ["american-express"],
+  "source": "OAHelper: \"American Express_IITR_26oct\" (27 Oct 2026)",
+  "added": "2026-10-29",
+  "timeLimitMin": 20,
+  "marking": { "correct": 1, "wrong": 0 },
+  "notes": "The crib sheet kept only the correct answers. Options other than the correct one were reconstructed from the reasoning that came with each answer, so they are plausible distractors rather than the paper's exact wording.",
+  "questions": [
+    {
+      "id": "ev-die", "type": "single", "topic": "probability", "difficulty": "easy",
+      "prompt": "A fair die is rolled once. An odd number wins $1 and an even number loses $1. What is the expected value of one roll?",
+      "options": ["$0.00", "$0.50", "−$0.50", "$1.00"], "answer": 0,
+      "explanation": "3/6 · (+1) + 3/6 · (−1) = 0.", "optionsReconstructed": true
+    },
+    {
+      "id": "supervisor-trend", "type": "single", "topic": "workplace-judgement", "difficulty": "easy",
+      "prompt": "You are analysing annual growth trends when your supervisor asks you to analyse a downward monthly trend instead. What is the standard action?",
+      "options": [
+        "Finish the annual analysis first and look at the monthly trend afterwards",
+        "Clarify the objective with the supervisor while analysing both trends",
+        "Switch entirely to the monthly trend and discard the annual work",
+        "Adjust the monthly figures so they line up with the annual trend"
+      ],
+      "answer": 1,
+      "explanation": "The balanced, professional option: clarify and cover both. Never ignore the request, and never alter the data.", "optionsReconstructed": true
+    },
+    {
+      "id": "genai-long-context", "type": "single", "topic": "genai", "difficulty": "easy",
+      "prompt": "A chatbot starts hallucinating when it is given a long prompt context. What is the primary fix?",
+      "options": [
+        "Move to a model with a bigger context window",
+        "Set the temperature to 0",
+        "Shorten and structure the prompt: clear constraints and only the relevant context",
+        "Fine-tune the model's weights inside the prompt context"
+      ],
+      "answer": 2,
+      "explanation": "Hallucination from long, noisy context is fixed by tighter, structured prompts. A bigger window or temperature 0 does not remove irrelevant context, and weights are not tuned \"in the context\".", "optionsReconstructed": true
+    },
+    {
+      "id": "py-tuples", "type": "single", "topic": "python", "difficulty": "easy",
+      "prompt": "Given\n\n```python\nt1 = (12,)\nt2 = (\"Mon\", \"Fri\", \"Sat\")\n```\n\nwhich statement is correct?",
+      "options": ["Only t2 is a tuple", "Only t1 is a tuple", "Both are valid tuples", "Neither is a tuple"], "answer": 2,
+      "explanation": "The trailing comma makes the tuple: `(12,)` is a one-element tuple, while `(12)` on its own would just be the int 12.", "optionsReconstructed": true
+    },
+    {
+      "id": "pandas-side-by-side", "type": "single", "topic": "pandas", "difficulty": "easy",
+      "prompt": "You want to place `df1` and `df2` side by side, aligned on their index (not a key lookup). Which call does that?",
+      "options": ["`pd.concat([df1, df2], axis=1)`", "`pd.concat([df1, df2], axis=0)`", "`pd.merge(df1, df2, on=\"key\")`", "`df1.add(df2)`"], "answer": 0,
+      "explanation": "`axis=1` concatenates columns aligned on the index. `axis=0` stacks rows, and `merge` does a relational key join.", "optionsReconstructed": true
+    },
+    {
+      "id": "sql-varchar", "type": "single", "topic": "sql", "difficulty": "easy",
+      "prompt": "Which character data type uses storage that matches the length of the value actually stored?",
+      "options": ["CHAR", "VARCHAR", "BLOB", "TEXT"], "answer": 1,
+      "explanation": "VARCHAR stores only the characters present (plus a length prefix). CHAR pads to a fixed length; BLOB and TEXT are for large objects.", "optionsReconstructed": true
+    },
+    {
+      "id": "mysql-outfile", "type": "single", "topic": "sql", "difficulty": "easy",
+      "prompt": "Which MySQL clause exports the result of a query to a file?",
+      "options": ["`INTO OUTFILE`", "`EXPORT TO`", "`SAVE AS FILE`", "`DUMP INTO`"], "answer": 0,
+      "explanation": "`SELECT … INTO OUTFILE '/tmp/x.csv'` writes the result set to a file on the server.", "optionsReconstructed": true
+    },
+    {
+      "id": "sql-union-all", "type": "single", "topic": "sql", "difficulty": "easy",
+      "prompt": "Which operator combines the results of two SELECT statements and keeps duplicate rows?",
+      "options": ["UNION", "UNION ALL", "INTERSECT", "EXCEPT"], "answer": 1,
+      "explanation": "UNION ALL keeps every row. UNION removes duplicates, INTERSECT keeps only rows common to both, and EXCEPT keeps rows of the first query that are missing from the second.", "optionsReconstructed": true
+    },
+    {
+      "id": "directions-bearing", "type": "single", "topic": "reasoning", "difficulty": "easy",
+      "prompt": "You face West, turn 100° clockwise, then 235° anticlockwise. Which direction do you face now?",
+      "options": ["South-East", "North-East", "South-West", "North-West"], "answer": 0,
+      "explanation": "Use bearings: West is 270°. 270 + 100 − 235 = 135°, which is South-East.", "optionsReconstructed": true
+    },
+    {
+      "id": "series-squares-odds", "type": "single", "topic": "number-series", "difficulty": "easy",
+      "prompt": "Find the next term: 1, 5, 9, 7, 25, 9, 49, __",
+      "options": ["11", "13", "64", "81"], "answer": 0,
+      "explanation": "Odd positions are 1², 3², 5², 7²; even positions run 5, 7, 9, **11**.", "optionsReconstructed": true
+    },
+    {
+      "id": "same-colour-draw", "type": "single", "topic": "probability", "difficulty": "medium",
+      "prompt": "A bag has 4 red, 3 green and 3 blue balls. Two are drawn without replacement. What is the probability that both are the same colour?",
+      "options": ["4/15", "1/3", "2/9", "7/15"], "answer": 0,
+      "explanation": "(C(4,2) + C(3,2) + C(3,2)) / C(10,2) = (6 + 3 + 3) / 45 = 12/45 = 4/15.", "optionsReconstructed": true
+    },
+    {
+      "id": "analogy-powers", "type": "single", "topic": "reasoning", "difficulty": "medium",
+      "prompt": "35 : 215 :: 80 : ?",
+      "options": ["728", "640", "729", "512"], "answer": 0,
+      "explanation": "35 = 6² − 1 and 215 = 6³ − 1, so 80 = 9² − 1 pairs with 9³ − 1 = 728.", "optionsReconstructed": true
+    },
+    {
+      "id": "series-n-nsquared", "type": "single", "topic": "number-series", "difficulty": "medium",
+      "prompt": "Find the next term: 12, 14, 18, 22, 38, 44, ?",
+      "options": ["80", "62", "70", "88"], "answer": 0,
+      "explanation": "The gaps come in pairs (n, n²): 2, 4 | 4, 16 | 6, **36**. So 44 + 36 = 80.", "optionsReconstructed": true
+    }
+  ]
+}

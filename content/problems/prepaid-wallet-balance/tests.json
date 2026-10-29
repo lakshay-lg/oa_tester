@@ -1,0 +1,156 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample (reconstructed rows)",
+      "input": {
+        "wallet_log": [
+          [560, "2024-01-05"],
+          [-30, "2024-02-02"],
+          [-40, "2024-02-11"],
+          [-35, "2024-02-27"],
+          [-20, "2024-03-14"],
+          [100, "2024-05-09"],
+          [-50, "2024-05-21"],
+          [-50, "2024-05-23"],
+          [-10, "2024-07-03"],
+          [-20, "2024-07-04"],
+          [-15, "2024-07-05"],
+          [-15, "2024-11-30"]
+        ]
+      },
+      "output": { "columns": ["closing_balance"], "rows": [[320]] },
+      "explanation": "The amounts sum to 375. February has 3 purchases totalling 105, so it is the only waived month: 375 − 11 × 5 = 320. May has only 2 purchases and July's 3 purchases total just 45."
+    },
+    {
+      "id": "empty",
+      "kind": "edge",
+      "title": "Empty table",
+      "input": { "wallet_log": [] },
+      "output": { "columns": ["closing_balance"], "rows": [[-60]] },
+      "note": "SUM over no rows is NULL"
+    },
+    {
+      "id": "exact-bounds",
+      "kind": "edge",
+      "title": "Exactly 3 purchases totalling exactly 100",
+      "input": {
+        "wallet_log": [[300, "2024-01-01"], [-40, "2024-06-01"], [-30, "2024-06-15"], [-30, "2024-06-30"]]
+      },
+      "note": "both bounds are inclusive",
+      "output": { "columns": ["closing_balance"], "rows": [[145]] }
+    },
+    {
+      "id": "topup-not-purchase",
+      "kind": "edge",
+      "title": "Two purchases plus a top-up",
+      "input": { "wallet_log": [[-80, "2024-04-02"], [-60, "2024-04-10"], [500, "2024-04-12"]] },
+      "note": "the top-up is not a third purchase",
+      "output": { "columns": ["closing_balance"], "rows": [[300]] }
+    },
+    {
+      "id": "or-trap",
+      "kind": "edge",
+      "title": "Many small purchases totalling 99",
+      "input": {
+        "wallet_log": [
+          [-33, "2024-09-01"],
+          [-33, "2024-09-02"],
+          [-33, "2024-09-03"],
+          [-1, "2024-10-01"],
+          [-200, "2024-10-02"]
+        ]
+      },
+      "note": "September has 3 purchases but only 99; October has 200 but only 2 purchases",
+      "output": { "columns": ["closing_balance"], "rows": [[-360]] }
+    },
+    {
+      "id": "all-waived",
+      "kind": "edge",
+      "title": "Every month waived",
+      "input": {
+        "wallet_log": [
+          [-40, "2024-01-01"],
+          [-40, "2024-01-02"],
+          [-40, "2024-01-03"],
+          [-40, "2024-02-01"],
+          [-40, "2024-02-02"],
+          [-40, "2024-02-03"],
+          [-40, "2024-03-01"],
+          [-40, "2024-03-02"],
+          [-40, "2024-03-03"],
+          [-40, "2024-04-01"],
+          [-40, "2024-04-02"],
+          [-40, "2024-04-03"],
+          [-40, "2024-05-01"],
+          [-40, "2024-05-02"],
+          [-40, "2024-05-03"],
+          [-40, "2024-06-01"],
+          [-40, "2024-06-02"],
+          [-40, "2024-06-03"],
+          [-40, "2024-07-01"],
+          [-40, "2024-07-02"],
+          [-40, "2024-07-03"],
+          [-40, "2024-08-01"],
+          [-40, "2024-08-02"],
+          [-40, "2024-08-03"],
+          [-40, "2024-09-01"],
+          [-40, "2024-09-02"],
+          [-40, "2024-09-03"],
+          [-40, "2024-10-01"],
+          [-40, "2024-10-02"],
+          [-40, "2024-10-03"],
+          [-40, "2024-11-01"],
+          [-40, "2024-11-02"],
+          [-40, "2024-11-03"],
+          [-40, "2024-12-01"],
+          [-40, "2024-12-02"],
+          [-40, "2024-12-03"]
+        ]
+      },
+      "output": { "columns": ["closing_balance"], "rows": [[-1440]] }
+    }
+  ],
+  "generated": [
+    {
+      "id": "random",
+      "kind": "random",
+      "title": "Random year",
+      "generator": "random",
+      "params": { "rows": 40 },
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "expected": [
+        { "columns": ["closing_balance"], "rows": [[-689]] },
+        { "columns": ["closing_balance"], "rows": [[-167]] },
+        { "columns": ["closing_balance"], "rows": [[-134]] },
+        { "columns": ["closing_balance"], "rows": [[1732]] },
+        { "columns": ["closing_balance"], "rows": [[511]] },
+        { "columns": ["closing_balance"], "rows": [[1421]] }
+      ]
+    },
+    {
+      "id": "random-boundary",
+      "kind": "random",
+      "title": "Months right at the bounds",
+      "generator": "boundary",
+      "params": { "spread": 2 },
+      "seeds": [1, 2, 3, 4],
+      "expected": [
+        { "columns": ["closing_balance"], "rows": [[-1224]] },
+        { "columns": ["closing_balance"], "rows": [[-1229]] },
+        { "columns": ["closing_balance"], "rows": [[-1226]] },
+        { "columns": ["closing_balance"], "rows": [[-1231]] }
+      ]
+    },
+    {
+      "id": "stress",
+      "kind": "stress",
+      "title": "20 000 rows",
+      "generator": "random",
+      "params": { "rows": 20000, "maxAmount": 40 },
+      "seeds": [1],
+      "expected": [{ "columns": ["closing_balance"], "rows": [[80688]] }]
+    }
+  ]
+}

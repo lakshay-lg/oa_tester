@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Example 1",
+      "input": { "data": [1, 2, 3, 3, 1, 4] },
+      "output": 2,
+      "explanation": "Replace 1 with 4 to get [4, 2, 3, 3, 4, 4], then 2 with 4 to get [4, 4, 3, 3, 4, 4]."
+    },
+    { "id": "single", "kind": "edge", "title": "Single element", "input": { "data": [7] }, "output": 0 },
+    {
+      "id": "already",
+      "kind": "edge",
+      "title": "Already a palindrome",
+      "input": { "data": [5, 9, 9, 5] },
+      "output": 0
+    },
+    {
+      "id": "two",
+      "kind": "edge",
+      "title": "Two different values",
+      "input": { "data": [1, 2] },
+      "output": 1
+    },
+    {
+      "id": "shared",
+      "kind": "edge",
+      "title": "Two mismatches, one rename",
+      "input": { "data": [1, 2, 1, 2] },
+      "output": 1,
+      "note": "counting mismatched pairs gives 2"
+    },
+    {
+      "id": "chain",
+      "kind": "edge",
+      "title": "Chained values",
+      "input": { "data": [1, 2, 3, 2, 3, 4] },
+      "note": "pairs (1,4), (2,3), (3,2) form two groups",
+      "output": 2
+    },
+    {
+      "id": "big-values",
+      "kind": "edge",
+      "title": "Values near 10⁹",
+      "input": { "data": [1000000000, 999999999, 1, 1000000000] },
+      "output": 1
+    },
+    {
+      "id": "odd-middle",
+      "kind": "edge",
+      "title": "Odd length, middle ignored",
+      "input": { "data": [3, 1, 8, 2, 3] },
+      "output": 1
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random, few distinct values",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "maxV": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "expected": [0, 2, 3, 3, 3, 2, 2, 3, 2, 3]
+    },
+    {
+      "id": "random-near",
+      "kind": "random",
+      "title": "Nearly a palindrome",
+      "generator": "nearPalindrome",
+      "params": { "n": 15, "maxV": 6, "changes": 3 },
+      "seeds": [1, 2, 3, 4],
+      "expected": [2, 3, 2, 3]
+    },
+    {
+      "id": "random-medium",
+      "kind": "random",
+      "title": "Random n = 3000",
+      "generator": "random",
+      "params": { "n": 3000, "maxV": 400 },
+      "seeds": [1, 2],
+      "expected": [399, 399]
+    },
+    {
+      "id": "stress-distinct",
+      "kind": "stress",
+      "title": "n = 2·10⁵, values up to 10⁹",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 1000000000 },
+      "seeds": [1],
+      "expected": [100000]
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = 2·10⁵, values up to 1000",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 1000 },
+      "seeds": [1],
+      "expected": [999]
+    },
+    {
+      "id": "stress-chain",
+      "kind": "stress",
+      "title": "n = 2·10⁵, one long chain",
+      "generator": "chain",
+      "params": { "n": 199999 },
+      "seeds": [1],
+      "expected": [99999]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "maxV": 1000000000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 3,
+    "expected": [12500, 25000, 50000, 100000]
+  }
+}

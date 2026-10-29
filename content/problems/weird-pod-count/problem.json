@@ -1,0 +1,32 @@
+{
+  "id": "weird-pod-count",
+  "title": "Weird Pod Count",
+  "number": 2,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "medium",
+  "topics": ["greedy", "heap", "sorting"],
+  "companies": ["squarepoint"],
+  "source": "Squarepoint OA, October 2026 · Section 1, Q1 (SDE set: \"Minimum Cost to Make Pods Distinct\")",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "getMinCost",
+    "style": "function",
+    "params": [{ "name": "pods", "type": "int[]" }, { "name": "cost", "type": "int[]" }],
+    "returns": "long",
+    "cppLong": "long",
+    "cppParams": "value"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "hints": [
+    "Values can only go up. Whenever several microservices share a value, all but one must keep climbing, and each step costs that microservice's own price. Who should stay put?",
+    "Sweep values upward with a max-heap of the costs currently waiting at the value. The most expensive one settles for free; everyone else moves up one and pays their cost.",
+    "When the heap is empty, jump straight to the next pod value instead of stepping by 1 (values reach 10⁹). Keep the running sum in 64 bits."
+  ],
+  "notes": [
+    "The range of cost[i] was cut off in the screenshot. This version uses the SDE set's bounds extended to 10⁹, with every answer fitting in signed 64-bit.",
+    "The SDE variant allows pod IDs starting at 0, so the constraints here use 0 ≤ pods[i]."
+  ]
+}

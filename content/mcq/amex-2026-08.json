@@ -1,0 +1,37 @@
+{
+  "id": "amex-2026-08",
+  "title": "Amex OA · 20 & 31 Aug 2026",
+  "description": "Data-interpretation and ML questions from the two August sets.",
+  "companies": ["american-express"],
+  "source": "OAHelper: \"Amex\" (20 Aug 2026) and \"American Express\" (31 Aug 2026)",
+  "added": "2026-10-29",
+  "timeLimitMin": 8,
+  "marking": { "correct": 1, "wrong": 0 },
+  "notes": "Transcribed from phone photos: several further questions were unreadable and are listed in the collection notes instead. The quarterly table below is reconstructed from the totals given in the crib sheet.",
+  "questions": [
+    {
+      "id": "di-successive-growth", "type": "single", "topic": "data-interpretation", "difficulty": "medium",
+      "prompt": "A bar graph shows yearly percentage increases in sales. Company R grew by 5%, 20%, 25% and 40% in 2013, 2014, 2015 and 2016. R's 2016 sales were $5,512.5M. What were its sales in 2012?",
+      "options": ["$2,500M", "$3,000M", "$2,205M", "$2,800M"], "answer": 0,
+      "explanation": "Successive changes multiply: 1.05 · 1.20 · 1.25 · 1.40 = 2.205, and 5512.5 / 2.205 = 2500.", "source": "20 Aug 2026", "optionsReconstructed": true
+    },
+    {
+      "id": "ml-knn-scaling", "type": "single", "topic": "machine-learning", "difficulty": "easy",
+      "prompt": "A KNN audio-genre classifier uses temporal and spectral features on very different numeric ranges. What is the most critical preprocessing step?",
+      "options": ["Normalise or scale the features", "One-hot encode the genre labels", "Drop the temporal features", "Increase the audio sampling rate"], "answer": 0,
+      "explanation": "KNN is distance-based, so features with large ranges dominate unless they are scaled.", "source": "31 Aug 2026", "optionsReconstructed": true
+    },
+    {
+      "id": "di-quarterly-total", "type": "single", "topic": "data-interpretation", "difficulty": "easy",
+      "prompt": "Quarterly profits in 2022 (thousand $):\n\n| Company | Q1 | Q2 | Q3 | Q4 |\n|---|---|---|---|---|\n| X | 150 | 180 | 170 | 200 |\n| Y | 200 | 210 | 220 | 230 |\n| Z | 250 | 260 | 270 | 280 |\n\nWhat is the combined annual profit of X, Y and Z?",
+      "options": ["2620 thousand", "1060 thousand", "2520 thousand", "2720 thousand"], "answer": 0,
+      "explanation": "X 700 + Y 860 + Z 1060 = 2620. The 1060 option is the trap: Z alone.", "source": "31 Aug 2026", "optionsReconstructed": true, "promptReconstructed": true
+    },
+    {
+      "id": "di-average-recycled", "type": "single", "topic": "data-interpretation", "difficulty": "easy",
+      "prompt": "Phones recycled per year, 2013–2018 (thousands): 48, 40, 30, 25, 18, 40. What is the yearly average?",
+      "options": ["33,500", "33,000", "34,000", "32,500"], "answer": 0,
+      "explanation": "201,000 / 6 = 33,500.", "source": "31 Aug 2026", "optionsReconstructed": true
+    }
+  ]
+}

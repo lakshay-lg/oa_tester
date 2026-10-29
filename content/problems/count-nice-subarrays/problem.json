@@ -1,0 +1,21 @@
+{
+  "id": "count-nice-subarrays",
+  "title": "Count Nice Subarrays",
+  "number": 8,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": ["prefix-sums", "hashing", "sliding-window"],
+  "companies": ["inmobi"],
+  "source": "InMobi OA, IIT (BHU) on DoSelect · Question 3",
+  "added": "2026-10-29",
+  "limits": { "timeMs": 4000, "memoryMB": 256 },
+  "checker": { "type": "tokens" },
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "hints": [
+    "Only parity matters. Map each number to 1 if odd and 0 if even: now you are counting subarrays whose sum is exactly k.",
+    "Keep a prefix count of odd numbers. A subarray ending here has exactly k odds when it starts right after a prefix with `odds − k` odds.",
+    "Store how many prefixes had each odd-count (start with the empty prefix: seen[0] = 1). The array length is not given, so read numbers until input ends."
+  ],
+  "notes": []
+}

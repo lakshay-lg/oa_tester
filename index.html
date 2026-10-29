@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-family="workbench" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OA Arena</title>
+<meta name="description" content="Practice online-assessment problems and MCQs with a judge that runs C++, Python and SQL in the browser.">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' fill='%23FBFAF7' stroke='%231B1A17' stroke-width='2'/%3E%3Cpath d='M11 4v14M4 11h14' stroke='%23C2410C' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  // Apply the saved theme before first paint, and load only that theme's fonts.
+  (function () {
+    var FONTS = {
+      workbench: 'family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800',
+      editorial: 'family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700',
+      console: 'family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Atkinson+Hyperlegible+Next:wght@200..800'
+    };
+    var t = {};
+    try { t = JSON.parse(localStorage.getItem('arena:theme') || '{}') || {}; } catch (e) {}
+    var family = FONTS[t.family] ? t.family : 'workbench';
+    var mode = t.mode === 'light' || t.mode === 'dark' ? t.mode : 'system';
+    var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    var root = document.documentElement;
+    root.setAttribute('data-family', family);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-mode', mode);
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.id = 'theme-fonts';
+    link.href = 'https://fonts.googleapis.com/css2?' + FONTS[family] + '&display=swap';
+    document.head.appendChild(link);
+  })();
+</script>
+<link rel="stylesheet" href="app/css/themes.css">
+<link rel="stylesheet" href="app/css/app.css">
+<script type="importmap">
+{
+  "imports": {
+    "htm/preact": "./vendor/preact/htm-preact.js",
+    "marked": "./vendor/marked/marked.esm.js",
+    "@codemirror/state": "./vendor/codemirror/cm-state.js",
+    "@codemirror/view": "./vendor/codemirror/cm-view.js",
+    "@codemirror/language": "./vendor/codemirror/cm-language.js",
+    "@codemirror/commands": "./vendor/codemirror/cm-commands.js",
+    "@codemirror/search": "./vendor/codemirror/cm-search.js",
+    "@codemirror/autocomplete": "./vendor/codemirror/cm-autocomplete.js",
+    "@codemirror/lint": "./vendor/codemirror/cm-lint.js",
+    "@codemirror/lang-cpp": "./vendor/codemirror/cm-lang-cpp.js",
+    "@codemirror/lang-python": "./vendor/codemirror/cm-lang-python.js",
+    "@codemirror/lang-sql": "./vendor/codemirror/cm-lang-sql.js",
+    "@codemirror/streamparser": "./vendor/codemirror/cm-streamparser.js",
+    "@lezer/common": "./vendor/codemirror/lezer-common.js",
+    "@lezer/highlight": "./vendor/codemirror/lezer-highlight.js",
+    "@lezer/lr": "./vendor/codemirror/lezer-lr.js",
+    "@lezer/cpp": "./vendor/codemirror/lezer-cpp.js",
+    "@lezer/python": "./vendor/codemirror/lezer-python.js",
+    "@marijn/find-cluster-break": "./vendor/codemirror/find-cluster-break.js",
+    "style-mod": "./vendor/codemirror/style-mod.js",
+    "w3c-keyname": "./vendor/codemirror/w3c-keyname.js",
+    "crelt": "./vendor/codemirror/crelt.js",
+    "@replit/codemirror-vim-core": "./vendor/codemirror/vim-core.js",
+    "@replit/codemirror-vim": "./vendor/codemirror/vim.js"
+  }
+}
+</script>
+<script type="module" src="app/main.js"></script>
+</head>
+<body>
+<noscript><p style="padding:24px;font:16px system-ui">OA Arena needs JavaScript: the judge compiles and runs your code in this browser tab.</p></noscript>
+<div id="app"></div>
+</body>
+</html>

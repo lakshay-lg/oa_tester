@@ -1,0 +1,19 @@
+{
+  "id": "squarepoint-oa-2026-10",
+  "title": "Squarepoint OA, October 2026",
+  "company": "squarepoint",
+  "date": "2026-10",
+  "platform": "HackerRank-style: you fill in a function stub; the provided main() handles input and output",
+  "durationMin": 90,
+  "summary": "Seven problems from the online assessments, cleaned up from screenshots and a written-up SDE set.",
+  "notes": "Solutions drop into the HackerRank stubs, where `long` is 64-bit. Several statements had parts cut off in the screenshots; each problem's notes say what was assumed.\n\nThe set mixes two sources: Section 1 / Section 2 questions from the OA itself, and a separately written-up SDE set. Weird Pod Count and Palindrome Transformation appear in both.",
+  "items": [
+    { "type": "problem", "id": "palindrome-transformation", "section": "Section 1 · Q1 (also SDE set)" },
+    { "type": "problem", "id": "weird-pod-count", "section": "Section 1 · Q1 (also SDE set)" },
+    { "type": "problem", "id": "sum-pairs", "section": "Section 1 · Q1" },
+    { "type": "problem", "id": "thread-stack", "section": "Section not visible" },
+    { "type": "problem", "id": "fix-field-substitution", "section": "Section 2 · Q2" },
+    { "type": "problem", "id": "maximum-profit", "section": "Section 2 · Q2" },
+    { "type": "problem", "id": "vwap-anomaly-alerting", "section": "SDE set · Q2" }
+  ]
+}

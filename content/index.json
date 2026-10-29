@@ -1,0 +1,589 @@
+{
+ "version": "a4041a8448de",
+ "problems": [
+  {
+   "id": "palindrome-transformation",
+   "number": 1,
+   "title": "Palindrome Transformation",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "medium",
+   "topics": [
+    "union-find",
+    "graphs",
+    "hashing"
+   ],
+   "companies": [
+    "squarepoint"
+   ],
+   "source": "Squarepoint OA, October 2026 · Section 1, Q1 (also in the SDE set)",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "weird-pod-count",
+   "number": 2,
+   "title": "Weird Pod Count",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "medium",
+   "topics": [
+    "greedy",
+    "heap",
+    "sorting"
+   ],
+   "companies": [
+    "squarepoint"
+   ],
+   "source": "Squarepoint OA, October 2026 · Section 1, Q1 (SDE set: \"Minimum Cost to Make Pods Distinct\")",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "sum-pairs",
+   "number": 3,
+   "title": "Sum Pairs",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "medium",
+   "topics": [
+    "sorting",
+    "binary-search"
+   ],
+   "companies": [
+    "squarepoint"
+   ],
+   "source": "Squarepoint OA, October 2026 · Section 1, Q1",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "thread-stack",
+   "number": 4,
+   "title": "Thread Stack",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "hard",
+   "topics": [
+    "greedy",
+    "prefix-sums",
+    "parity"
+   ],
+   "companies": [
+    "squarepoint"
+   ],
+   "source": "Squarepoint OA, October 2026 · section not visible in the screenshot",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "fix-field-substitution",
+   "number": 5,
+   "title": "FIX Field Substitution",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "medium",
+   "topics": [
+    "strings",
+    "parsing",
+    "simulation"
+   ],
+   "companies": [
+    "squarepoint"
+   ],
+   "source": "Squarepoint OA, October 2026 · Section 2, Q2",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "maximum-profit",
+   "number": 6,
+   "title": "Maximum Profit",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "medium",
+   "topics": [
+    "greedy",
+    "sorting",
+    "hashing"
+   ],
+   "companies": [
+    "squarepoint"
+   ],
+   "source": "Squarepoint OA, October 2026 · Section 2, Q2",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "vwap-anomaly-alerting",
+   "number": 7,
+   "title": "VWAP Anomaly Alerting",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "hard",
+   "topics": [
+    "prefix-sums",
+    "greedy",
+    "intervals",
+    "math"
+   ],
+   "companies": [
+    "squarepoint"
+   ],
+   "source": "Squarepoint OA, October 2026 · SDE set, Q2",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "count-nice-subarrays",
+   "number": 8,
+   "title": "Count Nice Subarrays",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "prefix-sums",
+    "hashing",
+    "sliding-window"
+   ],
+   "companies": [
+    "inmobi"
+   ],
+   "source": "InMobi OA, IIT (BHU) on DoSelect · Question 3",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "campaign-wave-analyzer",
+   "number": 9,
+   "title": "Campaign Wave Analyzer",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "arrays"
+   ],
+   "companies": [
+    "inmobi"
+   ],
+   "source": "InMobi OA, IIT (BHU) on DoSelect · Question 2",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "circular-defense",
+   "number": 10,
+   "title": "Circular Defense",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "greedy",
+    "intervals",
+    "binary-lifting",
+    "circular-arrays"
+   ],
+   "companies": [
+    "inmobi"
+   ],
+   "source": "InMobi OA, IIT (BHU) on DoSelect · Question 1",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "prepaid-wallet-balance",
+   "number": 11,
+   "title": "Prepaid Wallet Balance",
+   "type": "sql",
+   "mode": "sql",
+   "difficulty": "medium",
+   "topics": [
+    "sql",
+    "aggregation",
+    "group-by"
+   ],
+   "companies": [
+    "american-express"
+   ],
+   "source": "Amex DS&A OA, 27 Oct 2026 (IIT Roorkee) · SQL question (SQLite, 42% acceptance)",
+   "added": "2026-10-29",
+   "languages": [
+    "sql"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  }
+ ],
+ "mcq": [
+  {
+   "id": "amex-2026-07-14",
+   "title": "Amex OA · 14 Jul 2026",
+   "description": "A 31-question set tagged SDE but full of data-science questions: Python, SQL and databases, ML and statistics, and quantitative aptitude.",
+   "companies": [
+    "american-express"
+   ],
+   "topics": [
+    "calculus",
+    "databases",
+    "machine-learning",
+    "optimisation",
+    "probability",
+    "python",
+    "quant",
+    "reasoning",
+    "sql",
+    "statistics"
+   ],
+   "count": 31,
+   "timeLimitMin": 35,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "source": "OAHelper: \"Amex_14july\" (14 Jul 2026)",
+   "added": "2026-10-29"
+  },
+  {
+   "id": "amex-2026-08",
+   "title": "Amex OA · 20 & 31 Aug 2026",
+   "description": "Data-interpretation and ML questions from the two August sets.",
+   "companies": [
+    "american-express"
+   ],
+   "topics": [
+    "data-interpretation",
+    "machine-learning"
+   ],
+   "count": 4,
+   "timeLimitMin": 8,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "source": "OAHelper: \"Amex\" (20 Aug 2026) and \"American Express\" (31 Aug 2026)",
+   "added": "2026-10-29"
+  },
+  {
+   "id": "amex-dsa-2026-10-27",
+   "title": "Amex DS&A OA · 27 Oct 2026 (IIT Roorkee)",
+   "description": "The Data Engineer / Data Science & Analytics MCQ section: about a third Python, pandas and SQL, a third aptitude, plus judgement and GenAI questions. The paper also had one SQL question (Prepaid Wallet Balance).",
+   "companies": [
+    "american-express"
+   ],
+   "topics": [
+    "genai",
+    "number-series",
+    "pandas",
+    "probability",
+    "python",
+    "reasoning",
+    "sql",
+    "workplace-judgement"
+   ],
+   "count": 13,
+   "timeLimitMin": 20,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "source": "OAHelper: \"American Express_IITR_26oct\" (27 Oct 2026)",
+   "added": "2026-10-29"
+  }
+ ],
+ "collections": [
+  {
+   "id": "amex-2026-pyqs",
+   "title": "Amex 2026 MCQ sets (14 Jul, 20 Aug, 31 Aug)",
+   "company": "american-express",
+   "date": "2026",
+   "platform": "MCQ sections of the Amex OA",
+   "durationMin": 45,
+   "items": [
+    {
+     "type": "mcq",
+     "id": "amex-2026-07-14",
+     "section": "14 Jul 2026 · 31 MCQs"
+    },
+    {
+     "type": "mcq",
+     "id": "amex-2026-08",
+     "section": "20 & 31 Aug 2026 · 4 MCQs"
+    }
+   ]
+  },
+  {
+   "id": "amex-dsa-2026-10-27",
+   "title": "Amex DS&A OA, 27 Oct 2026 (IIT Roorkee)",
+   "company": "american-express",
+   "date": "2026-10-27",
+   "platform": "MCQs plus one SQL question (SQLite)",
+   "durationMin": 30,
+   "items": [
+    {
+     "type": "mcq",
+     "id": "amex-dsa-2026-10-27",
+     "section": "13 MCQs"
+    },
+    {
+     "type": "problem",
+     "id": "prepaid-wallet-balance",
+     "section": "SQL question"
+    }
+   ]
+  },
+  {
+   "id": "inmobi-oa-iit-bhu",
+   "title": "InMobi OA, IIT (BHU)",
+   "company": "inmobi",
+   "date": "2026",
+   "platform": "DoSelect: full programs reading stdin and writing stdout",
+   "durationMin": 90,
+   "items": [
+    {
+     "type": "problem",
+     "id": "circular-defense",
+     "section": "Question 1"
+    },
+    {
+     "type": "problem",
+     "id": "campaign-wave-analyzer",
+     "section": "Question 2"
+    },
+    {
+     "type": "problem",
+     "id": "count-nice-subarrays",
+     "section": "Question 3"
+    }
+   ]
+  },
+  {
+   "id": "squarepoint-oa-2026-10",
+   "title": "Squarepoint OA, October 2026",
+   "company": "squarepoint",
+   "date": "2026-10",
+   "platform": "HackerRank-style: you fill in a function stub; the provided main() handles input and output",
+   "durationMin": 90,
+   "items": [
+    {
+     "type": "problem",
+     "id": "palindrome-transformation",
+     "section": "Section 1 · Q1 (also SDE set)"
+    },
+    {
+     "type": "problem",
+     "id": "weird-pod-count",
+     "section": "Section 1 · Q1 (also SDE set)"
+    },
+    {
+     "type": "problem",
+     "id": "sum-pairs",
+     "section": "Section 1 · Q1"
+    },
+    {
+     "type": "problem",
+     "id": "thread-stack",
+     "section": "Section not visible"
+    },
+    {
+     "type": "problem",
+     "id": "fix-field-substitution",
+     "section": "Section 2 · Q2"
+    },
+    {
+     "type": "problem",
+     "id": "maximum-profit",
+     "section": "Section 2 · Q2"
+    },
+    {
+     "type": "problem",
+     "id": "vwap-anomaly-alerting",
+     "section": "SDE set · Q2"
+    }
+   ]
+  }
+ ],
+ "companies": [
+  {
+   "id": "squarepoint",
+   "name": "Squarepoint Capital",
+   "short": "Squarepoint",
+   "about": "Quant hedge fund. Its OAs mix algorithm problems with fintech flavoured parsing tasks (FIX messages, VWAP).",
+   "problems": 7,
+   "mcqSets": 0,
+   "mcqQuestions": 0,
+   "collections": 1
+  },
+  {
+   "id": "inmobi",
+   "name": "InMobi",
+   "short": "InMobi",
+   "about": "Ad-tech company. The IIT (BHU) assessment ran on DoSelect with full stdin/stdout programs.",
+   "problems": 3,
+   "mcqSets": 0,
+   "mcqQuestions": 0,
+   "collections": 1
+  },
+  {
+   "id": "american-express",
+   "name": "American Express",
+   "short": "Amex",
+   "about": "Data Science & Analytics OAs are mostly MCQs (Python, pandas, SQL, ML, aptitude) plus one SQL question.",
+   "problems": 1,
+   "mcqSets": 3,
+   "mcqQuestions": 48,
+   "collections": 2
+  }
+ ],
+ "topics": [
+  {
+   "id": "greedy",
+   "count": 5
+  },
+  {
+   "id": "hashing",
+   "count": 3
+  },
+  {
+   "id": "prefix-sums",
+   "count": 3
+  },
+  {
+   "id": "sorting",
+   "count": 3
+  },
+  {
+   "id": "intervals",
+   "count": 2
+  },
+  {
+   "id": "aggregation",
+   "count": 1
+  },
+  {
+   "id": "arrays",
+   "count": 1
+  },
+  {
+   "id": "binary-lifting",
+   "count": 1
+  },
+  {
+   "id": "binary-search",
+   "count": 1
+  },
+  {
+   "id": "circular-arrays",
+   "count": 1
+  },
+  {
+   "id": "dynamic-programming",
+   "count": 1
+  },
+  {
+   "id": "graphs",
+   "count": 1
+  },
+  {
+   "id": "group-by",
+   "count": 1
+  },
+  {
+   "id": "heap",
+   "count": 1
+  },
+  {
+   "id": "math",
+   "count": 1
+  },
+  {
+   "id": "parity",
+   "count": 1
+  },
+  {
+   "id": "parsing",
+   "count": 1
+  },
+  {
+   "id": "simulation",
+   "count": 1
+  },
+  {
+   "id": "sliding-window",
+   "count": 1
+  },
+  {
+   "id": "sql",
+   "count": 1
+  },
+  {
+   "id": "strings",
+   "count": 1
+  },
+  {
+   "id": "union-find",
+   "count": 1
+  }
+ ]
+}

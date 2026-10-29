@@ -1,0 +1,35 @@
+{
+  "id": "vwap-anomaly-alerting",
+  "title": "VWAP Anomaly Alerting",
+  "number": 7,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "hard",
+  "topics": ["prefix-sums", "greedy", "intervals", "math"],
+  "companies": ["squarepoint"],
+  "source": "Squarepoint OA, October 2026 · SDE set, Q2",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "vwapAlerts",
+    "style": "function",
+    "params": [
+      { "name": "price", "type": "int[]" },
+      { "name": "quantity", "type": "int[]" },
+      { "name": "queries", "type": "int[][]" }
+    ],
+    "returns": "int[]",
+    "cppParams": "cref"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(Σ W·(Kmax − Kmin + 1)) worst case", "space": "O(N)" },
+  "hints": [
+    "With prefix sums of `P·Q` and of `Q`, any window's VWAP is a ratio you get in O(1). Never compare it as a floating-point number: cross-multiply and stay in integers.",
+    "\"Fewest points that hit every interval\" is textbook interval stabbing: always place the next point at the earliest right end that is still unhit.",
+    "For a start `i`, only the shortest defective window matters, because every longer one starting at `i` contains it. Scan lengths upward and stop at the first defective one, or as soon as the right end reaches the pending alert."
+  ],
+  "notes": [
+    "The write-up gave no signature, constraints or sample. This version fixes the signature above, assumes the constraints listed in the statement, and uses the worked example from the write-up.",
+    "Products reach about 10³³ in the integer test, beyond 64 bits: the C++ reference uses unsigned __int128."
+  ]
+}

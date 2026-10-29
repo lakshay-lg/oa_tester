@@ -1,0 +1,36 @@
+{
+  "id": "sum-pairs",
+  "title": "Sum Pairs",
+  "number": 3,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "medium",
+  "topics": ["sorting", "binary-search"],
+  "companies": ["squarepoint"],
+  "source": "Squarepoint OA, October 2026 · Section 1, Q1",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "getNumberOfPairs",
+    "style": "function",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "lowerLimit", "type": "int" },
+      { "name": "upperLimit", "type": "int" }
+    ],
+    "returns": "long",
+    "cppLong": "long",
+    "cppParams": "value"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(n log n)", "space": "O(1)" },
+  "hints": [
+    "The pairs are ordered and run over every index combination, so indices stop mattering. For each value `v`, how many values `w` (itself included) satisfy `lowerLimit − v ≤ w ≤ upperLimit − v`?",
+    "Sort the array. Each of those counts is then a range query, which two binary searches answer.",
+    "`lowerLimit − v` can reach −2·10⁹ and the answer can reach n² = 4·10¹⁰. Do both in 64-bit arithmetic."
+  ],
+  "notes": [
+    "Sample 0's expected output was cut off in the source screenshot; 2 is what the reference solution computes.",
+    "The samples never exercise a self pair (2·arr[i] in range). This version follows the statement: (x, x) counts once."
+  ]
+}

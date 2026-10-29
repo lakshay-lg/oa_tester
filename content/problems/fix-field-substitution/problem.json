@@ -1,0 +1,35 @@
+{
+  "id": "fix-field-substitution",
+  "title": "FIX Field Substitution",
+  "number": 5,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "medium",
+  "topics": ["strings", "parsing", "simulation"],
+  "companies": ["squarepoint"],
+  "source": "Squarepoint OA, October 2026 · Section 2, Q2",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "substituteFixMessage",
+    "style": "function",
+    "params": [
+      { "name": "fixTag", "type": "int" },
+      { "name": "mappings", "type": "map<string,string>" },
+      { "name": "FIXMessages", "type": "string[]" }
+    ],
+    "returns": "string[]",
+    "cppParams": "cref"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(L log M)", "space": "O(L)" },
+  "hints": [
+    "This is a careful parsing problem, not an algorithm problem: split, swap matching values, then rebuild the two derived fields.",
+    "Match the tag exactly as a string (tag 1310 must not match 131) and split each field on its first `=` only: values may contain `=`.",
+    "Recompute BodyLength (tag 9) first, because it is part of what the checksum covers, and zero-pad the checksum to three digits. Messages with no substitution go out byte-for-byte unchanged."
+  ],
+  "notes": [
+    "The original limits allow inputs of about 800 MB. The stress test here is scaled to 2·10⁴ messages (a few MB) so it runs comfortably in a browser.",
+    "In the original the input arrives on stdin (T, M, M mapping lines, N, N messages); here the HackerRank-style function receives it already parsed. `mappings` arrives as a map from old value to new value."
+  ]
+}

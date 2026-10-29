@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Example 1",
+      "input": "3\n1 1 2 1 1\n",
+      "output": "2\n",
+      "explanation": "[1, 1, 2, 1] and [1, 2, 1, 1]."
+    },
+    {
+      "id": "ex2",
+      "kind": "example",
+      "title": "Example 2",
+      "input": "1\n2 4 6\n",
+      "output": "0\n",
+      "explanation": "No odd numbers at all."
+    },
+    {
+      "id": "ex3",
+      "kind": "example",
+      "title": "Example 3",
+      "input": "2\n2 2 2 1 2 2 1 2 2 2\n",
+      "output": "16\n",
+      "explanation": "Both 1s must be inside: 4 choices of start (before the first 1) times 4 choices of end (after the second 1)."
+    },
+    {
+      "id": "single-odd",
+      "kind": "edge",
+      "title": "One element, odd",
+      "input": "1\n9\n",
+      "output": "1\n"
+    },
+    {
+      "id": "single-even",
+      "kind": "edge",
+      "title": "One element, even",
+      "input": "1\n8\n",
+      "output": "0\n"
+    },
+    {
+      "id": "k-too-big",
+      "kind": "edge",
+      "title": "k larger than the number of odds",
+      "input": "4\n1 3 5\n",
+      "output": "0\n"
+    },
+    {
+      "id": "k-equals-n",
+      "kind": "edge",
+      "title": "k = n, all odd",
+      "input": "5\n1 3 5 7 9\n",
+      "output": "1\n"
+    },
+    {
+      "id": "no-trailing-newline",
+      "kind": "edge",
+      "title": "No newline at end of input",
+      "input": "2\n1 2 3 4 5 ",
+      "note": "read until end of input, whatever the whitespace",
+      "output": "4\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "maxV": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "expected": ["0\n", "0\n", "3\n", "15\n", "2\n", "5\n", "0\n", "16\n", "8\n", "3\n"]
+    },
+    {
+      "id": "random-sparse",
+      "kind": "random",
+      "title": "Few odd values",
+      "generator": "random",
+      "params": { "n": 40, "nMin": 10, "maxV": 50, "oddRate": 0.15 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["52\n", "0\n", "0\n", "5\n"]
+    },
+    {
+      "id": "random-medium",
+      "kind": "random",
+      "title": "n = 3000",
+      "generator": "random",
+      "params": { "n": 3000, "kMax": 40 },
+      "seeds": [1, 2],
+      "expected": ["5977\n", "6004\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 50 000, random, small k",
+      "generator": "random",
+      "params": { "n": 50000, "kMax": 30 },
+      "seeds": [1],
+      "expected": ["99859\n"]
+    },
+    {
+      "id": "stress-lonely",
+      "kind": "stress",
+      "title": "n = 50 000, one odd value (answer ≈ 6.25·10⁸)",
+      "generator": "lonelyOdd",
+      "params": { "n": 50000 },
+      "seeds": [1],
+      "expected": ["625025000\n"]
+    },
+    {
+      "id": "stress-all-odd",
+      "kind": "stress",
+      "title": "n = 50 000, all odd, k = 1",
+      "generator": "allOdd",
+      "params": { "n": 50000, "k": 1 },
+      "seeds": [1],
+      "expected": ["50000\n"]
+    },
+    {
+      "id": "stress-big-k",
+      "kind": "stress",
+      "title": "n = 50 000, k = 20 000",
+      "generator": "allOdd",
+      "params": { "n": 50000, "k": 20000 },
+      "seeds": [1],
+      "expected": ["30001\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "kMax": 30 },
+    "sizeParam": "n",
+    "sizes": [6250, 12500, 25000, 50000],
+    "seed": 4,
+    "expected": ["12365\n", "25259\n", "50221\n", "99496\n"]
+  }
+}

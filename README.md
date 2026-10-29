@@ -1,0 +1,63 @@
+# OA Arena
+
+A practice site for online-assessment questions that are not on LeetCode, or are behind a paywall there:
+coding problems, SQL questions, MCQs and full mock OAs collected from real tests. It is a static site on
+GitHub Pages, and the judge runs in your browser tab.
+
+- **Judge in the browser.** C++17 (clang 8 compiled to WebAssembly), Python 3.14 (Pyodide) and SQLite
+  (sql.js). Nothing is uploaded; the first C++ run downloads about 19 MB and Python about 14 MB, cached
+  afterwards.
+- **Real test suites.** Every problem has the source's examples, hand-written edge cases, random cases
+  cross-checked against a brute force, maximum-size stress tests, and inputs for a scaling probe.
+- **Realistic limits.** Each problem keeps the original judge's time and memory limits, adjusted for
+  WebAssembly and for slower devices. Verdicts: Accepted, Wrong answer, Time limit, Memory limit, Runtime
+  error, Compilation error. After an accepted submission the scaling probe fits your run times and names
+  the growth rate (O(n log n), O(n²), ...).
+- **Workspace.** CodeMirror editor with STL and standard-library suggestions, snippets, inline compile
+  errors, optional vim keys; hints revealed one at a time; editorial and reference solutions behind a
+  reveal; custom tests whose expected output comes from the reference; saved submissions.
+- **MCQs.** Practice with instant feedback, timed tests with the paper's marking and a review flag, custom
+  quizzes by topic, bookmarks, per-topic results.
+- **Companies and mock OAs.** Everything grouped by company; a collection replays one real assessment on
+  its original clock with hints hidden.
+- **Three looks.** Workbench, Editorial and Midnight console, each in light and dark (or following the
+  system), from the theme button.
+
+Progress, drafts and submissions stay in your browser (export and import them in Settings).
+
+## Adding problems
+
+Open a Claude Code session on this repository, paste the prompt from the site's **Add content** page (the
+same text is in [`docs/agent-prompt.md`](docs/agent-prompt.md)), then describe what to add: paste a
+statement, attach screenshots, or describe it loosely. The agent picks the format, writes the statement,
+solutions, brute force and tests, runs the checks, and pushes. Details: [`CLAUDE.md`](CLAUDE.md) and
+[`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md).
+
+## Running it locally
+
+Needs Node 20+; checking content also needs `g++` and `python3`.
+
+```bash
+node tools/arena.mjs serve --port 8080
+```
+
+```bash
+node tools/arena.mjs check
+```
+
+Then open http://127.0.0.1:8080/. Browser tests in `tests/e2e/` use Playwright with Chromium.
+
+## Publishing on GitHub Pages
+
+In the repository's Settings → Pages, choose "Deploy from a branch", select `main` and `/ (root)`, and
+save. The site appears at `https://<user>.github.io/<repo>/` a minute or two later; every push republishes
+it. Note that a Pages site is public even when the repository is private.
+
+## Limits of the in-browser C++
+
+clang 8 targeting WebAssembly: C++17, no exceptions, no threads, no `__gnu_pbds`; recursion depth is
+capped by the browser at roughly 30 000 frames. `long` is treated as 64-bit, as on Linux judges.
+
+## Third-party code
+
+Vendored runtime files and their licenses are listed in [`vendor/README.md`](vendor/README.md).

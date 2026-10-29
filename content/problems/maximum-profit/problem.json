@@ -1,0 +1,29 @@
+{
+  "id": "maximum-profit",
+  "title": "Maximum Profit",
+  "number": 6,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "medium",
+  "topics": ["greedy", "sorting", "hashing"],
+  "companies": ["squarepoint"],
+  "source": "Squarepoint OA, October 2026 · Section 2, Q2",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "findMaximumProfit",
+    "style": "function",
+    "params": [{ "name": "category", "type": "int[]" }, { "name": "price", "type": "int[]" }],
+    "returns": "long",
+    "cppLong": "long",
+    "cppParams": "value"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "hints": [
+    "The multiplier only grows when a new category appears and tops out at `k`, the number of distinct categories. Any item that is not the first of its category can wait and earn the full `k`.",
+    "So the only real choice is which item opens each category and in what order the openers are sold. Openers get the small multipliers: pick the cheapest item of each category.",
+    "Sell the openers in increasing price (rearrangement inequality), then everything else at multiplier `k`. The total reaches about 5·10¹⁸: keep it in 64 bits."
+  ],
+  "notes": []
+}

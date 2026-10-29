@@ -1,0 +1,28 @@
+{
+  "id": "palindrome-transformation",
+  "title": "Palindrome Transformation",
+  "number": 1,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "medium",
+  "topics": ["union-find", "graphs", "hashing"],
+  "companies": ["squarepoint"],
+  "source": "Squarepoint OA, October 2026 · Section 1, Q1 (also in the SDE set)",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "getMinOperations",
+    "style": "function",
+    "params": [{ "name": "data", "type": "int[]" }],
+    "returns": "int",
+    "cppParams": "value"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "hints": [
+    "A palindrome needs `data[i] == data[n−1−i]` for every mirror pair. Look only at the pairs that disagree: each one says \"these two values must end up equal\".",
+    "Treat each distinct value as a node and each disagreeing pair as an edge. A connected group of `k` distinct values needs exactly `k − 1` renames.",
+    "So the answer is the number of union-find merges that join two different sets. Values reach 10⁹, so compress them or use a hash map."
+  ],
+  "notes": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "circular-defense",
+  "title": "Circular Defense",
+  "number": 10,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": ["greedy", "intervals", "binary-lifting", "circular-arrays"],
+  "companies": ["inmobi"],
+  "source": "InMobi OA, IIT (BHU) on DoSelect · Question 1",
+  "added": "2026-10-29",
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "tokens" },
+  "complexity": { "time": "O(N log N)", "space": "O(N log N)" },
+  "hints": [
+    "Each tower is an arc on the circle from `i − R[i]` to `i + R[i]`. You need the fewest arcs whose union is the whole circle. Power plays no part in the answer.",
+    "If some arc already wraps the whole circle (`2·R[i] + 1 ≥ N`) the answer is 1. Otherwise fix one tower that is in the answer: what remains is a straight stretch, covered greedily by always taking the arc that reaches furthest.",
+    "Trying every fixed tower with a plain greedy is O(N²). The greedy is just \"jump from x to far[x]\" repeated, so precompute 2ᵏ jumps (binary lifting) on the circle unrolled into a line."
+  ],
+  "notes": [
+    "The bound on N and the given example were cut off in the screenshot. This version assumes N ≤ 10⁵, and the examples are made up."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Example 1 (made up)",
+      "input": "6\n5 0\n3 0\n8 1\n1 0\n9 0\n4 1\n",
+      "output": "2\n",
+      "explanation": "Tower 2 covers 1 to 3; tower 5 covers 4, 5 and 0, wrapping around."
+    },
+    {
+      "id": "ex2",
+      "kind": "example",
+      "title": "Example 2 (made up)",
+      "input": "5\n7 0\n2 2\n6 0\n6 0\n1 0\n",
+      "output": "1\n",
+      "explanation": "Tower 1 reaches 2 steps each way: 4, 0, 1, 2, 3."
+    },
+    {
+      "id": "ex3",
+      "kind": "example",
+      "title": "Example 3 (made up)",
+      "input": "4\n1 0\n1 0\n1 0\n1 0\n",
+      "output": "4\n",
+      "explanation": "Every tower only covers itself."
+    },
+    { "id": "one", "kind": "edge", "title": "N = 1", "input": "1\n10 0\n", "output": "1\n" },
+    {
+      "id": "two-wrap",
+      "kind": "edge",
+      "title": "N = 2, one range 1",
+      "input": "2\n3 1\n4 0\n",
+      "output": "1\n"
+    },
+    {
+      "id": "wrap-needed",
+      "kind": "edge",
+      "title": "Best set crosses the 0 / N−1 seam",
+      "input": "7\n1 0\n1 0\n1 1\n1 0\n1 0\n1 0\n1 2\n",
+      "note": "starting the greedy at tower 0 overcounts",
+      "output": "2\n"
+    },
+    {
+      "id": "power-ignored",
+      "kind": "edge",
+      "title": "Large power, no range",
+      "input": "3\n1000 0\n1 1\n1000 0\n",
+      "output": "1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "maxR": 2 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "expected": ["1\n", "3\n", "2\n", "2\n", "1\n", "2\n", "2\n", "1\n", "2\n", "2\n", "1\n", "1\n"]
+    },
+    {
+      "id": "random-sparse",
+      "kind": "random",
+      "title": "Small, a few long ranges",
+      "generator": "sparseLong",
+      "params": { "n": 11, "longRate": 0.2, "longR": 3 },
+      "seeds": [1, 2, 3, 4, 5],
+      "expected": ["3\n", "4\n", "3\n", "5\n", "2\n"]
+    },
+    {
+      "id": "random-medium",
+      "kind": "random",
+      "title": "N = 2000",
+      "brute": false,
+      "generator": "random",
+      "params": { "n": 2000, "maxR": 20 },
+      "seeds": [1, 2],
+      "expected": ["58\n", "58\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "N = 10⁵, ranges up to 50",
+      "generator": "random",
+      "params": { "n": 100000, "maxR": 50 },
+      "seeds": [1],
+      "expected": ["1111\n"]
+    },
+    {
+      "id": "stress-sparse",
+      "kind": "stress",
+      "title": "N = 10⁵, mostly range 0–1",
+      "generator": "sparseLong",
+      "params": { "n": 100000, "longRate": 0.01, "longR": 400 },
+      "seeds": [1],
+      "expected": ["273\n"]
+    },
+    {
+      "id": "stress-zeros",
+      "kind": "stress",
+      "title": "N = 10⁵, every range 0",
+      "generator": "zeros",
+      "params": { "n": 100000 },
+      "seeds": [1],
+      "expected": ["100000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "sparseLong",
+    "params": { "longRate": 0.02, "longR": 200 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 2,
+    "expected": ["87\n", "133\n", "314\n", "508\n"]
+  }
+}

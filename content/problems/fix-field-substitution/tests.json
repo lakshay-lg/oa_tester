@@ -1,0 +1,152 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": {
+        "fixTag": 131,
+        "mappings": [["21", "EURUSD"], ["22", "USDJPY"]],
+        "FIXMessages": ["8=FIX.4.4|9=63|35=S|49=VENUE1|34=1001|131=21|55=EUR/USD|132=1.0513|133=1.0517|10=245|", "8=FIX.4.4|9=63|35=S|49=VENUE1|34=1002|131=22|55=USD/JPY|132=157.40|133=157.44|10=012|", "8=FIX.4.4|9=63|35=S|49=VENUE1|34=1003|131=99|55=GBP/USD|132=1.2640|133=1.2644|10=249|"]
+      },
+      "output": ["8=FIX.4.4|9=67|35=S|49=VENUE1|34=1001|131=EURUSD|55=EUR/USD|132=1.0513|133=1.0517|10=110|", "8=FIX.4.4|9=67|35=S|49=VENUE1|34=1002|131=USDJPY|55=USD/JPY|132=157.40|133=157.44|10=139|", "8=FIX.4.4|9=63|35=S|49=VENUE1|34=1003|131=99|55=GBP/USD|132=1.2640|133=1.2644|10=249|"],
+      "explanation": "Message 1: 131=21 maps to EURUSD, the value grows from 2 to 6 characters, so BodyLength goes from 63 to 67 and the checksum is recomputed (245 becomes 110). Message 2 works the same way. Message 3 has 131=99, which is not a mapping key, so it is printed unchanged."
+    }
+  ],
+  "generated": [
+    {
+      "id": "lookalike-tags",
+      "kind": "edge",
+      "title": "Tags 1310, 13 and 1311 must not match 131",
+      "generator": "fromFields",
+      "params": {
+        "tag": 131,
+        "mappings": [["21", "EURUSD"]],
+        "messages": [
+          [["35", "S"], ["1310", "21"], ["13", "21"], ["1311", "21"], ["131", "21"]],
+          [["35", "S"], ["1310", "21"]]
+        ]
+      },
+      "expected": [
+        ["8=FIX.4.4|9=38|35=S|1310=21|13=21|1311=21|131=EURUSD|10=214|", "8=FIX.4.4|9=13|35=S|1310=21|10=071|"]
+      ]
+    },
+    {
+      "id": "value-with-equals",
+      "kind": "edge",
+      "title": "Values containing '='",
+      "generator": "fromFields",
+      "params": {
+        "tag": 58,
+        "mappings": [["a=b", "c"], ["x", "y=z"]],
+        "messages": [[["35", "D"], ["58", "a=b"], ["58", "x"], ["58", "a"]]]
+      },
+      "note": "split each field on its first '=' only",
+      "expected": [["8=FIX.4.4|9=22|35=D|58=c|58=y=z|58=a|10=189|"]]
+    },
+    {
+      "id": "repeated-tag",
+      "kind": "edge",
+      "title": "Target tag appears several times",
+      "generator": "fromFields",
+      "params": {
+        "tag": 131,
+        "mappings": [["1", "ONE"], ["2", "TWO"]],
+        "messages": [[["35", "S"], ["131", "1"], ["55", "AB"], ["131", "2"], ["131", "3"], ["131", "1"]]]
+      },
+      "expected": [["8=FIX.4.4|9=41|35=S|131=ONE|55=AB|131=TWO|131=3|131=ONE|10=054|"]]
+    },
+    {
+      "id": "checksum-padding",
+      "kind": "edge",
+      "title": "Checksum 0 must print as 000",
+      "generator": "fromFields",
+      "params": {
+        "tag": 131,
+        "mappings": [["K7", "IDGZ"]],
+        "messages": [[["35", "D"], ["131", "K7"], ["55", "XYZ"]]]
+      },
+      "expected": [["8=FIX.4.4|9=21|35=D|131=IDGZ|55=XYZ|10=000|"]]
+    },
+    {
+      "id": "length-digits",
+      "kind": "edge",
+      "title": "BodyLength grows from 98 to 105",
+      "generator": "fromFields",
+      "params": {
+        "tag": 131,
+        "mappings": [["K1", "LONGVALUE"]],
+        "messages": [
+          [
+            ["35", "D"],
+            ["131", "K1"],
+            ["58", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+          ]
+        ]
+      },
+      "expected": [
+        ["8=FIX.4.4|9=105|35=D|131=LONGVALUE|58=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|10=026|"]
+      ]
+    },
+    {
+      "id": "untouched-verbatim",
+      "kind": "edge",
+      "title": "No substitution: echo even a wrong 9/10",
+      "generator": "fromFields",
+      "params": {
+        "tag": 131,
+        "mappings": [["21", "EURUSD"]],
+        "messages": ["8=FIX.4.4|9=999|35=S|131=99|10=000|", "8=FIX.4.4|9=7|35=S|131=21|10=001|"]
+      },
+      "note": "the second message does change, so both 9 and 10 are rebuilt",
+      "expected": [["8=FIX.4.4|9=999|35=S|131=99|10=000|", "8=FIX.4.4|9=16|35=S|131=EURUSD|10=143|"]]
+    },
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 4, "m": 5, "maxFields": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": [
+        ["8=FIX.4.4|9=23|35=0|776=H7IE.|131=ifn|10=103|", "8=FIX.4.4|9=15|35=D|428=93085|10=185|", "8=FIX.4.4|9=37|35=0|131=K94|276=JJuKpF|732=LkIfpq-U|10=207|", "8=FIX.4.4|9=999|35=0|580=TgwbC|874=93085|131=qG|131=0mRn=JEY|10=176|"],
+        ["8=FIX.4.4|9=31|35=S|131=RBeq|1310=6Az|667=lQ4|10=218|", "8=FIX.4.4|9=51|35=D|84=568583|131=Jb3|131=kLF:|131=K M|482=916866|10=020|", "8=FIX.4.4|9=17|35=S|1310=664889|10=049|", "8=FIX.4.4|9=12|35=0|1310=p|10=048|"],
+        ["8=FIX.4.4|9=33|35=8|301=416370|131=YgHx|919=YqC|10=006|", "8=FIX.4.4|9=16|35=D|667=499625|10=249|", "8=FIX.4.4|9=76|35=0|131=z_UspOtahD8m33|97=416370|789=kPE9tsG6|131=oK0Q5|131=z_UspOtahD8m33|10=218|", "8=FIX.4.4|9=49|35=S|131=AxJqpx6|287=201497|131=diYuxm|13=201497|10=002|"],
+        ["8=FIX.4.4|9=999|35=D|1310=rVv|91=187758|372=701155|10=006|", "8=FIX.4.4|9=54|35=S|810=701155|832=3|132=LaSNo|883=769647|528=tsEobs|10=240|", "8=FIX.4.4|9=54|35=0|132=50257|363=769647|13=_B|131=xDqA=M6H|131=/9fK|10=031|", "8=FIX.4.4|9=18|35=0|976=uoWzHhLn|10=198|"],
+        ["8=FIX.4.4|9=36|35=8|973=756119|504=712236|131=kT11|10=223|", "8=FIX.4.4|9=43|35=S|42=8e6W:e|109=283877|773=m|414=.r2MXS|10=202|", "8=FIX.4.4|9=999|35=D|1310=283877|475=712236|952=Yz|10=214|", "8=FIX.4.4|9=55|35=0|131=f5gsTJIVta|1310=46057|987=iso|810=/cPA.wwc=TB|10=021|"],
+        ["8=FIX.4.4|9=999|35=D|1310=X SU|10=247|", "8=FIX.4.4|9=24|35=D|131=q|1310=SqI=30K|10=142|", "8=FIX.4.4|9=29|35=S|131=EY|13=gp|878=148108|10=227|", "8=FIX.4.4|9=17|35=D|1310=162100|10=003|"],
+        ["8=FIX.4.4|9=66|35=0|131=B4MNSp_4Bs|338=nUfeskI2=HK|1310=561241|132=820106|96=X=E|10=246|", "8=FIX.4.4|9=16|35=S|185=561241|10=243|", "8=FIX.4.4|9=56|35=D|131=I8Ae7ZRX5FL|132=hHx|131=I8Ae7ZRX5FL|837=204335|10=079|", "8=FIX.4.4|9=26|35=S|131= ri|131=gE s1lYN|10=132|"],
+        ["8=FIX.4.4|9=18|35=0|131=:xn-ySD9|10=044|", "8=FIX.4.4|9=16|35=8|956=647095|10=234|", "8=FIX.4.4|9=27|35=S|945=hPJk6W|354=186316|10=078|", "8=FIX.4.4|9=67|35=8|696=gx-3B|1310=186316|131=szSVq3rH1:yOEX|1310=5chUu=Z|131=GeN|10=035|"]
+      ]
+    },
+    {
+      "id": "random-medium",
+      "kind": "random",
+      "title": "300 messages",
+      "generator": "random",
+      "params": { "n": 300, "m": 200, "maxFields": 10, "tag": 48 },
+      "seeds": [1, 2],
+      "expectedHash": ["16400ded8e68a90da3fcba83f2222ade4f3ecb5d891e56533a0c5cdf279ac7a4", "298feb212460db3725945f8b1e495558531ce9ca005da0a333d566893aae6d64"],
+      "expectedPreview": ["[\"8=FIX.4.4|9=43|35=D|48=7M|369=198332|493=KKw_hTyS|48=WW72|10=033|\",\"8=FIX.4.4|9=19|35=S|48=JAz=3|48=R|10=125|\",\"8=FIX.4.4|9=126|35=D|48=PzHNAcwG1NB|48=n674|48…", "[\"8=FIX.4.4|9=75|35=D|683=A2QS-R52|480=z4K|48=X|48=JWhXI|593=WX|661=73442|931=873927|48=oP1|10=098|\",\"8=FIX.4.4|9=25|35=0|48=F3qZcbL|121=NZoZ|10=126|\",\"8=FIX.4.…"]
+    },
+    {
+      "id": "stress",
+      "kind": "stress",
+      "title": "2·10⁴ messages, 2·10⁴ mappings",
+      "generator": "random",
+      "params": { "n": 20000, "m": 20000, "maxFields": 14, "maxLen": 12 },
+      "seeds": [1],
+      "expectedHash": ["30285a2339e5b63b764517532aca09ab4ec9c1b66dfb5119a29cf656936dcc81"],
+      "expectedPreview": ["[\"8=FIX.4.4|9=161|35=S|131=RcFcYo5BmU8n|649=480027|131=gYCH:KIRkz_0=LO|572=755701|132=M45Z0pYD1|560=300307|360=679696|131=o1WyKHZ7XHt1|79=dtb9e5COP|131=x_zoZY1x…"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "m": 5000, "maxFields": 12 },
+    "sizeParam": "n",
+    "sizes": [2500, 5000, 10000, 20000],
+    "seed": 4,
+    "expectedHash": ["691b32e611033dd9ca0f31ffd36526285db12819ee19256c1795926c13beb2d0", "59b28fec71bf46bf8f4248b46e099ddcbcb2d25950d981939808f896324a68a4", "8b7bdfddf02ed605409178dcd45ef20f5ff1ca08d4fc082720d719088d12898e", "05875861754077a2cce6d14d3ada4330621a44ef153c80a5ee16bd273ea4cb41"],
+    "expectedPreview": ["[\"8=FIX.4.4|9=121|35=D|609=C|890=70243|13=sXQpVh|727=miPSAA|131=Wx2e0|278=815614|131=8LKD|131=Om|935=ifYc|547=173675|246=nX=QKX|234=229839|10=115|\",\"8=FIX.4.4|9…", "[\"8=FIX.4.4|9=121|35=D|609=C|890=70243|13=sXQpVh|727=miPSAA|131=Wx2e0|278=815614|131=8LKD|131=Om|935=ifYc|547=173675|246=nX=QKX|234=229839|10=115|\",\"8=FIX.4.4|9…", "[\"8=FIX.4.4|9=121|35=D|609=C|890=70243|13=sXQpVh|727=miPSAA|131=Wx2e0|278=815614|131=8LKD|131=Om|935=ifYc|547=173675|246=nX=QKX|234=229839|10=115|\",\"8=FIX.4.4|9…", "[\"8=FIX.4.4|9=121|35=D|609=C|890=70243|13=sXQpVh|727=miPSAA|131=Wx2e0|278=815614|131=8LKD|131=Om|935=ifYc|547=173675|246=nX=QKX|234=229839|10=115|\",\"8=FIX.4.4|9…"]
+  }
+}

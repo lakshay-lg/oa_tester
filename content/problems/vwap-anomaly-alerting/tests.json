@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Worked example",
+      "input": { "price": [100, 102, 98, 130, 101, 99], "quantity": [2, 1, 1, 1, 2, 3], "queries": [[0, 5, 2, 3]] },
+      "output": [2],
+      "explanation": "VWAP_main = 1029 / 10 = 102.9, so the band is 97.755 to 108.045. Defective windows: [0,1], [0,2], [1,2], [2,4], [3,5], [4,5]. An alert at index 1 covers the first three and one at index 4 covers the rest."
+    },
+    {
+      "id": "none",
+      "kind": "edge",
+      "title": "No defective window",
+      "input": { "price": [100, 200], "quantity": [1, 1], "queries": [[0, 1, 1, 1]] },
+      "output": [0]
+    },
+    {
+      "id": "boundary-in",
+      "kind": "edge",
+      "title": "Exactly 5% away counts",
+      "input": { "price": [100, 105, 95], "quantity": [1, 1, 1], "queries": [[0, 2, 1, 1]] },
+      "output": [3],
+      "note": "the 5% bound is inclusive"
+    },
+    {
+      "id": "boundary-out",
+      "kind": "edge",
+      "title": "Just past 5% does not",
+      "input": { "price": [1000, 1051, 949], "quantity": [1, 1, 1], "queries": [[0, 2, 1, 1]] },
+      "output": [1]
+    },
+    {
+      "id": "whole-window",
+      "kind": "edge",
+      "title": "Only the whole window allowed",
+      "input": { "price": [5, 900, 3, 70], "quantity": [9, 1, 4, 2], "queries": [[0, 3, 4, 4], [1, 2, 2, 2]] },
+      "note": "a window always matches its own VWAP",
+      "output": [1, 1]
+    },
+    {
+      "id": "big-values",
+      "kind": "edge",
+      "title": "Prices and quantities at 10⁹",
+      "input": {
+        "price": [1000000000, 999999999, 1000000000, 1],
+        "quantity": [1000000000, 1000000000, 999999999, 1000000000],
+        "queries": [[0, 3, 1, 2], [0, 2, 1, 1]]
+      },
+      "note": "products pass 64 bits",
+      "output": [0, 3]
+    },
+    {
+      "id": "many-queries",
+      "kind": "edge",
+      "title": "Several queries on one tape",
+      "input": {
+        "price": [10, 11, 10, 30, 31, 10, 9, 10],
+        "quantity": [5, 5, 5, 1, 1, 5, 5, 5],
+        "queries": [[0, 7, 1, 2], [3, 4, 1, 1], [0, 2, 2, 3], [2, 6, 1, 5]]
+      },
+      "output": [1, 2, 1, 1]
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-market",
+      "kind": "random",
+      "title": "Random tape, small",
+      "generator": "market",
+      "params": { "n": 14, "nMin": 2, "q": 4, "base": 1000, "maxQty": 20, "spike": 0.2 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "expected": [
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [2, 2, 2, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [2, 3, 2, 4],
+        [1, 1, 1, 6],
+        [4, 1, 1, 4],
+        [2, 1, 3, 1]
+      ]
+    },
+    {
+      "id": "random-wide",
+      "kind": "random",
+      "title": "Random wide values, small",
+      "generator": "wide",
+      "params": { "n": 10, "nMin": 2, "q": 4 },
+      "seeds": [1, 2, 3, 4, 5],
+      "expected": [[1, 1, 1, 1], [1, 1, 1, 1], [0, 1, 1, 1], [1, 0, 1, 1], [2, 1, 1, 1]]
+    },
+    {
+      "id": "random-medium",
+      "kind": "random",
+      "title": "Tape of 300 trades",
+      "brute": false,
+      "generator": "market",
+      "params": { "n": 300, "q": 30 },
+      "seeds": [1, 2],
+      "expected": [
+        [2, 1, 4, 1, 21, 1, 1, 1, 13, 1, 1, 3, 17, 4, 2, 1, 34, 3, 1, 5, 1, 2, 9, 2, 1, 1, 1, 2, 17, 16],
+        [4, 1, 2, 2, 3, 4, 1, 3, 2, 3, 1, 9, 6, 3, 4, 3, 9, 2, 23, 3, 1, 1, 1, 17, 1, 4, 23, 4, 1, 1]
+      ]
+    },
+    {
+      "id": "stress-market",
+      "kind": "stress",
+      "title": "N = 1000, 100 queries",
+      "generator": "market",
+      "params": { "n": 1000, "q": 100 },
+      "seeds": [1],
+      "expected": [
+        [1, 2, 1, 2, 1, 1, 3, 1, 3, 1, 6, 3, 1, 3, 1, 7, 1, 2, 1, 1, 2, 2, 1, 2, 2, 2, 3, 1, 6, 1, 9, 1, 5, 2, 1, 25, 1, 1, 2, 78, 2, 4, 2, 1, 1, 3, 1, 1, 1, 7, 1, 1, 1, 6, 1, 25, 1, 1, 4, 1, 1, 3, 12, 1, 4, 7, 2, 9, 4, 1, 2, 1, 1, 1, 1, 3, 1, 2, 2, 1, 1, 3, 1, 9, 5, 2, 1, 3, 1, 1, 5, 1, 1, 3, 2, 6, 1, 3, 1, 7]
+      ]
+    },
+    {
+      "id": "stress-wide",
+      "kind": "stress",
+      "title": "N = 1000, values up to 10⁹",
+      "generator": "wide",
+      "params": { "n": 1000, "q": 100 },
+      "seeds": [1],
+      "expected": [
+        [5, 4, 5, 3, 9, 2, 1, 1, 0, 25, 7, 1, 1, 2, 6, 7, 12, 2, 4, 3, 14, 9, 10, 2, 2, 3, 6, 1, 7, 1, 11, 3, 2, 2, 0, 1, 5, 65, 2, 1, 8, 13, 2, 7, 2, 4, 12, 2, 2, 10, 1, 9, 4, 1, 2, 7, 9, 12, 1, 2, 7, 1, 1, 3, 159, 2, 15, 7, 2, 6, 1, 17, 1, 1, 4, 12, 1, 1, 2, 18, 3, 2, 4, 5, 2, 2, 7, 7, 2, 1, 3, 34, 4, 9, 34, 3, 2, 8, 2, 7]
+      ]
+    },
+    {
+      "id": "stress-clusters",
+      "kind": "stress",
+      "title": "N = 1000, two price clusters (long scans)",
+      "generator": "twoClusters",
+      "params": { "n": 1000, "q": 10 },
+      "seeds": [1],
+      "expected": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+    }
+  ],
+  "scaling": {
+    "generator": "twoClusters",
+    "params": { "q": 20 },
+    "sizeParam": "n",
+    "sizes": [250, 500, 1000, 2000],
+    "seed": 1,
+    "expected": [
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    ]
+  }
+}

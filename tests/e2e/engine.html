@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>engine smoke test</title></head>
+<body><pre id="log"></pre>
+<script type="module">
+import { runJudge } from '../../engines/judge.js';
+import { parse } from '../../judge/json.js';
+
+const log = (o) => { console.log(JSON.stringify(o)); document.getElementById('log').textContent += JSON.stringify(o) + '\n'; };
+const base = new URL('../../content/problems/', location.href);
+async function load(id) {
+  const dir = new URL(id + '/', base);
+  const problem = parse(await (await fetch(new URL('problem.json', dir))).text());
+  const suiteText = await (await fetch(new URL('tests.json', dir))).text();
+  const file = async (n) => { const r = await fetch(new URL(n, dir)); return r.ok ? r.text() : null; };
+  const sql = problem.type === 'sql';
+  return { problem, suiteText, genUrl: new URL('gen.js', dir).href, cpp: sql ? null : await file('solution.cpp'), py: sql ? null : await file('solution.py'), sql: sql ? await file('solution.sql') : null };
+}
+window.runCase = async (id, lang, code, kind = 'submit', extra = {}) => {
+  const P = await load(id);
+  const events = [];
+  const t0 = performance.now();
+  const res = await runJudge({ problem: P.problem, suiteText: P.suiteText, genUrl: P.genUrl, lang, code: code ?? (lang === 'cpp' ? P.cpp : lang === 'python' ? P.py : P.sql), kind, referenceCode: lang === 'cpp' ? P.cpp : lang === 'python' ? P.py : P.sql, onEvent: (e) => { if (e.type === 'engine' && e.stage !== 'download') events.push(e.stage); }, ...extra });
+  const s = res.summary;
+  return { id, lang, kind, verdict: s.verdict, passed: s.passed, total: s.total, maxTimeMs: s.maxTimeMs && +s.maxTimeMs.toFixed(2), maxMemMB: s.maxMemBytes && +(s.maxMemBytes / 1048576).toFixed(2), compileMs: s.compileMs, totalMs: Math.round(performance.now() - t0), limit: s.limits?.timeMs, failing: s.failing && { id: s.failing.id, verdict: s.failing.verdict, message: (s.failing.message || '').slice(0, 300), expected: s.failing.expected?.slice(0, 80), actual: s.failing.actual?.slice(0, 80) }, message: s.message?.slice?.(0, 600), complexity: s.complexity && { time: s.complexity.time, memory: s.complexity.memory, vs: s.complexity.timeVsExpected, points: s.complexity.points }, stages: [...new Set(events)] };
+};
+window.__ready = true;
+</script></body></html>

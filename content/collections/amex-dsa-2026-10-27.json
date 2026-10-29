@@ -1,0 +1,14 @@
+{
+  "id": "amex-dsa-2026-10-27",
+  "title": "Amex DS&A OA, 27 Oct 2026 (IIT Roorkee)",
+  "company": "american-express",
+  "date": "2026-10-27",
+  "platform": "MCQs plus one SQL question (SQLite)",
+  "durationMin": 30,
+  "summary": "The Data Engineer / Data Science & Analytics paper: 13 MCQs and one SQL question.",
+  "notes": "The mix is about one third tech (Python, pandas, SQL), one third aptitude, and a few judgement and GenAI questions.\n\n**Tactics that held up on this paper**\n\n- Scenario and GenAI MCQs: pick the balanced, professional option (clarify and cover both; shorten and structure the prompt). Reject anything that ignores instructions or alters data.\n- SQL: think about NULLs, empty tables, and AND vs OR in HAVING before you submit.\n\nThe duration is a practice suggestion; the real paper's timing was not recorded.",
+  "items": [
+    { "type": "mcq", "id": "amex-dsa-2026-10-27", "section": "13 MCQs" },
+    { "type": "problem", "id": "prepaid-wallet-balance", "section": "SQL question" }
+  ]
+}

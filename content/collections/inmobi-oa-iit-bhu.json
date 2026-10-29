@@ -1,0 +1,15 @@
+{
+  "id": "inmobi-oa-iit-bhu",
+  "title": "InMobi OA, IIT (BHU)",
+  "company": "inmobi",
+  "date": "2026",
+  "platform": "DoSelect: full programs reading stdin and writing stdout",
+  "durationMin": 90,
+  "summary": "Three coding problems from the InMobi assessment on DoSelect, cleaned up from the shared PDF.",
+  "notes": "**Platform notes (DoSelect)**\n\n- You write the whole program, Codeforces style: read with `cin`, print with `cout`. There is no function stub to fill in.\n- Compiler errors are not shown properly on the platform. Compile somewhere first if you can, and stick to the standard headers the template includes (`<iostream>`, `<vector>`, `<algorithm>`) rather than relying on `<bits/stdc++.h>`.\n- Read the input format carefully. In Count Nice Subarrays the array length is not given, so you read numbers until input ends.",
+  "items": [
+    { "type": "problem", "id": "circular-defense", "section": "Question 1" },
+    { "type": "problem", "id": "campaign-wave-analyzer", "section": "Question 2" },
+    { "type": "problem", "id": "count-nice-subarrays", "section": "Question 3" }
+  ]
+}
