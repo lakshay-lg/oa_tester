@@ -1,0 +1,39 @@
+{
+  "id": "cses-distinct-values-subsequences",
+  "title": "Distinct Values Subsequences",
+  "number": 30,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "combinatorics",
+    "sorting",
+    "math"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3421
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "A subsequence with distinct values uses each value at most once. For a value that occurs c times, how many choices are there?",
+    "Either skip the value or take one of its c occurrences: c + 1 choices, independently for every value.",
+    "Multiply (c + 1) over all distinct values modulo 10⁹ + 7, then subtract 1 for the empty subsequence."
+  ],
+  "notes": []
+}

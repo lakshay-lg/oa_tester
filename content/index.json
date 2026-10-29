@@ -1,5 +1,5 @@
 {
- "version": "5e3169503666",
+ "version": "d8fc7ba2b783",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -731,6 +731,188 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-distinct-values-subarrays",
+   "number": 29,
+   "title": "Distinct Values Subarrays",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sliding-window",
+    "two-pointers",
+    "hashing"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3420,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-distinct-values-subsequences",
+   "number": 30,
+   "title": "Distinct Values Subsequences",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "combinatorics",
+    "sorting",
+    "math"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3421,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-josephus-problem-i",
+   "number": 31,
+   "title": "Josephus Problem I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "simulation",
+    "queues"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2162,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-josephus-problem-ii",
+   "number": 32,
+   "title": "Josephus Problem II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "fenwick-tree",
+    "binary-search",
+    "simulation"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2163,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-nested-ranges-check",
+   "number": 33,
+   "title": "Nested Ranges Check",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "sorting",
+    "sweep-line",
+    "intervals"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2168,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-nested-ranges-count",
+   "number": 34,
+   "title": "Nested Ranges Count",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "fenwick-tree",
+    "sorting",
+    "coordinate-compression"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2169,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-room-allocation",
+   "number": 35,
+   "title": "Room Allocation",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "greedy",
+    "sorting",
+    "heaps"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1164,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -933,7 +1115,7 @@
      "id": "sorting-and-searching",
      "title": "Sorting and Searching",
      "count": 35,
-     "built": 15,
+     "built": 22,
      "items": [
       {
        "title": "Distinct Numbers",
@@ -1028,43 +1210,43 @@
       {
        "title": "Distinct Values Subarrays",
        "url": "https://cses.fi/problemset/task/3420",
-       "problem": null,
+       "problem": "cses-distinct-values-subarrays",
        "cses": 3420
       },
       {
        "title": "Distinct Values Subsequences",
        "url": "https://cses.fi/problemset/task/3421",
-       "problem": null,
+       "problem": "cses-distinct-values-subsequences",
        "cses": 3421
       },
       {
        "title": "Josephus Problem I",
        "url": "https://cses.fi/problemset/task/2162",
-       "problem": null,
+       "problem": "cses-josephus-problem-i",
        "cses": 2162
       },
       {
        "title": "Josephus Problem II",
        "url": "https://cses.fi/problemset/task/2163",
-       "problem": null,
+       "problem": "cses-josephus-problem-ii",
        "cses": 2163
       },
       {
        "title": "Nested Ranges Check",
        "url": "https://cses.fi/problemset/task/2168",
-       "problem": null,
+       "problem": "cses-nested-ranges-check",
        "cses": 2168
       },
       {
        "title": "Nested Ranges Count",
        "url": "https://cses.fi/problemset/task/2169",
-       "problem": null,
+       "problem": "cses-nested-ranges-count",
        "cses": 2169
       },
       {
        "title": "Room Allocation",
        "url": "https://cses.fi/problemset/task/1164",
-       "problem": null,
+       "problem": "cses-room-allocation",
        "cses": 1164
       },
       {
@@ -2397,7 +2579,7 @@
     }
    ],
    "count": 231,
-   "built": 15
+   "built": 22
   }
  ],
  "companies": [
@@ -2434,23 +2616,35 @@
  ],
  "topics": [
   {
-   "id": "greedy",
-   "count": 12
+   "id": "sorting",
+   "count": 16
   },
   {
-   "id": "sorting",
-   "count": 12
+   "id": "greedy",
+   "count": 13
   },
   {
    "id": "hashing",
-   "count": 6
+   "count": 7
   },
   {
    "id": "binary-search",
-   "count": 4
+   "count": 5
+  },
+  {
+   "id": "two-pointers",
+   "count": 5
   },
   {
    "id": "dynamic-programming",
+   "count": 4
+  },
+  {
+   "id": "intervals",
+   "count": 4
+  },
+  {
+   "id": "math",
    "count": 4
   },
   {
@@ -2458,7 +2652,7 @@
    "count": 4
   },
   {
-   "id": "two-pointers",
+   "id": "simulation",
    "count": 4
   },
   {
@@ -2466,31 +2660,27 @@
    "count": 3
   },
   {
-   "id": "intervals",
-   "count": 3
-  },
-  {
-   "id": "math",
-   "count": 3
-  },
-  {
    "id": "ordered-set",
    "count": 3
+  },
+  {
+   "id": "sliding-window",
+   "count": 3
+  },
+  {
+   "id": "fenwick-tree",
+   "count": 2
   },
   {
    "id": "permutations",
    "count": 2
   },
   {
-   "id": "simulation",
-   "count": 2
-  },
-  {
-   "id": "sliding-window",
-   "count": 2
-  },
-  {
    "id": "strings",
+   "count": 2
+  },
+  {
+   "id": "sweep-line",
    "count": 2
   },
   {
@@ -2506,6 +2696,14 @@
    "count": 1
   },
   {
+   "id": "combinatorics",
+   "count": 1
+  },
+  {
+   "id": "coordinate-compression",
+   "count": 1
+  },
+  {
    "id": "graphs",
    "count": 1
   },
@@ -2518,6 +2716,10 @@
    "count": 1
   },
   {
+   "id": "heaps",
+   "count": 1
+  },
+  {
    "id": "parity",
    "count": 1
   },
@@ -2526,15 +2728,15 @@
    "count": 1
   },
   {
+   "id": "queues",
+   "count": 1
+  },
+  {
    "id": "sets",
    "count": 1
   },
   {
    "id": "sql",
-   "count": 1
-  },
-  {
-   "id": "sweep-line",
    "count": 1
   },
   {

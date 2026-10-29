@@ -1,0 +1,39 @@
+{
+  "id": "cses-distinct-values-subarrays",
+  "title": "Distinct Values Subarrays",
+  "number": 29,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sliding-window",
+    "two-pointers",
+    "hashing"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3420
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "For each right end i, which left ends give a subarray without repeats? They form one contiguous range.",
+    "Let left(i) be the smallest valid left end. It never decreases as i grows, so a sliding window finds it.",
+    "Add i − left + 1 for each i, moving left past the previous occurrence of x[i] when needed. The total reaches n(n + 1)/2 ≈ 2·10¹⁰: 64-bit."
+  ],
+  "notes": []
+}

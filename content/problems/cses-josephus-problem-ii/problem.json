@@ -1,0 +1,39 @@
+{
+  "id": "cses-josephus-problem-ii",
+  "title": "Josephus Problem II",
+  "number": 32,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "fenwick-tree",
+    "binary-search",
+    "simulation"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2163
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Number the children still in the circle 0 … r − 1 by their current order. If the next count starts at index p, the removed child is at index (p + k) mod r.",
+    "After that removal the next count starts at the same index (the following child slides into it), modulo the new size.",
+    "You need \"the j-th child still present\" quickly: keep a Fenwick tree of 0/1 presence and find the j-th one by binary lifting in O(log n). (__gnu_pbds is not available here.)"
+  ],
+  "notes": []
+}

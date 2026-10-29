@@ -1,0 +1,39 @@
+{
+  "id": "cses-nested-ranges-count",
+  "title": "Nested Ranges Count",
+  "number": 34,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "fenwick-tree",
+    "sorting",
+    "coordinate-compression"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2169
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Use the order from Nested Ranges Check: left end ascending, right end descending on ties. The ranges containing range i are exactly the earlier ones whose right end is ≥ yᵢ.",
+    "Count them with a Fenwick tree over right ends: sweep forward, query \"how many inserted right ends are ≥ yᵢ\", then insert yᵢ.",
+    "For \"how many ranges does i contain\", sweep backward and count inserted right ends ≤ yᵢ. Right ends go up to 10⁹, so compress them first."
+  ],
+  "notes": []
+}

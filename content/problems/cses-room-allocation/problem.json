@@ -1,0 +1,40 @@
+{
+  "id": "cses-room-allocation",
+  "title": "Room Allocation",
+  "number": 35,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "greedy",
+    "sorting",
+    "heaps"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1164
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "The minimum number of rooms is the largest number of customers staying on the same day. The question is how to achieve it.",
+    "Handle customers in order of arrival. When one arrives, can any room be reused? Only one whose current guest left on an earlier day.",
+    "Keep the occupied rooms in a min-heap by departure day. If the earliest departure is before the new arrival, reuse that room; otherwise open a new one."
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cses-nested-ranges-check",
+  "title": "Nested Ranges Check",
+  "number": 33,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "sorting",
+    "sweep-line",
+    "intervals"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2168
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Sort the ranges by left end ascending and, for equal left ends, by right end descending. Then any range that contains range i comes before it.",
+    "Range i is contained in some earlier range exactly when the largest right end seen before it is ≥ yᵢ.",
+    "Symmetrically, sweep from the end: range i contains some later range exactly when the smallest right end after it is ≤ yᵢ."
+  ],
+  "notes": []
+}

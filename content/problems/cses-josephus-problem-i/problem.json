@@ -1,0 +1,38 @@
+{
+  "id": "cses-josephus-problem-i",
+  "title": "Josephus Problem I",
+  "number": 31,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "simulation",
+    "queues"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2162
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Model the circle as a queue: the front is the next child to be considered.",
+    "Each step: move the front child to the back (skipped), then remove the new front child and print them.",
+    "Each step is one push and two pops, and every step removes a child, so there are exactly n steps: O(n) in total."
+  ],
+  "notes": []
+}

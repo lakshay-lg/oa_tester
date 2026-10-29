@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4\n1 6\n2 4\n4 8\n3 6\n",
+      "output": "1 0 0 0\n0 1 0 1\n",
+      "explanation": "[1, 6] contains [2, 4] and [3, 6]."
+    },
+    { "id": "one", "kind": "edge", "title": "One range", "input": "1\n1 2\n", "output": "0\n0\n" },
+    {
+      "id": "same-left",
+      "kind": "edge",
+      "title": "Same left end",
+      "input": "2\n1 4\n1 6\n",
+      "output": "0 1\n1 0\n",
+      "note": "needs the tie-break on equal x"
+    },
+    {
+      "id": "same-right",
+      "kind": "edge",
+      "title": "Same right end",
+      "input": "2\n3 9\n1 9\n",
+      "output": "0 1\n1 0\n"
+    },
+    {
+      "id": "disjoint",
+      "kind": "edge",
+      "title": "No nesting",
+      "input": "3\n1 2\n3 4\n5 6\n",
+      "output": "0 0 0\n0 0 0\n"
+    },
+    {
+      "id": "crossing",
+      "kind": "edge",
+      "title": "Overlapping, not nested",
+      "input": "2\n1 5\n3 8\n",
+      "output": "0 0\n0 0\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "maxC": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["0 0 0 1 0\n1 0 1 0 0\n", "0 0 0 1 1 0 1 0\n1 1 1 0 0 1 0 1\n", "0 0 0 0 1 1\n1 1 1 1 0 0\n", "0 0\n0 0\n", "0 0\n0 0\n", "0 0\n0 0\n", "1 0 1\n0 1 0\n", "0 0\n0 0\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 500",
+      "generator": "random",
+      "params": { "n": 500, "maxC": 1000 },
+      "seeds": [1, 2],
+      "expectedHash": ["73e35efd44840faca15e920879e577092442735f7e268de6cf280d5c2d4a70f6", "021ae4959c053b73e0ac349edb848e8ca6fd1732fe1a442552e656a93911ae6a"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 0 …", "1 1 1 1 1 1 0 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["b2d97123cbe9bd2f6f3767092a079d93eb66b6b5f4161446ac5e51defe0a067d"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …"]
+    },
+    {
+      "id": "stress-nested",
+      "kind": "stress",
+      "title": "n = 2·10⁵, one nested chain",
+      "generator": "nested",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["c66381e97533eaf02d926cd0e5de185595c6d3eb32e31291241add119fc4986e"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["9dc3552c1049ac6107a5700005c48269f3ef2fd486567b5dc83eab865105e12b", "427b4cd165c79ef287b55bd4208e454aa91d4ea08cdcf93b55088b6952b50c04", "ec463710c0e3304ab30dbb0a2828164e1fd3064181f2c154177ee83ca66619fc", "b9139fb753031822ac509e6ec274126fbebafc08f2ec83fb5a4f75f01fa4a0a8"],
+    "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …", "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …", "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …", "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …"]
+  }
+}

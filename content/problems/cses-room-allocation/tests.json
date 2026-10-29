@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3\n1 2\n2 4\n4 4\n",
+      "output": "2\n1 2 1\n",
+      "explanation": "Customers 1 and 2 both stay on day 2, and customers 2 and 3 both on day 4, so two rooms are needed. Any optimal allocation is accepted."
+    },
+    { "id": "one", "kind": "edge", "title": "One customer", "input": "1\n5 5\n", "output": "1\n1\n" },
+    {
+      "id": "same-day-handover",
+      "kind": "edge",
+      "title": "Leave and arrive on the same day",
+      "input": "2\n1 3\n3 5\n",
+      "output": "2\n1 2\n",
+      "note": "day 3 is shared"
+    },
+    {
+      "id": "next-day",
+      "kind": "edge",
+      "title": "Arrive the day after",
+      "input": "2\n1 3\n4 5\n",
+      "output": "1\n1 1\n"
+    },
+    {
+      "id": "identical",
+      "kind": "edge",
+      "title": "Identical stays",
+      "input": "3\n2 2\n2 2\n2 2\n",
+      "output": "3\n1 2 3\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "maxDay": 12, "maxLen": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 500",
+      "generator": "random",
+      "params": { "n": 500, "maxDay": 2000, "maxLen": 100 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, long stays",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-short",
+      "kind": "stress",
+      "title": "n = 2·10⁵, short stays",
+      "generator": "random",
+      "params": { "n": 200000, "maxDay": 1000000, "maxLen": 50 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "maxLen": 1000000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1
+  }
+}
