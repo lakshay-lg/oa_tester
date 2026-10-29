@@ -1,5 +1,5 @@
 {
- "version": "c13225b4ba8d",
+ "version": "da86139229e0",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -534,7 +534,1485 @@
    ]
   }
  ],
- "sheets": [],
+ "sheets": [
+  {
+   "id": "cses",
+   "title": "CSES Problem Set",
+   "short": "CSES",
+   "description": "Ten sections of the CSES Problem Set, from Sorting and Searching to Advanced Graph Problems. Problems built here run on the in-browser judge with hidden tests; every one links to CSES for the official tests.",
+   "url": "https://cses.fi/problemset/",
+   "sections": [
+    {
+     "id": "sorting-and-searching",
+     "title": "Sorting and Searching",
+     "count": 35,
+     "built": 0,
+     "items": [
+      {
+       "title": "Distinct Numbers",
+       "url": "https://cses.fi/problemset/task/1621",
+       "problem": null,
+       "cses": 1621
+      },
+      {
+       "title": "Apartments",
+       "url": "https://cses.fi/problemset/task/1084",
+       "problem": null,
+       "cses": 1084
+      },
+      {
+       "title": "Ferris Wheel",
+       "url": "https://cses.fi/problemset/task/1090",
+       "problem": null,
+       "cses": 1090
+      },
+      {
+       "title": "Concert Tickets",
+       "url": "https://cses.fi/problemset/task/1091",
+       "problem": null,
+       "cses": 1091
+      },
+      {
+       "title": "Restaurant Customers",
+       "url": "https://cses.fi/problemset/task/1619",
+       "problem": null,
+       "cses": 1619
+      },
+      {
+       "title": "Movie Festival",
+       "url": "https://cses.fi/problemset/task/1629",
+       "problem": null,
+       "cses": 1629
+      },
+      {
+       "title": "Sum of Two Values",
+       "url": "https://cses.fi/problemset/task/1640",
+       "problem": null,
+       "cses": 1640
+      },
+      {
+       "title": "Maximum Subarray Sum",
+       "url": "https://cses.fi/problemset/task/1643",
+       "problem": null,
+       "cses": 1643
+      },
+      {
+       "title": "Stick Lengths",
+       "url": "https://cses.fi/problemset/task/1074",
+       "problem": null,
+       "cses": 1074
+      },
+      {
+       "title": "Missing Coin Sum",
+       "url": "https://cses.fi/problemset/task/2183",
+       "problem": null,
+       "cses": 2183
+      },
+      {
+       "title": "Collecting Numbers",
+       "url": "https://cses.fi/problemset/task/2216",
+       "problem": null,
+       "cses": 2216
+      },
+      {
+       "title": "Collecting Numbers II",
+       "url": "https://cses.fi/problemset/task/2217",
+       "problem": null,
+       "cses": 2217
+      },
+      {
+       "title": "Playlist",
+       "url": "https://cses.fi/problemset/task/1141",
+       "problem": null,
+       "cses": 1141
+      },
+      {
+       "title": "Towers",
+       "url": "https://cses.fi/problemset/task/1073",
+       "problem": null,
+       "cses": 1073
+      },
+      {
+       "title": "Traffic Lights",
+       "url": "https://cses.fi/problemset/task/1163",
+       "problem": null,
+       "cses": 1163
+      },
+      {
+       "title": "Distinct Values Subarrays",
+       "url": "https://cses.fi/problemset/task/3420",
+       "problem": null,
+       "cses": 3420
+      },
+      {
+       "title": "Distinct Values Subsequences",
+       "url": "https://cses.fi/problemset/task/3421",
+       "problem": null,
+       "cses": 3421
+      },
+      {
+       "title": "Josephus Problem I",
+       "url": "https://cses.fi/problemset/task/2162",
+       "problem": null,
+       "cses": 2162
+      },
+      {
+       "title": "Josephus Problem II",
+       "url": "https://cses.fi/problemset/task/2163",
+       "problem": null,
+       "cses": 2163
+      },
+      {
+       "title": "Nested Ranges Check",
+       "url": "https://cses.fi/problemset/task/2168",
+       "problem": null,
+       "cses": 2168
+      },
+      {
+       "title": "Nested Ranges Count",
+       "url": "https://cses.fi/problemset/task/2169",
+       "problem": null,
+       "cses": 2169
+      },
+      {
+       "title": "Room Allocation",
+       "url": "https://cses.fi/problemset/task/1164",
+       "problem": null,
+       "cses": 1164
+      },
+      {
+       "title": "Factory Machines",
+       "url": "https://cses.fi/problemset/task/1620",
+       "problem": null,
+       "cses": 1620
+      },
+      {
+       "title": "Tasks and Deadlines",
+       "url": "https://cses.fi/problemset/task/1630",
+       "problem": null,
+       "cses": 1630
+      },
+      {
+       "title": "Reading Books",
+       "url": "https://cses.fi/problemset/task/1631",
+       "problem": null,
+       "cses": 1631
+      },
+      {
+       "title": "Sum of Three Values",
+       "url": "https://cses.fi/problemset/task/1641",
+       "problem": null,
+       "cses": 1641
+      },
+      {
+       "title": "Sum of Four Values",
+       "url": "https://cses.fi/problemset/task/1642",
+       "problem": null,
+       "cses": 1642
+      },
+      {
+       "title": "Nearest Smaller Values",
+       "url": "https://cses.fi/problemset/task/1645",
+       "problem": null,
+       "cses": 1645
+      },
+      {
+       "title": "Subarray Sums I",
+       "url": "https://cses.fi/problemset/task/1660",
+       "problem": null,
+       "cses": 1660
+      },
+      {
+       "title": "Subarray Sums II",
+       "url": "https://cses.fi/problemset/task/1661",
+       "problem": null,
+       "cses": 1661
+      },
+      {
+       "title": "Subarray Divisibility",
+       "url": "https://cses.fi/problemset/task/1662",
+       "problem": null,
+       "cses": 1662
+      },
+      {
+       "title": "Distinct Values Subarrays II",
+       "url": "https://cses.fi/problemset/task/2428",
+       "problem": null,
+       "cses": 2428
+      },
+      {
+       "title": "Array Division",
+       "url": "https://cses.fi/problemset/task/1085",
+       "problem": null,
+       "cses": 1085
+      },
+      {
+       "title": "Movie Festival II",
+       "url": "https://cses.fi/problemset/task/1632",
+       "problem": null,
+       "cses": 1632
+      },
+      {
+       "title": "Maximum Subarray Sum II",
+       "url": "https://cses.fi/problemset/task/1644",
+       "problem": null,
+       "cses": 1644
+      }
+     ]
+    },
+    {
+     "id": "dynamic-programming",
+     "title": "Dynamic Programming",
+     "count": 23,
+     "built": 0,
+     "items": [
+      {
+       "title": "Dice Combinations",
+       "url": "https://cses.fi/problemset/task/1633",
+       "problem": null,
+       "cses": 1633
+      },
+      {
+       "title": "Minimizing Coins",
+       "url": "https://cses.fi/problemset/task/1634",
+       "problem": null,
+       "cses": 1634
+      },
+      {
+       "title": "Coin Combinations I",
+       "url": "https://cses.fi/problemset/task/1635",
+       "problem": null,
+       "cses": 1635
+      },
+      {
+       "title": "Coin Combinations II",
+       "url": "https://cses.fi/problemset/task/1636",
+       "problem": null,
+       "cses": 1636
+      },
+      {
+       "title": "Removing Digits",
+       "url": "https://cses.fi/problemset/task/1637",
+       "problem": null,
+       "cses": 1637
+      },
+      {
+       "title": "Grid Paths I",
+       "url": "https://cses.fi/problemset/task/1638",
+       "problem": null,
+       "cses": 1638
+      },
+      {
+       "title": "Book Shop",
+       "url": "https://cses.fi/problemset/task/1158",
+       "problem": null,
+       "cses": 1158
+      },
+      {
+       "title": "Array Description",
+       "url": "https://cses.fi/problemset/task/1746",
+       "problem": null,
+       "cses": 1746
+      },
+      {
+       "title": "Counting Towers",
+       "url": "https://cses.fi/problemset/task/2413",
+       "problem": null,
+       "cses": 2413
+      },
+      {
+       "title": "Edit Distance",
+       "url": "https://cses.fi/problemset/task/1639",
+       "problem": null,
+       "cses": 1639
+      },
+      {
+       "title": "Longest Common Subsequence",
+       "url": "https://cses.fi/problemset/task/3403",
+       "problem": null,
+       "cses": 3403
+      },
+      {
+       "title": "Rectangle Cutting",
+       "url": "https://cses.fi/problemset/task/1744",
+       "problem": null,
+       "cses": 1744
+      },
+      {
+       "title": "Minimal Grid Path",
+       "url": "https://cses.fi/problemset/task/3359",
+       "problem": null,
+       "cses": 3359
+      },
+      {
+       "title": "Money Sums",
+       "url": "https://cses.fi/problemset/task/1745",
+       "problem": null,
+       "cses": 1745
+      },
+      {
+       "title": "Removal Game",
+       "url": "https://cses.fi/problemset/task/1097",
+       "problem": null,
+       "cses": 1097
+      },
+      {
+       "title": "Two Sets II",
+       "url": "https://cses.fi/problemset/task/1093",
+       "problem": null,
+       "cses": 1093
+      },
+      {
+       "title": "Mountain Range",
+       "url": "https://cses.fi/problemset/task/3314",
+       "problem": null,
+       "cses": 3314
+      },
+      {
+       "title": "Increasing Subsequence",
+       "url": "https://cses.fi/problemset/task/1145",
+       "problem": null,
+       "cses": 1145
+      },
+      {
+       "title": "Projects",
+       "url": "https://cses.fi/problemset/task/1140",
+       "problem": null,
+       "cses": 1140
+      },
+      {
+       "title": "Elevator Rides",
+       "url": "https://cses.fi/problemset/task/1653",
+       "problem": null,
+       "cses": 1653
+      },
+      {
+       "title": "Counting Tilings",
+       "url": "https://cses.fi/problemset/task/2181",
+       "problem": null,
+       "cses": 2181
+      },
+      {
+       "title": "Counting Numbers",
+       "url": "https://cses.fi/problemset/task/2220",
+       "problem": null,
+       "cses": 2220
+      },
+      {
+       "title": "Increasing Subsequence II",
+       "url": "https://cses.fi/problemset/task/1748",
+       "problem": null,
+       "cses": 1748
+      }
+     ]
+    },
+    {
+     "id": "graph-algorithms",
+     "title": "Graph Algorithms",
+     "count": 36,
+     "built": 0,
+     "items": [
+      {
+       "title": "Counting Rooms",
+       "url": "https://cses.fi/problemset/task/1192",
+       "problem": null,
+       "cses": 1192
+      },
+      {
+       "title": "Labyrinth",
+       "url": "https://cses.fi/problemset/task/1193",
+       "problem": null,
+       "cses": 1193
+      },
+      {
+       "title": "Building Roads",
+       "url": "https://cses.fi/problemset/task/1666",
+       "problem": null,
+       "cses": 1666
+      },
+      {
+       "title": "Message Route",
+       "url": "https://cses.fi/problemset/task/1667",
+       "problem": null,
+       "cses": 1667
+      },
+      {
+       "title": "Building Teams",
+       "url": "https://cses.fi/problemset/task/1668",
+       "problem": null,
+       "cses": 1668
+      },
+      {
+       "title": "Round Trip",
+       "url": "https://cses.fi/problemset/task/1669",
+       "problem": null,
+       "cses": 1669
+      },
+      {
+       "title": "Monsters",
+       "url": "https://cses.fi/problemset/task/1194",
+       "problem": null,
+       "cses": 1194
+      },
+      {
+       "title": "Shortest Routes I",
+       "url": "https://cses.fi/problemset/task/1671",
+       "problem": null,
+       "cses": 1671
+      },
+      {
+       "title": "Shortest Routes II",
+       "url": "https://cses.fi/problemset/task/1672",
+       "problem": null,
+       "cses": 1672
+      },
+      {
+       "title": "High Score",
+       "url": "https://cses.fi/problemset/task/1673",
+       "problem": null,
+       "cses": 1673
+      },
+      {
+       "title": "Flight Discount",
+       "url": "https://cses.fi/problemset/task/1195",
+       "problem": null,
+       "cses": 1195
+      },
+      {
+       "title": "Cycle Finding",
+       "url": "https://cses.fi/problemset/task/1197",
+       "problem": null,
+       "cses": 1197
+      },
+      {
+       "title": "Flight Routes",
+       "url": "https://cses.fi/problemset/task/1196",
+       "problem": null,
+       "cses": 1196
+      },
+      {
+       "title": "Round Trip II",
+       "url": "https://cses.fi/problemset/task/1678",
+       "problem": null,
+       "cses": 1678
+      },
+      {
+       "title": "Course Schedule",
+       "url": "https://cses.fi/problemset/task/1679",
+       "problem": null,
+       "cses": 1679
+      },
+      {
+       "title": "Longest Flight Route",
+       "url": "https://cses.fi/problemset/task/1680",
+       "problem": null,
+       "cses": 1680
+      },
+      {
+       "title": "Game Routes",
+       "url": "https://cses.fi/problemset/task/1681",
+       "problem": null,
+       "cses": 1681
+      },
+      {
+       "title": "Investigation",
+       "url": "https://cses.fi/problemset/task/1202",
+       "problem": null,
+       "cses": 1202
+      },
+      {
+       "title": "Planets Queries I",
+       "url": "https://cses.fi/problemset/task/1750",
+       "problem": null,
+       "cses": 1750
+      },
+      {
+       "title": "Planets Queries II",
+       "url": "https://cses.fi/problemset/task/1160",
+       "problem": null,
+       "cses": 1160
+      },
+      {
+       "title": "Planets Cycles",
+       "url": "https://cses.fi/problemset/task/1751",
+       "problem": null,
+       "cses": 1751
+      },
+      {
+       "title": "Road Reparation",
+       "url": "https://cses.fi/problemset/task/1675",
+       "problem": null,
+       "cses": 1675
+      },
+      {
+       "title": "Road Construction",
+       "url": "https://cses.fi/problemset/task/1676",
+       "problem": null,
+       "cses": 1676
+      },
+      {
+       "title": "Flight Routes Check",
+       "url": "https://cses.fi/problemset/task/1682",
+       "problem": null,
+       "cses": 1682
+      },
+      {
+       "title": "Planets and Kingdoms",
+       "url": "https://cses.fi/problemset/task/1683",
+       "problem": null,
+       "cses": 1683
+      },
+      {
+       "title": "Giant Pizza",
+       "url": "https://cses.fi/problemset/task/1684",
+       "problem": null,
+       "cses": 1684
+      },
+      {
+       "title": "Coin Collector",
+       "url": "https://cses.fi/problemset/task/1686",
+       "problem": null,
+       "cses": 1686
+      },
+      {
+       "title": "Mail Delivery",
+       "url": "https://cses.fi/problemset/task/1691",
+       "problem": null,
+       "cses": 1691
+      },
+      {
+       "title": "De Bruijn Sequence",
+       "url": "https://cses.fi/problemset/task/1692",
+       "problem": null,
+       "cses": 1692
+      },
+      {
+       "title": "Teleporters Path",
+       "url": "https://cses.fi/problemset/task/1693",
+       "problem": null,
+       "cses": 1693
+      },
+      {
+       "title": "Hamiltonian Flights",
+       "url": "https://cses.fi/problemset/task/1690",
+       "problem": null,
+       "cses": 1690
+      },
+      {
+       "title": "Knight's Tour",
+       "url": "https://cses.fi/problemset/task/1689",
+       "problem": null,
+       "cses": 1689
+      },
+      {
+       "title": "Download Speed",
+       "url": "https://cses.fi/problemset/task/1694",
+       "problem": null,
+       "cses": 1694
+      },
+      {
+       "title": "Police Chase",
+       "url": "https://cses.fi/problemset/task/1695",
+       "problem": null,
+       "cses": 1695
+      },
+      {
+       "title": "School Dance",
+       "url": "https://cses.fi/problemset/task/1696",
+       "problem": null,
+       "cses": 1696
+      },
+      {
+       "title": "Distinct Routes",
+       "url": "https://cses.fi/problemset/task/1711",
+       "problem": null,
+       "cses": 1711
+      }
+     ]
+    },
+    {
+     "id": "range-queries",
+     "title": "Range Queries",
+     "count": 25,
+     "built": 0,
+     "items": [
+      {
+       "title": "Static Range Sum Queries",
+       "url": "https://cses.fi/problemset/task/1646",
+       "problem": null,
+       "cses": 1646
+      },
+      {
+       "title": "Static Range Minimum Queries",
+       "url": "https://cses.fi/problemset/task/1647",
+       "problem": null,
+       "cses": 1647
+      },
+      {
+       "title": "Dynamic Range Sum Queries",
+       "url": "https://cses.fi/problemset/task/1648",
+       "problem": null,
+       "cses": 1648
+      },
+      {
+       "title": "Dynamic Range Minimum Queries",
+       "url": "https://cses.fi/problemset/task/1649",
+       "problem": null,
+       "cses": 1649
+      },
+      {
+       "title": "Range Xor Queries",
+       "url": "https://cses.fi/problemset/task/1650",
+       "problem": null,
+       "cses": 1650
+      },
+      {
+       "title": "Range Update Queries",
+       "url": "https://cses.fi/problemset/task/1651",
+       "problem": null,
+       "cses": 1651
+      },
+      {
+       "title": "Forest Queries",
+       "url": "https://cses.fi/problemset/task/1652",
+       "problem": null,
+       "cses": 1652
+      },
+      {
+       "title": "Hotel Queries",
+       "url": "https://cses.fi/problemset/task/1143",
+       "problem": null,
+       "cses": 1143
+      },
+      {
+       "title": "List Removals",
+       "url": "https://cses.fi/problemset/task/1749",
+       "problem": null,
+       "cses": 1749
+      },
+      {
+       "title": "Salary Queries",
+       "url": "https://cses.fi/problemset/task/1144",
+       "problem": null,
+       "cses": 1144
+      },
+      {
+       "title": "Prefix Sum Queries",
+       "url": "https://cses.fi/problemset/task/2166",
+       "problem": null,
+       "cses": 2166
+      },
+      {
+       "title": "Pizzeria Queries",
+       "url": "https://cses.fi/problemset/task/2206",
+       "problem": null,
+       "cses": 2206
+      },
+      {
+       "title": "Visible Buildings Queries",
+       "url": "https://cses.fi/problemset/task/3304",
+       "problem": null,
+       "cses": 3304
+      },
+      {
+       "title": "Range Interval Queries",
+       "url": "https://cses.fi/problemset/task/3163",
+       "problem": null,
+       "cses": 3163
+      },
+      {
+       "title": "Subarray Sum Queries",
+       "url": "https://cses.fi/problemset/task/1190",
+       "problem": null,
+       "cses": 1190
+      },
+      {
+       "title": "Subarray Sum Queries II",
+       "url": "https://cses.fi/problemset/task/3226",
+       "problem": null,
+       "cses": 3226
+      },
+      {
+       "title": "Distinct Values Queries",
+       "url": "https://cses.fi/problemset/task/1734",
+       "problem": null,
+       "cses": 1734
+      },
+      {
+       "title": "Distinct Values Queries II",
+       "url": "https://cses.fi/problemset/task/3356",
+       "problem": null,
+       "cses": 3356
+      },
+      {
+       "title": "Increasing Array Queries",
+       "url": "https://cses.fi/problemset/task/2416",
+       "problem": null,
+       "cses": 2416
+      },
+      {
+       "title": "Movie Festival Queries",
+       "url": "https://cses.fi/problemset/task/1664",
+       "problem": null,
+       "cses": 1664
+      },
+      {
+       "title": "Forest Queries II",
+       "url": "https://cses.fi/problemset/task/1739",
+       "problem": null,
+       "cses": 1739
+      },
+      {
+       "title": "Range Updates and Sums",
+       "url": "https://cses.fi/problemset/task/1735",
+       "problem": null,
+       "cses": 1735
+      },
+      {
+       "title": "Polynomial Queries",
+       "url": "https://cses.fi/problemset/task/1736",
+       "problem": null,
+       "cses": 1736
+      },
+      {
+       "title": "Range Queries and Copies",
+       "url": "https://cses.fi/problemset/task/1737",
+       "problem": null,
+       "cses": 1737
+      },
+      {
+       "title": "Missing Coin Sum Queries",
+       "url": "https://cses.fi/problemset/task/2184",
+       "problem": null,
+       "cses": 2184
+      }
+     ]
+    },
+    {
+     "id": "tree-algorithms",
+     "title": "Tree Algorithms",
+     "count": 16,
+     "built": 0,
+     "items": [
+      {
+       "title": "Subordinates",
+       "url": "https://cses.fi/problemset/task/1674",
+       "problem": null,
+       "cses": 1674
+      },
+      {
+       "title": "Tree Matching",
+       "url": "https://cses.fi/problemset/task/1130",
+       "problem": null,
+       "cses": 1130
+      },
+      {
+       "title": "Tree Diameter",
+       "url": "https://cses.fi/problemset/task/1131",
+       "problem": null,
+       "cses": 1131
+      },
+      {
+       "title": "Tree Distances I",
+       "url": "https://cses.fi/problemset/task/1132",
+       "problem": null,
+       "cses": 1132
+      },
+      {
+       "title": "Tree Distances II",
+       "url": "https://cses.fi/problemset/task/1133",
+       "problem": null,
+       "cses": 1133
+      },
+      {
+       "title": "Company Queries I",
+       "url": "https://cses.fi/problemset/task/1687",
+       "problem": null,
+       "cses": 1687
+      },
+      {
+       "title": "Company Queries II",
+       "url": "https://cses.fi/problemset/task/1688",
+       "problem": null,
+       "cses": 1688
+      },
+      {
+       "title": "Distance Queries",
+       "url": "https://cses.fi/problemset/task/1135",
+       "problem": null,
+       "cses": 1135
+      },
+      {
+       "title": "Counting Paths",
+       "url": "https://cses.fi/problemset/task/1136",
+       "problem": null,
+       "cses": 1136
+      },
+      {
+       "title": "Subtree Queries",
+       "url": "https://cses.fi/problemset/task/1137",
+       "problem": null,
+       "cses": 1137
+      },
+      {
+       "title": "Path Queries",
+       "url": "https://cses.fi/problemset/task/1138",
+       "problem": null,
+       "cses": 1138
+      },
+      {
+       "title": "Path Queries II",
+       "url": "https://cses.fi/problemset/task/2134",
+       "problem": null,
+       "cses": 2134
+      },
+      {
+       "title": "Distinct Colors",
+       "url": "https://cses.fi/problemset/task/1139",
+       "problem": null,
+       "cses": 1139
+      },
+      {
+       "title": "Finding a Centroid",
+       "url": "https://cses.fi/problemset/task/2079",
+       "problem": null,
+       "cses": 2079
+      },
+      {
+       "title": "Fixed-Length Paths I",
+       "url": "https://cses.fi/problemset/task/2080",
+       "problem": null,
+       "cses": 2080
+      },
+      {
+       "title": "Fixed-Length Paths II",
+       "url": "https://cses.fi/problemset/task/2081",
+       "problem": null,
+       "cses": 2081
+      }
+     ]
+    },
+    {
+     "id": "string-algorithms",
+     "title": "String Algorithms",
+     "count": 21,
+     "built": 0,
+     "items": [
+      {
+       "title": "Word Combinations",
+       "url": "https://cses.fi/problemset/task/1731",
+       "problem": null,
+       "cses": 1731
+      },
+      {
+       "title": "String Matching",
+       "url": "https://cses.fi/problemset/task/1753",
+       "problem": null,
+       "cses": 1753
+      },
+      {
+       "title": "Finding Borders",
+       "url": "https://cses.fi/problemset/task/1732",
+       "problem": null,
+       "cses": 1732
+      },
+      {
+       "title": "Finding Periods",
+       "url": "https://cses.fi/problemset/task/1733",
+       "problem": null,
+       "cses": 1733
+      },
+      {
+       "title": "Minimal Rotation",
+       "url": "https://cses.fi/problemset/task/1110",
+       "problem": null,
+       "cses": 1110
+      },
+      {
+       "title": "Longest Palindrome",
+       "url": "https://cses.fi/problemset/task/1111",
+       "problem": null,
+       "cses": 1111
+      },
+      {
+       "title": "All Palindromes",
+       "url": "https://cses.fi/problemset/task/3138",
+       "problem": null,
+       "cses": 3138
+      },
+      {
+       "title": "Required Substring",
+       "url": "https://cses.fi/problemset/task/1112",
+       "problem": null,
+       "cses": 1112
+      },
+      {
+       "title": "Palindrome Queries",
+       "url": "https://cses.fi/problemset/task/2420",
+       "problem": null,
+       "cses": 2420
+      },
+      {
+       "title": "Finding Patterns",
+       "url": "https://cses.fi/problemset/task/2102",
+       "problem": null,
+       "cses": 2102
+      },
+      {
+       "title": "Counting Patterns",
+       "url": "https://cses.fi/problemset/task/2103",
+       "problem": null,
+       "cses": 2103
+      },
+      {
+       "title": "Pattern Positions",
+       "url": "https://cses.fi/problemset/task/2104",
+       "problem": null,
+       "cses": 2104
+      },
+      {
+       "title": "Distinct Substrings",
+       "url": "https://cses.fi/problemset/task/2105",
+       "problem": null,
+       "cses": 2105
+      },
+      {
+       "title": "Distinct Subsequences",
+       "url": "https://cses.fi/problemset/task/1149",
+       "problem": null,
+       "cses": 1149
+      },
+      {
+       "title": "Repeating Substring",
+       "url": "https://cses.fi/problemset/task/2106",
+       "problem": null,
+       "cses": 2106
+      },
+      {
+       "title": "String Functions",
+       "url": "https://cses.fi/problemset/task/2107",
+       "problem": null,
+       "cses": 2107
+      },
+      {
+       "title": "Inverse Suffix Array",
+       "url": "https://cses.fi/problemset/task/3225",
+       "problem": null,
+       "cses": 3225
+      },
+      {
+       "title": "String Transform",
+       "url": "https://cses.fi/problemset/task/1113",
+       "problem": null,
+       "cses": 1113
+      },
+      {
+       "title": "Substring Order I",
+       "url": "https://cses.fi/problemset/task/2108",
+       "problem": null,
+       "cses": 2108
+      },
+      {
+       "title": "Substring Order II",
+       "url": "https://cses.fi/problemset/task/2109",
+       "problem": null,
+       "cses": 2109
+      },
+      {
+       "title": "Substring Distribution",
+       "url": "https://cses.fi/problemset/task/2110",
+       "problem": null,
+       "cses": 2110
+      }
+     ]
+    },
+    {
+     "id": "advanced-techniques",
+     "title": "Advanced Techniques",
+     "count": 25,
+     "built": 0,
+     "items": [
+      {
+       "title": "Meet in the Middle",
+       "url": "https://cses.fi/problemset/task/1628",
+       "problem": null,
+       "cses": 1628
+      },
+      {
+       "title": "Hamming Distance",
+       "url": "https://cses.fi/problemset/task/2136",
+       "problem": null,
+       "cses": 2136
+      },
+      {
+       "title": "Corner Subgrid Check",
+       "url": "https://cses.fi/problemset/task/3360",
+       "problem": null,
+       "cses": 3360
+      },
+      {
+       "title": "Corner Subgrid Count",
+       "url": "https://cses.fi/problemset/task/2137",
+       "problem": null,
+       "cses": 2137
+      },
+      {
+       "title": "Reachable Nodes",
+       "url": "https://cses.fi/problemset/task/2138",
+       "problem": null,
+       "cses": 2138
+      },
+      {
+       "title": "Reachability Queries",
+       "url": "https://cses.fi/problemset/task/2143",
+       "problem": null,
+       "cses": 2143
+      },
+      {
+       "title": "Cut and Paste",
+       "url": "https://cses.fi/problemset/task/2072",
+       "problem": null,
+       "cses": 2072
+      },
+      {
+       "title": "Substring Reversals",
+       "url": "https://cses.fi/problemset/task/2073",
+       "problem": null,
+       "cses": 2073
+      },
+      {
+       "title": "Reversals and Sums",
+       "url": "https://cses.fi/problemset/task/2074",
+       "problem": null,
+       "cses": 2074
+      },
+      {
+       "title": "Necessary Roads",
+       "url": "https://cses.fi/problemset/task/2076",
+       "problem": null,
+       "cses": 2076
+      },
+      {
+       "title": "Necessary Cities",
+       "url": "https://cses.fi/problemset/task/2077",
+       "problem": null,
+       "cses": 2077
+      },
+      {
+       "title": "Eulerian Subgraphs",
+       "url": "https://cses.fi/problemset/task/2078",
+       "problem": null,
+       "cses": 2078
+      },
+      {
+       "title": "Monster Game I",
+       "url": "https://cses.fi/problemset/task/2084",
+       "problem": null,
+       "cses": 2084
+      },
+      {
+       "title": "Monster Game II",
+       "url": "https://cses.fi/problemset/task/2085",
+       "problem": null,
+       "cses": 2085
+      },
+      {
+       "title": "Subarray Squares",
+       "url": "https://cses.fi/problemset/task/2086",
+       "problem": null,
+       "cses": 2086
+      },
+      {
+       "title": "Houses and Schools",
+       "url": "https://cses.fi/problemset/task/2087",
+       "problem": null,
+       "cses": 2087
+      },
+      {
+       "title": "Knuth Division",
+       "url": "https://cses.fi/problemset/task/2088",
+       "problem": null,
+       "cses": 2088
+      },
+      {
+       "title": "Apples and Bananas",
+       "url": "https://cses.fi/problemset/task/2111",
+       "problem": null,
+       "cses": 2111
+      },
+      {
+       "title": "One Bit Positions",
+       "url": "https://cses.fi/problemset/task/2112",
+       "problem": null,
+       "cses": 2112
+      },
+      {
+       "title": "Signal Processing",
+       "url": "https://cses.fi/problemset/task/2113",
+       "problem": null,
+       "cses": 2113
+      },
+      {
+       "title": "New Roads Queries",
+       "url": "https://cses.fi/problemset/task/2101",
+       "problem": null,
+       "cses": 2101
+      },
+      {
+       "title": "Dynamic Connectivity",
+       "url": "https://cses.fi/problemset/task/2133",
+       "problem": null,
+       "cses": 2133
+      },
+      {
+       "title": "Parcel Delivery",
+       "url": "https://cses.fi/problemset/task/2121",
+       "problem": null,
+       "cses": 2121
+      },
+      {
+       "title": "Task Assignment",
+       "url": "https://cses.fi/problemset/task/2129",
+       "problem": null,
+       "cses": 2129
+      },
+      {
+       "title": "Distinct Routes II",
+       "url": "https://cses.fi/problemset/task/2130",
+       "problem": null,
+       "cses": 2130
+      }
+     ]
+    },
+    {
+     "id": "sliding-window-problems",
+     "title": "Sliding Window Problems",
+     "count": 11,
+     "built": 0,
+     "items": [
+      {
+       "title": "Sliding Window Sum",
+       "url": "https://cses.fi/problemset/task/3220",
+       "problem": null,
+       "cses": 3220
+      },
+      {
+       "title": "Sliding Window Minimum",
+       "url": "https://cses.fi/problemset/task/3221",
+       "problem": null,
+       "cses": 3221
+      },
+      {
+       "title": "Sliding Window Xor",
+       "url": "https://cses.fi/problemset/task/3426",
+       "problem": null,
+       "cses": 3426
+      },
+      {
+       "title": "Sliding Window Or",
+       "url": "https://cses.fi/problemset/task/3405",
+       "problem": null,
+       "cses": 3405
+      },
+      {
+       "title": "Sliding Window Distinct Values",
+       "url": "https://cses.fi/problemset/task/3222",
+       "problem": null,
+       "cses": 3222
+      },
+      {
+       "title": "Sliding Window Mode",
+       "url": "https://cses.fi/problemset/task/3224",
+       "problem": null,
+       "cses": 3224
+      },
+      {
+       "title": "Sliding Window Mex",
+       "url": "https://cses.fi/problemset/task/3219",
+       "problem": null,
+       "cses": 3219
+      },
+      {
+       "title": "Sliding Window Median",
+       "url": "https://cses.fi/problemset/task/1076",
+       "problem": null,
+       "cses": 1076
+      },
+      {
+       "title": "Sliding Window Cost",
+       "url": "https://cses.fi/problemset/task/1077",
+       "problem": null,
+       "cses": 1077
+      },
+      {
+       "title": "Sliding Window Inversions",
+       "url": "https://cses.fi/problemset/task/3223",
+       "problem": null,
+       "cses": 3223
+      },
+      {
+       "title": "Sliding Window Advertisement",
+       "url": "https://cses.fi/problemset/task/3227",
+       "problem": null,
+       "cses": 3227
+      }
+     ]
+    },
+    {
+     "id": "bitwise-operations",
+     "title": "Bitwise Operations",
+     "count": 11,
+     "built": 0,
+     "items": [
+      {
+       "title": "Counting Bits",
+       "url": "https://cses.fi/problemset/task/1146",
+       "problem": null,
+       "cses": 1146
+      },
+      {
+       "title": "Maximum Xor Subarray",
+       "url": "https://cses.fi/problemset/task/1655",
+       "problem": null,
+       "cses": 1655
+      },
+      {
+       "title": "Maximum Xor Subset",
+       "url": "https://cses.fi/problemset/task/3191",
+       "problem": null,
+       "cses": 3191
+      },
+      {
+       "title": "Number of Subset Xors",
+       "url": "https://cses.fi/problemset/task/3211",
+       "problem": null,
+       "cses": 3211
+      },
+      {
+       "title": "K Subset Xors",
+       "url": "https://cses.fi/problemset/task/3192",
+       "problem": null,
+       "cses": 3192
+      },
+      {
+       "title": "All Subarray Xors",
+       "url": "https://cses.fi/problemset/task/3233",
+       "problem": null,
+       "cses": 3233
+      },
+      {
+       "title": "Xor Pyramid Peak",
+       "url": "https://cses.fi/problemset/task/2419",
+       "problem": null,
+       "cses": 2419
+      },
+      {
+       "title": "Xor Pyramid Diagonal",
+       "url": "https://cses.fi/problemset/task/3194",
+       "problem": null,
+       "cses": 3194
+      },
+      {
+       "title": "Xor Pyramid Row",
+       "url": "https://cses.fi/problemset/task/3195",
+       "problem": null,
+       "cses": 3195
+      },
+      {
+       "title": "SOS Bit Problem",
+       "url": "https://cses.fi/problemset/task/1654",
+       "problem": null,
+       "cses": 1654
+      },
+      {
+       "title": "And Subset Count",
+       "url": "https://cses.fi/problemset/task/3141",
+       "problem": null,
+       "cses": 3141
+      }
+     ]
+    },
+    {
+     "id": "advanced-graph-problems",
+     "title": "Advanced Graph Problems",
+     "count": 28,
+     "built": 0,
+     "items": [
+      {
+       "title": "Nearest Shops",
+       "url": "https://cses.fi/problemset/task/3303",
+       "problem": null,
+       "cses": 3303
+      },
+      {
+       "title": "Prüfer Code",
+       "url": "https://cses.fi/problemset/task/1134",
+       "problem": null,
+       "cses": 1134
+      },
+      {
+       "title": "Tree Traversals",
+       "url": "https://cses.fi/problemset/task/1702",
+       "problem": null,
+       "cses": 1702
+      },
+      {
+       "title": "Course Schedule II",
+       "url": "https://cses.fi/problemset/task/1757",
+       "problem": null,
+       "cses": 1757
+      },
+      {
+       "title": "Acyclic Graph Edges",
+       "url": "https://cses.fi/problemset/task/1756",
+       "problem": null,
+       "cses": 1756
+      },
+      {
+       "title": "Strongly Connected Edges",
+       "url": "https://cses.fi/problemset/task/2177",
+       "problem": null,
+       "cses": 2177
+      },
+      {
+       "title": "Even Outdegree Edges",
+       "url": "https://cses.fi/problemset/task/2179",
+       "problem": null,
+       "cses": 2179
+      },
+      {
+       "title": "Graph Girth",
+       "url": "https://cses.fi/problemset/task/1707",
+       "problem": null,
+       "cses": 1707
+      },
+      {
+       "title": "Fixed Length Walk Queries",
+       "url": "https://cses.fi/problemset/task/3357",
+       "problem": null,
+       "cses": 3357
+      },
+      {
+       "title": "Transfer Speeds Sum",
+       "url": "https://cses.fi/problemset/task/3111",
+       "problem": null,
+       "cses": 3111
+      },
+      {
+       "title": "MST Edge Check",
+       "url": "https://cses.fi/problemset/task/3407",
+       "problem": null,
+       "cses": 3407
+      },
+      {
+       "title": "MST Edge Set Check",
+       "url": "https://cses.fi/problemset/task/3408",
+       "problem": null,
+       "cses": 3408
+      },
+      {
+       "title": "MST Edge Cost",
+       "url": "https://cses.fi/problemset/task/3409",
+       "problem": null,
+       "cses": 3409
+      },
+      {
+       "title": "Network Breakdown",
+       "url": "https://cses.fi/problemset/task/1677",
+       "problem": null,
+       "cses": 1677
+      },
+      {
+       "title": "Tree Coin Collecting I",
+       "url": "https://cses.fi/problemset/task/3114",
+       "problem": null,
+       "cses": 3114
+      },
+      {
+       "title": "Tree Coin Collecting II",
+       "url": "https://cses.fi/problemset/task/3149",
+       "problem": null,
+       "cses": 3149
+      },
+      {
+       "title": "Tree Isomorphism I",
+       "url": "https://cses.fi/problemset/task/1700",
+       "problem": null,
+       "cses": 1700
+      },
+      {
+       "title": "Tree Isomorphism II",
+       "url": "https://cses.fi/problemset/task/1701",
+       "problem": null,
+       "cses": 1701
+      },
+      {
+       "title": "Flight Route Requests",
+       "url": "https://cses.fi/problemset/task/1699",
+       "problem": null,
+       "cses": 1699
+      },
+      {
+       "title": "Critical Cities",
+       "url": "https://cses.fi/problemset/task/1703",
+       "problem": null,
+       "cses": 1703
+      },
+      {
+       "title": "Visiting Cities",
+       "url": "https://cses.fi/problemset/task/1203",
+       "problem": null,
+       "cses": 1203
+      },
+      {
+       "title": "Graph Coloring",
+       "url": "https://cses.fi/problemset/task/3308",
+       "problem": null,
+       "cses": 3308
+      },
+      {
+       "title": "Bus Companies",
+       "url": "https://cses.fi/problemset/task/3158",
+       "problem": null,
+       "cses": 3158
+      },
+      {
+       "title": "Split into Two Paths",
+       "url": "https://cses.fi/problemset/task/3358",
+       "problem": null,
+       "cses": 3358
+      },
+      {
+       "title": "Network Renovation",
+       "url": "https://cses.fi/problemset/task/1704",
+       "problem": null,
+       "cses": 1704
+      },
+      {
+       "title": "Forbidden Cities",
+       "url": "https://cses.fi/problemset/task/1705",
+       "problem": null,
+       "cses": 1705
+      },
+      {
+       "title": "Creating Offices",
+       "url": "https://cses.fi/problemset/task/1752",
+       "problem": null,
+       "cses": 1752
+      },
+      {
+       "title": "New Flight Routes",
+       "url": "https://cses.fi/problemset/task/1685",
+       "problem": null,
+       "cses": 1685
+      }
+     ]
+    }
+   ],
+   "count": 231,
+   "built": 0
+  }
+ ],
  "companies": [
   {
    "id": "squarepoint",
