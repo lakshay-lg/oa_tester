@@ -1,0 +1,39 @@
+{
+  "id": "cses-collecting-numbers-ii",
+  "title": "Collecting Numbers II",
+  "number": 25,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "arrays",
+    "permutations",
+    "simulation"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2217
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "From Collecting Numbers: rounds = 1 + the number of v with pos[v] < pos[v − 1]. Each such pair (v − 1, v) is a \"break\".",
+    "Swapping the values at two positions only moves those two values, x and y. Which pairs (v − 1, v) can change status?",
+    "Only pairs touching x or y: (x − 1, x), (x, x + 1), (y − 1, y), (y, y + 1). Remove their breaks, swap, add their breaks back. Take care not to count a pair twice when x and y are neighbours, and handle a = b."
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cses-towers",
+  "title": "Towers",
+  "number": 27,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "greedy",
+    "ordered-set",
+    "binary-search"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1073
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "A cube can go on any tower whose top cube is strictly larger. If there are several, which tower should it use?",
+    "Put it on the tower with the smallest top that is still larger than the cube: that keeps the bigger tops free for bigger cubes.",
+    "Keep the tops in a multiset. `upper_bound(k)` finds the smallest top greater than k: replace it with k, or start a new tower if there is none. The answer is the number of tops."
+  ],
+  "notes": []
+}

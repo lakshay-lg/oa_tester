@@ -1,0 +1,38 @@
+{
+  "id": "cses-traffic-lights",
+  "title": "Traffic Lights",
+  "number": 28,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "ordered-set",
+    "sets"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1163
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Adding a light at p splits exactly one gap, the one between the nearest lights to the left and right of p.",
+    "Keep the light positions (plus 0 and x) in a set to find those neighbours, and all current gap lengths in a multiset.",
+    "Erase the old gap (one copy only), insert the two new gaps, and the answer is the multiset's largest element."
+  ],
+  "notes": []
+}

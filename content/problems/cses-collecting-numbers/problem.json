@@ -1,0 +1,38 @@
+{
+  "id": "cses-collecting-numbers",
+  "title": "Collecting Numbers",
+  "number": 24,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "arrays",
+    "permutations"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2216
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "One round can collect v right after v − 1 only if v stands to the right of v − 1 in the array.",
+    "So a new round starts exactly at each v whose position is smaller than the position of v − 1.",
+    "Record pos[v] for every value, then count the v in 2 … n with pos[v] < pos[v − 1]; add 1 for the first round."
+  ],
+  "notes": []
+}

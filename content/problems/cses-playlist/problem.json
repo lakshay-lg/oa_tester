@@ -1,0 +1,39 @@
+{
+  "id": "cses-playlist",
+  "title": "Playlist",
+  "number": 26,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sliding-window",
+    "two-pointers",
+    "hashing"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1141
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Look for the longest window of consecutive songs with no repeated id.",
+    "Grow the window to the right one song at a time. When the new song already appears in the window, move the left end just past its previous occurrence.",
+    "Remember the last position of every id in a map; the left end only ever moves right."
+  ],
+  "notes": []
+}

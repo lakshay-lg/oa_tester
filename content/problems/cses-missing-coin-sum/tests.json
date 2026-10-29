@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5\n2 9 1 2 7\n",
+      "output": "6\n",
+      "explanation": "1, 2, 2 make every sum up to 5, and 7 and 9 are too large to make 6."
+    },
+    {
+      "id": "no-one",
+      "kind": "edge",
+      "title": "No coin of value 1",
+      "input": "3\n2 3 4\n",
+      "output": "1\n"
+    },
+    { "id": "ones", "kind": "edge", "title": "All ones", "input": "4\n1 1 1 1\n", "output": "5\n" },
+    {
+      "id": "powers",
+      "kind": "edge",
+      "title": "Powers of two",
+      "input": "4\n8 1 4 2\n",
+      "output": "16\n"
+    },
+    { "id": "gap", "kind": "edge", "title": "Gap after 1, 2", "input": "3\n1 2 5\n", "output": "4\n" },
+    { "id": "big", "kind": "edge", "title": "Huge coin", "input": "2\n1 1000000000\n", "output": "2\n" }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "hi": 12 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1\n", "1\n", "2\n", "1\n", "1\n", "1\n", "1\n", "1\n"]
+    },
+    {
+      "id": "random-dense",
+      "kind": "random",
+      "title": "Random small, no gaps",
+      "generator": "dense",
+      "params": { "n": 12 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["210\n", "297\n", "131\n", "95\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1\n"]
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = 2·10⁵, no gap until the total",
+      "generator": "dense",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer near 2·10¹⁴",
+      "expected": ["100018477369933\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "dense",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["12405436050005\n", "24850821989430\n", "49713315600172\n", "99553388107884\n"]
+  }
+}

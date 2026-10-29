@@ -1,5 +1,5 @@
 {
- "version": "892c5b07e152",
+ "version": "5e3169503666",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -525,6 +525,212 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-maximum-subarray-sum",
+   "number": 21,
+   "title": "Maximum Subarray Sum",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "greedy",
+    "prefix-sums"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1643,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-stick-lengths",
+   "number": 22,
+   "title": "Stick Lengths",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sorting",
+    "math",
+    "greedy"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1074,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-missing-coin-sum",
+   "number": 23,
+   "title": "Missing Coin Sum",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "sorting",
+    "greedy",
+    "math"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2183,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-collecting-numbers",
+   "number": 24,
+   "title": "Collecting Numbers",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "arrays",
+    "permutations"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2216,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-collecting-numbers-ii",
+   "number": 25,
+   "title": "Collecting Numbers II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "arrays",
+    "permutations",
+    "simulation"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2217,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-playlist",
+   "number": 26,
+   "title": "Playlist",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sliding-window",
+    "two-pointers",
+    "hashing"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1141,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-towers",
+   "number": 27,
+   "title": "Towers",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "greedy",
+    "ordered-set",
+    "binary-search"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1073,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-traffic-lights",
+   "number": 28,
+   "title": "Traffic Lights",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "ordered-set",
+    "sets"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1163,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -727,7 +933,7 @@
      "id": "sorting-and-searching",
      "title": "Sorting and Searching",
      "count": 35,
-     "built": 7,
+     "built": 15,
      "items": [
       {
        "title": "Distinct Numbers",
@@ -774,49 +980,49 @@
       {
        "title": "Maximum Subarray Sum",
        "url": "https://cses.fi/problemset/task/1643",
-       "problem": null,
+       "problem": "cses-maximum-subarray-sum",
        "cses": 1643
       },
       {
        "title": "Stick Lengths",
        "url": "https://cses.fi/problemset/task/1074",
-       "problem": null,
+       "problem": "cses-stick-lengths",
        "cses": 1074
       },
       {
        "title": "Missing Coin Sum",
        "url": "https://cses.fi/problemset/task/2183",
-       "problem": null,
+       "problem": "cses-missing-coin-sum",
        "cses": 2183
       },
       {
        "title": "Collecting Numbers",
        "url": "https://cses.fi/problemset/task/2216",
-       "problem": null,
+       "problem": "cses-collecting-numbers",
        "cses": 2216
       },
       {
        "title": "Collecting Numbers II",
        "url": "https://cses.fi/problemset/task/2217",
-       "problem": null,
+       "problem": "cses-collecting-numbers-ii",
        "cses": 2217
       },
       {
        "title": "Playlist",
        "url": "https://cses.fi/problemset/task/1141",
-       "problem": null,
+       "problem": "cses-playlist",
        "cses": 1141
       },
       {
        "title": "Towers",
        "url": "https://cses.fi/problemset/task/1073",
-       "problem": null,
+       "problem": "cses-towers",
        "cses": 1073
       },
       {
        "title": "Traffic Lights",
        "url": "https://cses.fi/problemset/task/1163",
-       "problem": null,
+       "problem": "cses-traffic-lights",
        "cses": 1163
       },
       {
@@ -2191,7 +2397,7 @@
     }
    ],
    "count": 231,
-   "built": 7
+   "built": 15
   }
  ],
  "companies": [
@@ -2228,23 +2434,35 @@
  ],
  "topics": [
   {
-   "id": "sorting",
-   "count": 10
+   "id": "greedy",
+   "count": 12
   },
   {
-   "id": "greedy",
-   "count": 8
+   "id": "sorting",
+   "count": 12
   },
   {
    "id": "hashing",
-   "count": 5
+   "count": 6
   },
   {
    "id": "binary-search",
-   "count": 3
+   "count": 4
   },
   {
    "id": "dynamic-programming",
+   "count": 4
+  },
+  {
+   "id": "prefix-sums",
+   "count": 4
+  },
+  {
+   "id": "two-pointers",
+   "count": 4
+  },
+  {
+   "id": "arrays",
    "count": 3
   },
   {
@@ -2252,12 +2470,24 @@
    "count": 3
   },
   {
-   "id": "prefix-sums",
+   "id": "math",
    "count": 3
   },
   {
-   "id": "two-pointers",
+   "id": "ordered-set",
    "count": 3
+  },
+  {
+   "id": "permutations",
+   "count": 2
+  },
+  {
+   "id": "simulation",
+   "count": 2
+  },
+  {
+   "id": "sliding-window",
+   "count": 2
   },
   {
    "id": "strings",
@@ -2265,10 +2495,6 @@
   },
   {
    "id": "aggregation",
-   "count": 1
-  },
-  {
-   "id": "arrays",
    "count": 1
   },
   {
@@ -2292,14 +2518,6 @@
    "count": 1
   },
   {
-   "id": "math",
-   "count": 1
-  },
-  {
-   "id": "ordered-set",
-   "count": 1
-  },
-  {
    "id": "parity",
    "count": 1
   },
@@ -2308,11 +2526,7 @@
    "count": 1
   },
   {
-   "id": "simulation",
-   "count": 1
-  },
-  {
-   "id": "sliding-window",
+   "id": "sets",
    "count": 1
   },
   {

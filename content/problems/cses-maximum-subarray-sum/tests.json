@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "8\n-1 3 -2 5 3 -5 2 2\n",
+      "output": "9\n",
+      "explanation": "The subarray 3, −2, 5, 3 sums to 9."
+    },
+    {
+      "id": "one-negative",
+      "kind": "edge",
+      "title": "One negative value",
+      "input": "1\n-5\n",
+      "output": "-5\n",
+      "note": "the subarray cannot be empty"
+    },
+    {
+      "id": "all-negative",
+      "kind": "edge",
+      "title": "All negative",
+      "input": "4\n-8 -3 -6 -2\n",
+      "output": "-2\n"
+    },
+    {
+      "id": "all-positive",
+      "kind": "edge",
+      "title": "All positive",
+      "input": "3\n4 5 6\n",
+      "output": "15\n"
+    },
+    {
+      "id": "zeros",
+      "kind": "edge",
+      "title": "Zeros and negatives",
+      "input": "5\n-1 0 -2 0 -3\n",
+      "output": "0\n"
+    },
+    {
+      "id": "restart",
+      "kind": "edge",
+      "title": "Restart after a big drop",
+      "input": "5\n5 -10 1 1 1\n",
+      "output": "5\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "lo": -10, "hi": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["9\n", "4\n", "8\n", "15\n", "-9\n", "8\n", "17\n", "10\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 500, values up to ±10⁹",
+      "generator": "random",
+      "params": { "n": 500, "lo": -1000000000, "hi": 1000000000 },
+      "seeds": [1, 2],
+      "expected": ["11581853085\n", "11877524020\n"]
+    },
+    {
+      "id": "random-negative",
+      "kind": "random",
+      "title": "Mostly negative",
+      "generator": "random",
+      "params": { "n": 300, "lo": -1000000000, "hi": 10 },
+      "seeds": [1, 2],
+      "expected": ["-1633235\n", "-3542873\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000, "lo": -1000000000, "hi": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["447052552071\n"]
+    },
+    {
+      "id": "stress-max-sum",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all 10⁹",
+      "generator": "random",
+      "params": { "n": 200000, "lo": 1000000000, "hi": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer 2·10¹⁴",
+      "expected": ["200000000000000\n"]
+    },
+    {
+      "id": "stress-negative",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all negative",
+      "generator": "random",
+      "params": { "n": 200000, "lo": -1000000000, "hi": -1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["-993\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "lo": -1000000000, "hi": 1000000000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["201649756100\n", "303883009659\n", "358140314880\n", "358140314880\n"]
+  }
+}

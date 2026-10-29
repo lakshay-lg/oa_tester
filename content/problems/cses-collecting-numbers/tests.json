@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5\n4 2 1 5 3\n",
+      "output": "3\n",
+      "explanation": "Round 1 collects 1, round 2 collects 2 and 3, round 3 collects 4 and 5."
+    },
+    { "id": "one", "kind": "edge", "title": "n = 1", "input": "1\n1\n", "output": "1\n" },
+    {
+      "id": "sorted",
+      "kind": "edge",
+      "title": "Already sorted",
+      "input": "5\n1 2 3 4 5\n",
+      "output": "1\n"
+    },
+    {
+      "id": "reversed",
+      "kind": "edge",
+      "title": "Reversed",
+      "input": "5\n5 4 3 2 1\n",
+      "output": "5\n"
+    },
+    {
+      "id": "two",
+      "kind": "edge",
+      "title": "Two numbers swapped",
+      "input": "2\n2 1\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["5\n", "3\n", "4\n", "2\n", "5\n", "2\n", "5\n", "3\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "random",
+      "params": { "n": 1000 },
+      "seeds": [1, 2],
+      "expected": ["490\n", "504\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["100152\n"]
+    },
+    {
+      "id": "stress-reversed",
+      "kind": "stress",
+      "title": "n = 2·10⁵, reversed",
+      "generator": "reversed",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "simulating rounds is quadratic here",
+      "expected": ["200000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "reversed",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["25000\n", "50000\n", "100000\n", "200000\n"]
+  }
+}

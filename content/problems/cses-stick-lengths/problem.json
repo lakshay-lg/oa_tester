@@ -1,0 +1,39 @@
+{
+  "id": "cses-stick-lengths",
+  "title": "Stick Lengths",
+  "number": 22,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sorting",
+    "math",
+    "greedy"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1074
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1)"
+  },
+  "hints": [
+    "Changing a stick by d costs d, so the total cost of a target length L is the sum of |pᵢ − L|.",
+    "Which L minimises a sum of absolute differences? Think about what happens to the cost when L moves one step right.",
+    "Any median works. Sort and take the middle element; the cost can reach 2·10¹⁴, so sum in 64 bits."
+  ],
+  "notes": []
+}

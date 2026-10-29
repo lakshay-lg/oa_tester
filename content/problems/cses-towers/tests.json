@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5\n3 8 2 1 5\n",
+      "output": "2\n",
+      "explanation": "Towers 3, 2, 1 and 8, 5."
+    },
+    { "id": "one", "kind": "edge", "title": "One cube", "input": "1\n9\n", "output": "1\n" },
+    {
+      "id": "decreasing",
+      "kind": "edge",
+      "title": "Decreasing sizes",
+      "input": "4\n9 7 4 1\n",
+      "output": "1\n"
+    },
+    {
+      "id": "increasing",
+      "kind": "edge",
+      "title": "Increasing sizes",
+      "input": "4\n1 4 7 9\n",
+      "output": "4\n"
+    },
+    {
+      "id": "equal",
+      "kind": "edge",
+      "title": "Equal sizes",
+      "input": "3\n5 5 5\n",
+      "output": "3\n",
+      "note": "a cube needs a strictly larger cube below it"
+    },
+    {
+      "id": "smallest-top",
+      "kind": "edge",
+      "title": "Choose the smallest larger top",
+      "input": "4\n10 5 6 4\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "hi": 8 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "expected": ["1\n", "2\n", "2\n", "5\n", "5\n", "3\n", "4\n", "3\n", "2\n", "2\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["884\n"]
+    },
+    {
+      "id": "stress-increasing",
+      "kind": "stress",
+      "title": "n = 2·10⁵, increasing (2·10⁵ towers)",
+      "generator": "increasing",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["200000\n"]
+    },
+    {
+      "id": "stress-dupes",
+      "kind": "stress",
+      "title": "n = 2·10⁵, ten sizes",
+      "generator": "random",
+      "params": { "n": 200000, "hi": 10 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["20708\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "increasing",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["25000\n", "50000\n", "100000\n", "200000\n"]
+  }
+}

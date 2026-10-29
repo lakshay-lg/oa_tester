@@ -1,0 +1,39 @@
+{
+  "id": "cses-missing-coin-sum",
+  "title": "Missing Coin Sum",
+  "number": 23,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "sorting",
+    "greedy",
+    "math"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2183
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1)"
+  },
+  "hints": [
+    "Sort the coins. Suppose the coins so far can make every sum from 1 to s − 1. What does the next coin c do?",
+    "If c ≤ s, the new coin extends the reachable range to 1 … s + c − 1. If c > s, nothing can ever make s.",
+    "Start with s = 1, add coins while c ≤ s, and print s at the first gap. The sum can exceed 2·10¹⁴: 64-bit."
+  ],
+  "notes": []
+}

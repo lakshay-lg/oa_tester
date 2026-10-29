@@ -1,0 +1,39 @@
+{
+  "id": "cses-maximum-subarray-sum",
+  "title": "Maximum Subarray Sum",
+  "number": 21,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "greedy",
+    "prefix-sums"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1643
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "hints": [
+    "Let `best[i]` be the largest sum of a subarray that ends exactly at position `i`. How does it follow from `best[i − 1]`?",
+    "Either extend the previous subarray or start fresh at `i`: `best[i] = max(x[i], best[i − 1] + x[i])` (Kadane's algorithm).",
+    "The subarray must be non-empty, so when every value is negative the answer is the largest single value, not 0. Sums reach 2·10¹⁴: use 64-bit integers."
+  ],
+  "notes": []
+}
