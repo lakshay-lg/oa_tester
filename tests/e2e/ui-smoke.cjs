@@ -9,7 +9,7 @@ const phone = process.argv.includes('--phone');
 
 const ROUTES = [
   '#/', '#/problems', '#/problems?company=inmobi', '#/p/sum-pairs', '#/p/count-nice-subarrays', '#/p/prepaid-wallet-balance',
-  '#/mcq', '#/mcq/amex-dsa-2026-10-27', '#/mcq/amex-dsa-2026-10-27/practice', '#/companies', '#/c/squarepoint',
+  '#/sheets', '#/mcq', '#/mcq/amex-dsa-2026-10-27', '#/mcq/amex-dsa-2026-10-27/practice', '#/companies', '#/c/squarepoint',
   '#/oa', '#/oa/inmobi-oa-iit-bhu', '#/oa/inmobi-oa-iit-bhu/run', '#/add', '#/settings', '#/nowhere',
 ];
 const THEMES = allThemes

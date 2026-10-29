@@ -4,7 +4,7 @@
 //   node tools/arena.mjs build [id...]   run reference solutions, fill expected outputs, rebuild the index
 //   node tools/arena.mjs check [id...]   verify everything without writing (CI uses this)
 //   node tools/arena.mjs index           rebuild content/index.json only
-//   node tools/arena.mjs new <id> [--mode function|stdio|design|sql]
+//   node tools/arena.mjs new <id> [--mode function|stdio|design|sql] [--cpp-only]
 //   node tools/arena.mjs serve [--port 8080]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -15,7 +15,7 @@ import { buildCppProgram } from '../judge/harness-cpp.js';
 import { expandTests, expandScaling, encodeInput } from '../judge/tests.js';
 import { checkValueOutput, checkTextOutput, checkSqlOutput, canonicalValueText, normaliseText, hashable, sha256 } from '../judge/checkers.js';
 import { limitsFor } from '../judge/limits.js';
-import { ROOT, CONTENT, PROBLEMS, MCQ, COLLECTIONS, exists, readJson, writeJson, problemIds, mcqIds, collectionIds, loadProblem, loadGen, loadChecker } from './lib/content.mjs';
+import { ROOT, CONTENT, PROBLEMS, MCQ, COLLECTIONS, SHEETS, exists, readJson, writeJson, problemIds, mcqIds, collectionIds, sheetIds, loadProblem, loadGen, loadChecker } from './lib/content.mjs';
 import { compileCpp, runCppHarness, runStdio, runPyHarness, runSql } from './lib/native.mjs';
 
 const MODES = ['function', 'design', 'stdio'];
@@ -54,7 +54,14 @@ function lintCommon(meta, id, rep, companies) {
   if (!Array.isArray(meta.topics) || !meta.topics.length) rep.error('"topics" must be a non-empty array of kebab-case tags');
   for (const co of meta.companies || []) if (!companies[co]) rep.error(`company "${co}" is not defined in content/companies.json`);
   for (const t of meta.topics || []) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t)) rep.warn(`topic "${t}" should be kebab-case`);
+  if (meta.type !== 'sql' && meta.languages !== undefined) {
+    const ok = Array.isArray(meta.languages) && meta.languages.includes('cpp') && meta.languages.every((l) => l === 'cpp' || l === 'python');
+    if (!ok) rep.error('"languages" must be ["cpp"] or ["cpp", "python"] (C++ is always the main reference)');
+  }
+  if (meta.cses !== undefined && !(Number.isInteger(meta.cses?.task) && meta.cses.task > 0)) rep.error('"cses" must look like {"task": 1621}: the number in https://cses.fi/problemset/task/<number>');
 }
+
+export const languagesOf = (meta) => (meta.type === 'sql' ? ['sql'] : meta.languages || ['cpp', 'python']);
 
 async function expectedFor(value, isText, checker, retType) {
   const canonical = isText ? normaliseText(value, checker) : canonicalValueText(value, checker, retType);
@@ -67,7 +74,8 @@ async function processCoding(P, write, companies) {
   const rep = new Report(P.id);
   lintCommon(meta, P.id, rep, companies);
   if (!MODES.includes(meta.mode)) { rep.error(`"mode" must be one of ${MODES.join(', ')}`); return rep; }
-  for (const f of ['statement.md', 'editorial.md', 'solution.cpp', 'solution.py', 'tests.json']) if (!P.has(f)) rep.error(`missing ${f}`);
+  const hasPy = languagesOf(meta).includes('python');
+  for (const f of ['statement.md', 'editorial.md', 'solution.cpp', ...(hasPy ? ['solution.py'] : []), 'tests.json']) if (!P.has(f)) rep.error(`missing ${f}`);
   if (rep.errors.length) return rep;
 
   let sig = null;
@@ -117,11 +125,13 @@ async function processCoding(P, write, companies) {
   if (!bin.ok) { rep.error('solution.cpp does not compile:\n' + bin.stderr.slice(0, 3000)); return rep; }
   const cppRuns = isText ? await runStdio(bin.binary, [], inputs, { timeoutMs }) : await runCppHarness(bin.binary, inputs, { timeoutMs });
 
-  // Reference: Python.
-  let pyRuns;
-  try {
-    pyRuns = isText ? await runStdio('python3', [P.file('solution.py')], inputs, { timeoutMs: timeoutMs * 3 }) : await runPyHarness(P.file('solution.py'), meta.mode, pythonSpec(meta), inputs);
-  } catch (e) { rep.error('solution.py: ' + e.message); return rep; }
+  // Reference: Python (skipped for C++-only problems).
+  let pyRuns = null;
+  if (hasPy) {
+    try {
+      pyRuns = isText ? await runStdio('python3', [P.file('solution.py')], inputs, { timeoutMs: timeoutMs * 3 }) : await runPyHarness(P.file('solution.py'), meta.mode, pythonSpec(meta), inputs);
+    } catch (e) { rep.error('solution.py: ' + e.message); return rep; }
+  }
 
   const outOf = (run) => (isText ? run.stdout : parse(run.resultText));
   const compare = async (expected, actual, test) => {
@@ -134,12 +144,14 @@ async function processCoding(P, write, companies) {
 
   const refOut = [];
   for (let i = 0; i < tests.length; i++) {
-    const t = tests[i], a = cppRuns[i], b = pyRuns[i];
+    const t = tests[i], a = cppRuns[i], b = pyRuns?.[i];
     if (a.status !== 'ok') { rep.error(`${t.id}: solution.cpp ${a.status === 'timeout' ? 'timed out' : 'failed'}${a.stderr ? ': ' + a.stderr.slice(0, 800) : ''}`); continue; }
-    if (b.status !== 'ok') { rep.error(`${t.id}: solution.py ${b.status === 'timeout' ? 'timed out' : 'failed'}: ${(b.error || b.stderr || '').slice(0, 800)}`); continue; }
-    const va = outOf(a), vb = outOf(b);
-    const r = await compare(va, vb, t);
-    if (!r.ok) rep.error(`${t.id}: solution.cpp and solution.py disagree (${r.message})`);
+    const va = outOf(a);
+    if (b) {
+      if (b.status !== 'ok') { rep.error(`${t.id}: solution.py ${b.status === 'timeout' ? 'timed out' : 'failed'}: ${(b.error || b.stderr || '').slice(0, 800)}`); continue; }
+      const r = await compare(va, outOf(b), t);
+      if (!r.ok) rep.error(`${t.id}: solution.cpp and solution.py disagree (${r.message})`);
+    }
     refOut[i] = va;
   }
   if (rep.errors.length) return rep;
@@ -210,7 +222,7 @@ async function processCoding(P, write, companies) {
     rep.note(`ref C++ max ${fmtMs(worst.ms)} (${worst.t.id}) vs ${lim.timeMs} ms limit`);
     if (worst.ms > lim.timeMs * 0.35) rep.warn(`reference C++ needs ${fmtMs(worst.ms)} on ${worst.t.id}, over a third of the ${lim.timeMs} ms limit. Raise limits.timeMs or shrink the test.`);
   } else rep.warn('no "stress" tests: add at least one max-constraint test so slow solutions get TLE');
-  const pyHeavy = tests.map((t, i) => ({ t, ms: (pyRuns[i].ns || 0) / 1e6 })).filter((x) => x.t.kind === 'stress');
+  const pyHeavy = pyRuns ? tests.map((t, i) => ({ t, ms: (pyRuns[i].ns || 0) / 1e6 })).filter((x) => x.t.kind === 'stress') : [];
   if (pyHeavy.length && !isText) {
     const worst = pyHeavy.reduce((a, b) => (b.ms > a.ms ? b : a));
     const pyLim = (meta.limits?.timeMs ?? 2000) * (meta.limits?.pythonFactor ?? 5);
@@ -324,6 +336,41 @@ async function checkCollection(id, companies, known) {
   return rep;
 }
 
+async function checkSheet(id, known) {
+  const rep = new Report(`sheet/${id}`);
+  const sh = await readJson(join(SHEETS, `${id}.json`));
+  if (sh.id !== id) rep.error(`"id" is "${sh.id}" but the file is ${id}.json`);
+  if (!sh.title) rep.error('needs a "title"');
+  if (!Array.isArray(sh.sections) || !sh.sections.length) { rep.error('needs a non-empty "sections" array'); return rep; }
+  const sectionIds = new Set(), urls = new Map();
+  let items = 0, built = 0;
+  for (const sec of sh.sections) {
+    if (!sec.id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sec.id)) rep.error(`section "${sec.title}": "id" must be kebab-case`);
+    if (sectionIds.has(sec.id)) rep.error(`duplicate section id "${sec.id}"`);
+    sectionIds.add(sec.id);
+    if (!sec.title) rep.error(`section "${sec.id}": needs a "title"`);
+    for (const it of sec.items || []) {
+      items++;
+      const where = `${sec.id} / ${it.title || '(untitled)'}`;
+      if (!it.title) rep.error(`${where}: needs a "title"`);
+      if (!/^https:\/\//.test(it.url || '')) rep.error(`${where}: "url" must be an https link to the original problem`);
+      else if (urls.has(it.url)) rep.warn(`${where}: same url as ${urls.get(it.url)}`);
+      else urls.set(it.url, where);
+      if (it.problem) {
+        built++;
+        if (!known.problems.has(it.problem)) rep.error(`${where}: problem "${it.problem}" does not exist in content/problems`);
+        else if (it.cses) {
+          const meta = (await loadProblem(it.problem)).meta;
+          if (meta.cses?.task !== it.cses) rep.error(`${where}: problem "${it.problem}" has cses.task ${meta.cses?.task ?? 'unset'}, the sheet says ${it.cses}`);
+        }
+      }
+      if (it.cses !== undefined && !(Number.isInteger(it.cses) && it.url === `https://cses.fi/problemset/task/${it.cses}`)) rep.error(`${where}: "cses" ${it.cses} does not match its url`);
+    }
+  }
+  rep.note(`${sh.sections.length} sections · ${items} problems · ${built} on the site`);
+  return rep;
+}
+
 async function buildIndex() {
   const companies = exists(join(CONTENT, 'companies.json')) ? await readJson(join(CONTENT, 'companies.json')) : {};
   const problems = [];
@@ -333,8 +380,8 @@ async function buildIndex() {
     const m = P.meta;
     problems.push({
       id, number: m.number ?? null, title: m.title, type: m.type || 'coding', mode: m.type === 'sql' ? 'sql' : m.mode, difficulty: m.difficulty, topics: m.topics || [],
-      companies: m.companies || [], source: m.source || null, added: m.added || null, languages: m.type === 'sql' ? ['sql'] : (m.languages || ['cpp', 'python']),
-      files: OPTIONAL.filter((f) => P.has(f)),
+      companies: m.companies || [], source: m.source || null, added: m.added || null, languages: languagesOf(m),
+      files: OPTIONAL.filter((f) => P.has(f)), cses: m.cses?.task ?? null, sheets: [],
     });
   }
   problems.sort((a, b) => (a.number ?? 1e9) - (b.number ?? 1e9) || (a.id < b.id ? -1 : 1));
@@ -358,7 +405,21 @@ async function buildIndex() {
   }));
   const topicCount = {};
   for (const p of problems) for (const t of p.topics) topicCount[t] = (topicCount[t] || 0) + 1;
-  const body = { problems, mcq, collections, companies: companyList, topics: Object.entries(topicCount).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([id, count]) => ({ id, count })) };
+  const sheets = [];
+  for (const id of await sheetIds()) {
+    const sh = await readJson(join(SHEETS, `${id}.json`));
+    const sections = (sh.sections || []).map((sec) => ({
+      id: sec.id, title: sec.title, count: (sec.items || []).length, built: (sec.items || []).filter((it) => it.problem).length,
+      items: (sec.items || []).map((it) => ({ title: it.title, url: it.url, problem: it.problem || null, ...(it.cses ? { cses: it.cses } : {}) })),
+    }));
+    for (const sec of sh.sections || []) for (const it of sec.items || []) {
+      const p = it.problem && problems.find((x) => x.id === it.problem);
+      if (p && !p.sheets.includes(id)) p.sheets.push(id);
+    }
+    sheets.push({ id, title: sh.title, short: sh.short || sh.title, description: sh.description || null, url: sh.url || null, sections,
+      count: sections.reduce((a, x) => a + x.count, 0), built: sections.reduce((a, x) => a + x.built, 0) });
+  }
+  const body = { problems, mcq, collections, sheets, companies: companyList, topics: Object.entries(topicCount).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([id, count]) => ({ id, count })) };
   const version = createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12);
   return { version, ...body };
 }
@@ -386,6 +447,7 @@ async function runAll(ids, write) {
     const known = { problems: new Set(allProblems), mcq: new Set(await mcqIds()) };
     for (const id of await mcqIds()) { const r = await checkMcqSet(id, companies); r.print(); reports.push(r); }
     for (const id of await collectionIds()) { const r = await checkCollection(id, companies, known); r.print(); reports.push(r); }
+    for (const id of await sheetIds()) { const r = await checkSheet(id, known); r.print(); reports.push(r); }
   }
   const index = await buildIndex();
   const indexPath = join(CONTENT, 'index.json');
@@ -463,7 +525,7 @@ TEMPLATES.sql = {
   'tests.json': () => ({ cases: [{ id: 'ex1', kind: 'example', title: 'Example 1', input: { orders: [[1, 10], [2, 32]] }, output: { columns: ['total'], rows: [[42]] } }, { id: 'empty', kind: 'edge', title: 'Empty table', input: { orders: [] } }] }),
 };
 
-async function scaffold(id, mode) {
+async function scaffold(id, mode, cppOnly = false) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error('id must be kebab-case, e.g. two-sum');
   const dir = join(PROBLEMS, id);
   if (exists(dir)) throw new Error(`content/problems/${id} already exists`);
@@ -474,8 +536,9 @@ async function scaffold(id, mode) {
   number += 1;
   await mkdir(dir, { recursive: true });
   for (const [name, make] of Object.entries(tpl)) {
+    if (cppOnly && name === 'solution.py') continue;
     let v = make(id);
-    if (name === 'problem.json') v = { id: v.id, title: v.title, number, ...v };
+    if (name === 'problem.json') v = { id: v.id, title: v.title, number, ...v, ...(cppOnly ? { languages: ['cpp'] } : {}) };
     await writeFile(join(dir, name), typeof v === 'string' ? v : JSON.stringify(v, null, 2) + '\n');
   }
   await writeFile(join(dir, 'statement.md'), 'Describe the task here. Use `code` for identifiers.\n\n## Input\n\n## Output\n\n## Constraints\n\n- `1 ≤ n ≤ 2·10⁵`\n');
@@ -512,10 +575,14 @@ try {
   if (cmd === 'build') process.exit(await runAll(rest, true));
   else if (cmd === 'check') process.exit(await runAll(rest, false));
   else if (cmd === 'index') { const idx = await buildIndex(); await writeFile(join(CONTENT, 'index.json'), JSON.stringify(idx, null, 1) + '\n'); console.log(`index ${idx.version}: ${idx.problems.length} problems, ${idx.mcq.length} MCQ sets, ${idx.collections.length} collections`); }
-  else if (cmd === 'new') { const mode = flag('mode', 'function'); await scaffold(rest[0], mode); }
+  else if (cmd === 'new') {
+    const cppOnly = rest.includes('--cpp-only');
+    const mode = flag('mode', 'function');
+    await scaffold(rest.filter((a) => a !== '--cpp-only')[0], mode, cppOnly);
+  }
   else if (cmd === 'serve') await serve(Number(flag('port', '8080')));
   else {
-    console.log('usage: node tools/arena.mjs build|check [id...] | index | new <id> [--mode function|stdio|design|sql] | serve [--port 8080]');
+    console.log('usage: node tools/arena.mjs build|check [id...] | index | new <id> [--mode function|stdio|design|sql] [--cpp-only] | serve [--port 8080]');
     process.exit(cmd ? 1 : 0);
   }
 } catch (e) {

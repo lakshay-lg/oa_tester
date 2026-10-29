@@ -182,6 +182,21 @@ function WorkspaceInner({ P, mock }) {
     toast('Loaded into the editor · Ctrl+Z to undo');
   };
 
+  // Saves the editor's code as a file. For full-program problems that is exactly what CSES (or any judge) accepts.
+  const exportCode = () => {
+    const l = langRef.current;
+    const code = editor.current?.doc ?? codeRef.current;
+    const name = `${meta.id}.${{ cpp: 'cpp', python: 'py', sql: 'sql' }[l]}`;
+    const blob = new Blob([code.endsWith('\n') ? code : code + '\n'], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(meta.cses ? `Saved ${name}: upload it on CSES task ${meta.cses.task} (Submit tab)` : `Saved ${name}`);
+  };
+  const exportLabel = meta.cses ? (lang === 'cpp' ? 'Export .cpp for CSES' : 'Export the code for CSES') : 'Download the code as a file';
+
   const resetCode = async () => {
     const ok = await confirmDialog({ title: 'Reset to the starter code?', body: 'Your current code in this language is replaced. Ctrl+Z in the editor undoes it.', ok: 'Reset', danger: true });
     if (!ok) return;
@@ -275,6 +290,7 @@ function WorkspaceInner({ P, mock }) {
             <span class="file">${FILE[lang]} · ${saved ? 'saved' : 'editing'}</span>
             <div class="actions">
               <${EditorSettings} />
+              <button type="button" class="icon-btn quiet" onClick=${exportCode} aria-label=${exportLabel} title=${exportLabel}><${Icon} name="download" size=${16} /></button>
               <button type="button" class="icon-btn quiet" onClick=${resetCode} aria-label="Reset to the starter code" title="Reset to the starter code"><${Icon} name="reset" size=${16} /></button>
               <button type="button" class="btn" onClick=${() => start('run')} disabled=${busy} title="Run the examples and your tests (Ctrl+')"><${Icon} name="play" size=${12} /> Run</button>
               <button type="button" class="btn primary" onClick=${() => start('submit')} disabled=${busy} title="Run every test (Ctrl+Enter)">Submit</button>

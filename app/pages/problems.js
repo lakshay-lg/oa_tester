@@ -55,11 +55,12 @@ export function ProblemsPage({ route }) {
   const [search, setSearch] = useState(q.q || '');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const narrow = useMedia('(max-width: 860px)');
-  const sel = { company: list(q.company), mode: list(q.mode), difficulty: list(q.difficulty), status: list(q.status), topic: list(q.topic) };
+  const sel = { company: list(q.company), sheet: list(q.sheet), mode: list(q.mode), difficulty: list(q.difficulty), status: list(q.status), topic: list(q.topic) };
   const toggle = (key) => (v) => { const cur = sel[key]; setQuery({ [key]: (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]).join(',') }); };
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = (p, skip) => (
     (skip === 'company' || !sel.company.length || p.companies.some((c) => sel.company.includes(c)) || (sel.company.includes('none') && !p.companies.length)) &&
+    (skip === 'sheet' || !sel.sheet.length || (p.sheets || []).some((x) => sel.sheet.includes(x)) || (sel.sheet.includes('none') && !(p.sheets || []).length)) &&
     (skip === 'mode' || !sel.mode.length || sel.mode.includes(p.mode)) &&
     (skip === 'difficulty' || !sel.difficulty.length || sel.difficulty.includes(p.difficulty)) &&
     (skip === 'status' || !sel.status.length || sel.status.includes(statusOf(p, prog))) &&
@@ -72,6 +73,8 @@ export function ProblemsPage({ route }) {
   const active = Object.values(sel).some((v) => v.length) || words.length > 0;
   const companies = idx.companies.filter((c) => c.problems).map((c) => ({ value: c.id, label: c.name, count: count('company', c.id, (p, v) => p.companies.includes(v)) }));
   if (idx.problems.some((p) => !p.companies.length)) companies.push({ value: 'none', label: 'No company tag', count: count('company', 'none', (p) => !p.companies.length) });
+  const sheetOpts = (idx.sheets || []).filter((sh) => sh.built).map((sh) => ({ value: sh.id, label: sh.title, count: count('sheet', sh.id, (p, v) => (p.sheets || []).includes(v)) }));
+  if (sheetOpts.length) sheetOpts.push({ value: 'none', label: 'Not in a sheet', count: count('sheet', 'none', (p) => !(p.sheets || []).length) });
   const modes = Object.keys(MODE_LABEL).filter((m) => idx.problems.some((p) => p.mode === m)).map((m) => ({ value: m, label: MODE_LABEL[m], count: count('mode', m, (p, v) => p.mode === v) }));
   const diffs = ['easy', 'medium', 'hard'].filter((d) => idx.problems.some((p) => p.difficulty === d)).map((d) => ({ value: d, label: d[0].toUpperCase() + d.slice(1), count: count('difficulty', d, (p, v) => p.difficulty === v) }));
   const statuses = Object.entries(STATUS).map(([k, v]) => ({ value: k, label: v.label, count: count('status', k, (p, x) => statusOf(p, prog) === x) }));
@@ -85,6 +88,7 @@ export function ProblemsPage({ route }) {
         <button type="button" class="btn small quiet filters-toggle" aria-expanded=${filtersOpen ? 'true' : 'false'} onClick=${() => setFiltersOpen(!filtersOpen)}>${filtersOpen ? 'Hide' : 'Show'}</button></div>
       <div class="filters-body">
         <${FilterGroup} legend="Company" name="company" options=${companies} selected=${sel.company} onToggle=${toggle('company')} />
+        ${sheetOpts.length > 0 && html`<${FilterGroup} legend="Sheet" name="sheet" options=${sheetOpts} selected=${sel.sheet} onToggle=${toggle('sheet')} />`}
         <${FilterGroup} legend="Input style" name="mode" options=${modes} selected=${sel.mode} onToggle=${toggle('mode')} />
         <${FilterGroup} legend="Level" name="difficulty" options=${diffs} selected=${sel.difficulty} onToggle=${toggle('difficulty')} />
         <${FilterGroup} legend="Status" name="status" options=${statuses} selected=${sel.status} onToggle=${toggle('status')} />

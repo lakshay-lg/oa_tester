@@ -1,5 +1,5 @@
 {
- "version": "d16080543e07",
+ "version": "c13225b4ba8d",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -24,7 +24,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "weird-pod-count",
@@ -49,7 +51,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "sum-pairs",
@@ -73,7 +77,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "thread-stack",
@@ -98,7 +104,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "fix-field-substitution",
@@ -123,7 +131,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "maximum-profit",
@@ -148,7 +158,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "vwap-anomaly-alerting",
@@ -174,7 +186,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "count-nice-subarrays",
@@ -199,7 +213,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "campaign-wave-analyzer",
@@ -223,7 +239,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "circular-defense",
@@ -249,7 +267,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "prepaid-wallet-balance",
@@ -273,7 +293,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "longest-increasing-subsequence",
@@ -295,7 +317,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   },
   {
    "id": "longest-common-subsequence",
@@ -317,7 +341,9 @@
    ],
    "files": [
     "editorial.md"
-   ]
+   ],
+   "cses": null,
+   "sheets": []
   }
  ],
  "mcq": [
@@ -508,6 +534,7 @@
    ]
   }
  ],
+ "sheets": [],
  "companies": [
   {
    "id": "squarepoint",

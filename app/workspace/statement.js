@@ -12,6 +12,8 @@ import { progress, markProblem, useStore, listSubmissions } from '../lib/store.j
 import { Tabs, Markdown, Code, Dialog, DiffTag, MODE_LABEL, LANG_LABEL, topicLabel, pad3, timeAgo, confirmDialog, fmtLimit } from '../ui.js';
 import { ExampleCard } from './io.js';
 
+export const csesUrl = (task) => `https://cses.fi/problemset/task/${task}`;
+
 const CHECKER_TEXT = {
   exact: 'Exact match of the returned value',
   float: 'Numbers may differ by up to 10⁻⁶ (absolute or relative)',
@@ -44,6 +46,7 @@ function Brief({ P, lang }) {
   const lim = describeLimit(meta, meta.type === 'sql' ? 'sql' : lang, deviceFactor());
   const examples = (P.suite.cases || []).filter((c) => c.kind === 'example');
   const cols = getIndex().collections.filter((c) => c.items.some((it) => it.type === 'problem' && it.id === meta.id));
+  const sheetRefs = (getIndex().sheets || []).flatMap((sh) => sh.sections.filter((sec) => sec.items.some((it) => it.problem === meta.id)).map((sec) => ({ sh, sec })));
   const sigText = signatureText(meta, sig, lang);
   return html`<div class="stack">
     <${Markdown} src=${P.statement} />
@@ -52,9 +55,12 @@ function Brief({ P, lang }) {
       <dt class="label">Format</dt><dd><${Markdown} inline src=${modeLine(meta, sig)} /></dd>
       <dt class="label">Limits</dt><dd>${fmtLimit(lim.timeMs)} and ${meta.limits?.memoryMB ?? 256} MB per test here <span class="muted">(${lim.text})</span></dd>
       ${meta.type !== 'sql' && html`<dt class="label">Checking</dt><dd>${CHECKER_TEXT[(meta.checker || {}).type || (meta.mode === 'stdio' ? 'tokens' : 'exact')]}</dd>`}
-      ${(meta.companies?.length || cols.length) ? html`<dt class="label">Seen at</dt><dd class="row">
+      ${meta.cses && html`<dt class="label">CSES</dt><dd>Task ${meta.cses.task}: <a href=${csesUrl(meta.cses.task)} target="_blank" rel="noopener noreferrer">open it on CSES</a> to run the official tests.
+        Export your code with the <span class="nowrap">⤓ button</span> above the editor and upload the file on the task's Submit tab.</dd>`}
+      ${(meta.companies?.length || cols.length || sheetRefs.length) ? html`<dt class="label">Seen at</dt><dd class="row">
         ${meta.companies.map((c) => html`<a class="tag" href=${href(`/c/${c}`)}>${companyName(c)}</a>`)}
         ${cols.map((c) => html`<a class="tag" href=${href(`/oa/${c.id}`)}>${c.title}</a>`)}
+        ${sheetRefs.map(({ sh, sec }) => html`<a class="tag" href=${href(`/sheets/${sh.id}`)}>${sh.short} · ${sec.title}</a>`)}
       </dd>` : null}
     </dl>
     ${examples.map((t, i) => html`<${ExampleCard} problem=${meta} test=${t} n=${i + 1} />`)}
@@ -150,6 +156,7 @@ export function StatementPanel({ P, lang, mock, onLoadCode, submissionsKey, tab,
         <${DiffTag} d=${meta.difficulty} />
         ${meta.topics.map((t) => html`<a class="tag" href=${href('/problems', { topic: t })}>${topicLabel(t)}</a>`)}
         <span class="tag">${MODE_LABEL[meta.type === 'sql' ? 'sql' : meta.mode]} · ${(meta.type === 'sql' ? ['sql'] : meta.languages || ['cpp', 'python']).map((l) => LANG_LABEL[l]).join(' / ')}</span>
+        ${meta.cses && html`<a class="tag accent" href=${csesUrl(meta.cses.task)} target="_blank" rel="noopener noreferrer">CSES ${meta.cses.task} ↗<span class="sr-only"> (opens in a new tab)</span></a>`}
       </div>
     </div>
     <${Tabs} label="Problem sections" idPrefix="st" value=${current} onChange=${setTab} tabs=${tabs} />

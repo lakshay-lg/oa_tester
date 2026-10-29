@@ -10,6 +10,7 @@ export const CONTENT = join(ROOT, 'content');
 export const PROBLEMS = join(CONTENT, 'problems');
 export const MCQ = join(CONTENT, 'mcq');
 export const COLLECTIONS = join(CONTENT, 'collections');
+export const SHEETS = join(CONTENT, 'sheets');
 
 export const exists = (p) => existsSync(p);
 
@@ -35,6 +36,7 @@ async function listDir(dir, filter) {
 export const problemIds = () => listDir(PROBLEMS, async (p) => (await stat(p)).isDirectory() && existsSync(join(p, 'problem.json')));
 export const mcqIds = async () => (await listDir(MCQ, async (p, n) => n.endsWith('.json'))).map((n) => n.replace(/\.json$/, ''));
 export const collectionIds = async () => (await listDir(COLLECTIONS, async (p, n) => n.endsWith('.json'))).map((n) => n.replace(/\.json$/, ''));
+export const sheetIds = async () => (await listDir(SHEETS, async (p, n) => n.endsWith('.json'))).map((n) => n.replace(/\.json$/, ''));
 
 export async function loadProblem(id) {
   const dir = join(PROBLEMS, id);

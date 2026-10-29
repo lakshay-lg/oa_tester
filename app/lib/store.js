@@ -85,6 +85,17 @@ export const progress = createStore('progress', { problems: {}, recent: [] });
 // mcqStats[setId + '/' + questionId] = { seen, correct, last: true|false, bookmarked, at }
 export const mcqStats = createStore('mcq-stats', { q: {} });
 
+// Sheet items marked done by hand (solved on the original site), keyed by the item's url.
+export const sheetProgress = createStore('sheet-progress', { done: {} });
+
+export function toggleSheetDone(url) {
+  sheetProgress.set((s) => {
+    const done = { ...s.done };
+    if (done[url]) delete done[url]; else done[url] = Date.now();
+    return { ...s, done };
+  });
+}
+
 export function markProblem(id, patch) {
   progress.set((p) => {
     const cur = p.problems[id] || {};

@@ -512,6 +512,21 @@ dialog.palette-dlg { margin-top: 10vh; width: min(620px, calc(100vw - 24px)); }
 .mock-item.tried { color: var(--warn); }
 .page.wide .ws { height: calc(100dvh - var(--topbar-h, 61px) - var(--mockbar-h, 0px) - 12px); }
 
+.how-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 8px 24px; }
+.how-cols > p { margin: 0; }
+
+/* ---------- sheets ---------- */
+.sheet-section > summary { list-style: none; cursor: pointer; }
+.sheet-section > summary::-webkit-details-marker { display: none; }
+.sheet-section:not([open]) > summary { border-bottom: 0; }
+.sheet-caret { display: inline-grid; place-items: center; width: 18px; color: var(--muted); }
+.sheet-caret svg { transition: transform 0.15s ease; }
+.sheet-section[open] .sheet-caret svg { transform: rotate(90deg); }
+.sheet-bar { width: 140px; flex: none; }
+.sheet-table td { vertical-align: middle; }
+.ext-link { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-family: var(--font-mono); font-stretch: var(--mono-stretch); font-size: 12px; }
+@media (max-width: 640px) { .sheet-bar { display: none; } }
+
 /* ---------- add content ---------- */
 .prompt-box { position: relative; }
 .prompt-box .code { max-height: 520px; white-space: pre-wrap; font-size: 12.5px; }

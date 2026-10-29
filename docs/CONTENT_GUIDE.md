@@ -10,6 +10,7 @@ content/
   problems/<id>/                     one folder per coding or SQL problem
   mcq/<set-id>.json                  one file per MCQ set
   collections/<id>.json              one file per mock OA
+  sheets/<id>.json                   one file per problem sheet (CSES, Blind 75, ...)
 ```
 
 Ids are kebab-case (`sum-pairs`, `amex-dsa-2026-10-27`) and never change once published: progress, drafts
@@ -25,6 +26,7 @@ and links are keyed by them.
 | A schema and "write a query" | SQL problem, `type: "sql"` |
 | Multiple choice / numeric / short answer | MCQ set |
 | Several of the above from one test | the items, plus a collection (mock OA) |
+| A problem from a public sheet (CSES, LeetCode lists) | coding problem as above, plus its entry in `content/sheets/<sheet>.json` (section 6) |
 
 When a platform gives a stub *and* the original wording mentions stdin, use the stub (`function`): that is
 what the candidate actually wrote.
@@ -88,7 +90,8 @@ below with a working example and assigns the next `number`.
 | `companies` | keys of `content/companies.json`; empty when unknown |
 | `source` | company, test, date, section: shown above the title |
 | `added` | ISO date the problem was added |
-| `languages` | optional, default `["cpp", "python"]` |
+| `languages` | optional, default `["cpp", "python"]`. `["cpp"]` makes a C++-only problem: no `solution.py` (the brute force may still be Python). Use it for CSES problems. |
+| `cses` | optional, `{ "task": 1621 }` for a CSES problem (the number in `https://cses.fi/problemset/task/1621`). The page then links to CSES and labels the export button "Export .cpp for CSES". |
 | `limits.timeMs` | the **original judge's** C++ limit. The browser scales it: C++ ×1.5 (WebAssembly), Python ×`pythonFactor` (default 5, the usual platform allowance) ×2 (Pyodide). |
 | `limits.memoryMB` | default 256 |
 | `complexity` | intended time and extra space, e.g. `"O(n log n)"`. The scaling probe compares against `time` when it is a standard class (`O(1)`, `O(log n)`, `O(√n)`, `O(n)`, `O(n log n)`, `O(n√n)`, `O(n²)`, `O(n² log n)`, `O(n³)`). |
@@ -339,13 +342,53 @@ leave it out if unknown and the mock is untimed.
 
 A company appears on the Companies page once anything is tagged with it.
 
-## 6. Commands
+## 6. Sheets (`content/sheets/<id>.json`)
+
+A sheet is a public problem list shown under **Sheets**: every item links to its original page, and items
+built on this site also link to their problem here. Progress is "solved here" or ticked by hand.
+
+```json
+{
+  "id": "cses",
+  "title": "CSES Problem Set",
+  "short": "CSES",
+  "description": "One line for the sheet card.",
+  "url": "https://cses.fi/problemset/",
+  "sections": [
+    {
+      "id": "sorting-and-searching",
+      "title": "Sorting and Searching",
+      "items": [
+        { "title": "Distinct Numbers", "url": "https://cses.fi/problemset/task/1621", "cses": 1621, "problem": "cses-distinct-numbers" },
+        { "title": "Apartments", "url": "https://cses.fi/problemset/task/1084", "cses": 1084 }
+      ]
+    }
+  ]
+}
+```
+
+- Keep the original's section and problem order and titles exactly, so the list reads like the source.
+- `url` is the original problem page. `cses` (CSES only) must match it.
+- `problem` is set once the problem exists in `content/problems/`; leave it out until then.
+
+**Building a CSES problem.** Use `node tools/arena.mjs new cses-<slug> --mode stdio --cpp-only`, then:
+
+- `problem.json`: `"cses": { "task": <number> }`, `"source": "CSES Problem Set · <Section>"`, the original time
+  limit (most CSES problems: `"timeMs": 1000`, `"memoryMB": 512`).
+- `statement.md`: the task, input, output and constraints **in your own words** (CSES statements are not
+  ours to copy), with the same constraints and sample. Link back with the `cses` field, not by pasting.
+- Mode `stdio` with the exact CSES input and output format, so the exported file is accepted as is.
+- When CSES accepts any valid answer ("print any solution"), write `checker.js` and set
+  `"checker": { "type": "custom" }`.
+- Add `"problem": "<id>"` to the sheet item.
+
+## 7. Commands
 
 | Command | Does |
 |---|---|
-| `node tools/arena.mjs new <id> --mode <mode>` | scaffold a problem with the next N° |
+| `node tools/arena.mjs new <id> --mode <mode> [--cpp-only]` | scaffold a problem with the next N° (`--cpp-only`: no Python reference) |
 | `node tools/arena.mjs build <id>` | run both references and the brute force, verify hand-written outputs, fill expected outputs, rebuild the index |
-| `node tools/arena.mjs build` | the same for everything, plus MCQ sets and collections |
+| `node tools/arena.mjs build` | the same for everything, plus MCQ sets, collections and sheets |
 | `node tools/arena.mjs check` | verify without writing (what the optional CI in `docs/ci-validate.yml` runs) |
 | `node tools/arena.mjs serve --port 8080` | serve the site locally |
 

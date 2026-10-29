@@ -122,8 +122,11 @@ const FLOWS = {
   async 'mcq'(page) {
     await page.goto(`${base}/#/mcq/amex-dsa-2026-10-27/practice`);
     await page.waitForSelector('.opt');
-    await page.keyboard.press('1');
-    await page.waitForSelector('.explain');
+    // The keyboard handler attaches just after the first paint; retry instead of racing it.
+    for (let i = 0; i < 5 && !(await page.locator('.explain').count()); i++) {
+      await page.keyboard.press('1');
+      await page.waitForSelector('.explain', { timeout: 1000 }).catch(() => {});
+    }
     const fb = await page.locator('.explain').textContent();
     check('practice shows feedback after a key press', /Correct|Not quite/.test(fb), fb.slice(0, 60));
     await page.keyboard.press('ArrowRight');

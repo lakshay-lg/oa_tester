@@ -10,6 +10,7 @@ import { ProblemsPage } from './pages/problems.js';
 import { McqHome, McqSetPage, McqRunPage, QuizRunPage } from './pages/mcq.js';
 import { CompaniesPage, CompanyPage } from './pages/companies.js';
 import { MockListPage, CollectionPage } from './pages/mock.js';
+import { SheetsPage, SheetPage } from './pages/sheets.js';
 import { AddContentPage } from './pages/add.js';
 import { SettingsPage } from './pages/settings.js';
 
@@ -32,6 +33,7 @@ const MockRunPage = lazyPage(() => import('./pages/mock-run.js'), 'MockRunPage')
 
 const NAV = [
   { path: '/problems', label: 'Problems', match: ['problems', 'p'] },
+  { path: '/sheets', label: 'Sheets', match: ['sheets'] },
   { path: '/mcq', label: 'MCQ', match: ['mcq', 'quiz'] },
   { path: '/companies', label: 'Companies', match: ['companies', 'c'] },
   { path: '/oa', label: 'Mock OA', match: ['oa'] },
@@ -47,6 +49,8 @@ function resolve(route) {
   if (a === 'mcq' && b && !c) return { page: McqSetPage, props: { id: b } };
   if (a === 'mcq' && b && c) return { page: McqRunPage, props: { id: b, mode: c } };
   if (a === 'quiz') return { page: QuizRunPage };
+  if (a === 'sheets' && !b) return { page: SheetsPage };
+  if (a === 'sheets' && b) return { page: SheetPage, props: { id: b } };
   if (a === 'companies') return { page: CompaniesPage };
   if (a === 'c' && b) return { page: CompanyPage, props: { id: b } };
   if (a === 'oa' && !b) return { page: MockListPage };
@@ -85,7 +89,7 @@ function ThemePicker() {
 function paletteItems() {
   const idx = getIndex();
   const pages = [
-    ['Start page', '/'], ['Problems', '/problems'], ['MCQ practice', '/mcq'], ['Companies', '/companies'],
+    ['Start page', '/'], ['Problems', '/problems'], ['Sheets', '/sheets'], ['MCQ practice', '/mcq'], ['Companies', '/companies'],
     ['Mock OAs', '/oa'], ['Add content (agent prompt)', '/add'], ['Settings', '/settings'],
   ].map(([t, p]) => ({ kind: 'Page', title: t, to: p, hay: t.toLowerCase() }));
   const problems = idx.problems.map((p) => ({
@@ -95,13 +99,21 @@ function paletteItems() {
   const mcq = idx.mcq.map((s) => ({ kind: 'MCQ set', title: s.title, meta: `${s.count} questions`, to: `/mcq/${s.id}`, hay: `${s.title} ${s.topics.join(' ')} ${s.companies.join(' ')} mcq`.toLowerCase() }));
   const cols = idx.collections.map((c) => ({ kind: 'Mock OA', title: c.title, meta: companyName(c.company, true), to: `/oa/${c.id}`, hay: `${c.title} ${c.company} mock oa`.toLowerCase() }));
   const cos = idx.companies.map((c) => ({ kind: 'Company', title: c.name, meta: `${c.problems} problems · ${c.mcqQuestions} MCQs`, to: `/c/${c.id}`, hay: `${c.name} ${c.short} ${c.id}`.toLowerCase() }));
+  const sheets = (idx.sheets || []).flatMap((sh) => [
+    { kind: 'Sheet', title: sh.title, meta: `${sh.count} problems`, to: `/sheets/${sh.id}`, hay: `${sh.title} ${sh.short} sheet`.toLowerCase() },
+    // Sheet problems not built here open the sheet filtered to them (the original link is one click away).
+    ...sh.sections.flatMap((sec) => sec.items.filter((it) => !it.problem).map((it) => ({
+      kind: sh.short, title: it.title, meta: sec.title, to: href(`/sheets/${sh.id}`, { q: it.title }).slice(1),
+      hay: `${it.title} ${it.cses || ''} ${sh.short} ${sec.title}`.toLowerCase(),
+    }))),
+  ]);
   const actions = [
     { kind: 'Action', title: 'Random unsolved problem', run: 'random', hay: 'random problem pick surprise' },
     { kind: 'Action', title: 'Switch to dark mode', run: () => setTheme({ mode: 'dark' }), hay: 'dark mode theme night' },
     { kind: 'Action', title: 'Switch to light mode', run: () => setTheme({ mode: 'light' }), hay: 'light mode theme day' },
     ...Object.entries(FAMILIES).map(([id, f]) => ({ kind: 'Action', title: `Use the ${f.name} theme`, run: () => setTheme({ family: id }), hay: `theme palette ${f.name}`.toLowerCase() })),
   ];
-  return [...problems, ...mcq, ...cols, ...cos, ...pages, ...actions];
+  return [...problems, ...mcq, ...cols, ...sheets, ...cos, ...pages, ...actions];
 }
 
 function CommandPalette({ open, onClose }) {

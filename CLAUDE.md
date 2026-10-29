@@ -11,8 +11,8 @@ expects you to do the rest. Follow `docs/CONTENT_GUIDE.md` exactly; `docs/agent-
 they paste first. In short:
 
 1. Decide the format from the description (function stub, full stdin/stdout program, class design, SQL,
-   MCQ set, plus a collection when several items come from one assessment). Add a company to
-   `content/companies.json` if it is new.
+   MCQ set, plus a collection when several items come from one assessment, plus a sheet entry for
+   problems from a public list such as CSES). Add a company to `content/companies.json` if it is new.
 2. `node tools/arena.mjs new <id> --mode function|stdio|design|sql` (assigns the next N°).
 3. Write `statement.md`, `editorial.md`, `problem.json`, `solution.cpp`, `solution.py` (or `solution.sql`),
    `brute.py` (or `brute.sql`), `gen.js`, `tests.json`.
@@ -34,6 +34,8 @@ Rules that keep the site consistent:
   maximum-size stress test, and scaling sizes (see the guide's checklist).
 - Keep reference solutions within what the browser compiler supports: C++17 without exceptions, threads or
   `__gnu_pbds`. `__int128` is fine.
+- CSES problems are C++-only full programs (`--cpp-only`, mode `stdio`, `"cses": {"task": N}`) with statements
+  written in your own words; see the guide's section 6.
 - Content work should not touch `app/`, `engines/` or `judge/` unless the owner asks.
 
 ## Repository map
@@ -45,7 +47,7 @@ Rules that keep the site consistent:
 | `engines/` | browser judge: `judge.js` orchestrates; `cpp/` compiler and runner workers, `python/`, `sql/`, `gen.worker.js` |
 | `judge/` | code shared by the browser and the tool: types, harnesses, checkers, limits, test expansion, seeded RNG, the fast cin/cout shim |
 | `tools/arena.mjs` | content tool: `new`, `build`, `check`, `index`, `serve` (native g++, python3, sqlite3) |
-| `content/` | problems, MCQ sets, collections, companies, generated index |
+| `content/` | problems, MCQ sets, collections, sheets, companies, generated index |
 | `vendor/` | pinned third-party runtime files (see `vendor/README.md`) |
 | `tests/e2e/` | Playwright checks of the engines and the UI |
 | `docs/` | content guide and the agent brief |

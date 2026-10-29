@@ -8,6 +8,7 @@ After this message I will describe one or more things to add: a coding problem, 
 - A schema plus "write a query" → SQL problem (`type: "sql"`, SQLite).
 - Multiple-choice, numeric-answer or short-answer questions → an MCQ set in `content/mcq/`. Questions from the same test share one set; a different test or date gets a new set.
 - Several items from one assessment → also a collection in `content/collections/` (a mock OA), with platform, date and duration if known.
+- A problem from a public sheet such as CSES → a C++-only full-program problem linked to the original, plus its entry in `content/sheets/` (see the guide's Sheets section).
 - A company that is not in `content/companies.json` yet → add it.
 
 Quality bar for every coding or SQL problem:

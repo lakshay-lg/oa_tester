@@ -85,9 +85,15 @@ export function HomePage() {
         <ul class="list">${idx.collections.map((c) => html`<li><a class="strong" href=${href(`/oa/${c.id}`)}>${c.title}</a>
           <span class="muted small">${c.items.length} items${c.durationMin ? ` · ${c.durationMin} min` : ''}</span></li>`)}</ul>
       </section>
-      <section class="panel span-4" aria-labelledby="how-title">
+      <section class="panel span-4" aria-labelledby="sheet-title">
+        <div class="panel-head"><h2 class="label grow" id="sheet-title">Sheets</h2><a class="small" href="#/sheets">all</a></div>
+        ${(idx.sheets || []).length ? html`<ul class="list">${idx.sheets.map((sh) => html`<li><a class="strong" href=${href(`/sheets/${sh.id}`)}>${sh.title}</a>
+          <span class="muted small">${sh.count} problems · ${sh.built} here</span></li>`)}</ul>`
+          : html`<div class="empty small">No sheets yet.</div>`}
+      </section>
+      <section class="panel span-12" aria-labelledby="how-title">
         <div class="panel-head"><h2 class="label grow" id="how-title">How the judge works</h2></div>
-        <div class="panel-body stack tight small">
+        <div class="panel-body small how-cols">
           <p style="margin:0">C++17 (clang 8) and Python 3.14 compile and run as WebAssembly in your browser; SQL runs on SQLite. Nothing is uploaded.</p>
           <p style="margin:0">Limits come from the original judge, adjusted for the browser and this device. Hidden tests include edge cases, random cases checked against a brute force, and maximum-size inputs.</p>
           <p style="margin:0" class="muted">The first C++ run downloads about 19 MB and Python about 14 MB; both are cached afterwards. C++ here has no exceptions, threads or <code>__gnu_pbds</code>, and recursion stops near 30 000 frames.</p>
