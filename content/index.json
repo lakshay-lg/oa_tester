@@ -1,5 +1,5 @@
 {
- "version": "a4041a8448de",
+ "version": "d16080543e07",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -274,6 +274,50 @@
    "files": [
     "editorial.md"
    ]
+  },
+  {
+   "id": "longest-increasing-subsequence",
+   "number": 12,
+   "title": "Longest Increasing Subsequence",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "binary-search"
+   ],
+   "companies": [],
+   "source": "Classic dynamic programming problem",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
+  },
+  {
+   "id": "longest-common-subsequence",
+   "number": 13,
+   "title": "Longest Common Subsequence",
+   "type": "coding",
+   "mode": "function",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "strings"
+   ],
+   "companies": [],
+   "source": "Classic dynamic programming problem",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp",
+    "python"
+   ],
+   "files": [
+    "editorial.md"
+   ]
   }
  ],
  "mcq": [
@@ -502,6 +546,10 @@
    "count": 5
   },
   {
+   "id": "dynamic-programming",
+   "count": 3
+  },
+  {
    "id": "hashing",
    "count": 3
   },
@@ -514,7 +562,15 @@
    "count": 3
   },
   {
+   "id": "binary-search",
+   "count": 2
+  },
+  {
    "id": "intervals",
+   "count": 2
+  },
+  {
+   "id": "strings",
    "count": 2
   },
   {
@@ -530,15 +586,7 @@
    "count": 1
   },
   {
-   "id": "binary-search",
-   "count": 1
-  },
-  {
    "id": "circular-arrays",
-   "count": 1
-  },
-  {
-   "id": "dynamic-programming",
    "count": 1
   },
   {
@@ -575,10 +623,6 @@
   },
   {
    "id": "sql",
-   "count": 1
-  },
-  {
-   "id": "strings",
    "count": 1
   },
   {

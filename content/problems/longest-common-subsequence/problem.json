@@ -1,0 +1,33 @@
+{
+  "id": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "number": 13,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming", "strings"],
+  "companies": [],
+  "source": "Classic dynamic programming problem",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "longestCommonSubsequence",
+    "style": "class",
+    "params": [
+      { "name": "str1", "type": "string" },
+      { "name": "str2", "type": "string" }
+    ],
+    "returns": "int",
+    "cppParams": "value"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(n·m)", "space": "O(min(n, m))" },
+  "hints": [
+    "Look at the last characters. If they are equal, that character can end the common subsequence. If not, at least one of the two is not used, so drop one of them and solve the smaller problem.",
+    "Let `dp[i][j]` be the answer for the first `i` characters of `str1` and the first `j` of `str2`: `dp[i][j] = dp[i−1][j−1] + 1` when `str1[i−1] == str2[j−1]`, otherwise `max(dp[i−1][j], dp[i][j−1])`. Row 0 and column 0 are 0.",
+    "Fill the table row by row, so every cell is computed once: O(n·m). Plain recursion without memoisation recomputes the same pairs exponentially often. Each row only needs the previous one, so two rows of length m + 1 are enough memory."
+  ],
+  "notes": [
+    "The source gave no constraints. This version uses the usual ones for this problem: lengths up to 1000 and lowercase English letters."
+  ]
+}

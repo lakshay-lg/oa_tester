@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Example 1",
+      "input": { "nums": [10, 9, 2, 5, 3, 7, 101, 18] },
+      "output": 4,
+      "explanation": "One longest increasing subsequence is `[2, 3, 7, 101]`, of length 4."
+    },
+    {
+      "id": "ex2",
+      "kind": "example",
+      "title": "Example 2",
+      "input": { "nums": [0, 1, 0, 3, 2, 3] },
+      "output": 4,
+      "explanation": "One longest increasing subsequence is `[0, 1, 2, 3]`, of length 4."
+    },
+    { "id": "single", "kind": "edge", "title": "One element", "input": { "nums": [5] }, "output": 1 },
+    {
+      "id": "all-equal",
+      "kind": "edge",
+      "title": "All elements equal",
+      "input": { "nums": [7, 7, 7, 7, 7, 7, 7] },
+      "output": 1,
+      "note": "equal values do not extend a strictly increasing subsequence"
+    },
+    {
+      "id": "two-equal",
+      "kind": "edge",
+      "title": "Two equal elements",
+      "input": { "nums": [4, 4] },
+      "output": 1
+    },
+    {
+      "id": "decreasing",
+      "kind": "edge",
+      "title": "Strictly decreasing",
+      "input": { "nums": [9, 7, 5, 3, 1] },
+      "output": 1
+    },
+    {
+      "id": "increasing",
+      "kind": "edge",
+      "title": "Already increasing",
+      "input": { "nums": [-3, -1, 0, 2, 8] },
+      "output": 5
+    },
+    {
+      "id": "plateau",
+      "kind": "edge",
+      "title": "Duplicates inside a run",
+      "input": { "nums": [1, 2, 2, 2, 3, 3, 4] },
+      "output": 4,
+      "note": "the non-decreasing answer would be 7"
+    },
+    {
+      "id": "extremes",
+      "kind": "edge",
+      "title": "Values at ±10⁹",
+      "input": { "nums": [1000000000, -1000000000, 0, 999999999, 1000000000] },
+      "output": 4
+    },
+    {
+      "id": "tails-trap",
+      "kind": "edge",
+      "title": "Small values late",
+      "input": { "nums": [3, 4, 5, 1, 2] },
+      "output": 3,
+      "note": "the tails list ends as [1, 2, 5], not a real subsequence, but its length is right"
+    },
+    {
+      "id": "greedy-trap",
+      "kind": "edge",
+      "title": "Greedy start fails",
+      "input": { "nums": [4, 10, 4, 3, 8, 9] },
+      "output": 3
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "lo": -5, "hi": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": [3, 4, 1, 4, 2, 2, 1, 3]
+    },
+    {
+      "id": "random-wide",
+      "kind": "random",
+      "title": "Random, values up to ±10⁹",
+      "generator": "random",
+      "params": { "n": 300, "nMin": 50 },
+      "seeds": [1, 2, 3, 4],
+      "expected": [28, 22, 15, 29]
+    },
+    {
+      "id": "random-dupes",
+      "kind": "random",
+      "title": "Random, eight distinct values",
+      "generator": "random",
+      "params": { "n": 300, "lo": 1, "hi": 8 },
+      "seeds": [1, 2, 3],
+      "expected": [8, 8, 8]
+    },
+    {
+      "id": "random-noisy",
+      "kind": "random",
+      "title": "Increasing trend with noise",
+      "generator": "noisy",
+      "params": { "n": 500, "noise": 40 },
+      "seeds": [1, 2],
+      "expected": [261, 272]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, random",
+      "generator": "random",
+      "params": { "n": 100000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": [623]
+    },
+    {
+      "id": "stress-increasing",
+      "kind": "stress",
+      "title": "n = 10⁵, strictly increasing",
+      "generator": "shaped",
+      "params": { "n": 100000, "shape": "increasing" },
+      "seeds": [1],
+      "brute": false,
+      "expected": [100000]
+    },
+    {
+      "id": "stress-decreasing",
+      "kind": "stress",
+      "title": "n = 10⁵, strictly decreasing",
+      "generator": "shaped",
+      "params": { "n": 100000, "shape": "decreasing" },
+      "seeds": [1],
+      "brute": false,
+      "expected": [1]
+    },
+    {
+      "id": "stress-equal",
+      "kind": "stress",
+      "title": "n = 10⁵, all equal",
+      "generator": "shaped",
+      "params": { "n": 100000, "shape": "equal" },
+      "seeds": [1],
+      "brute": false,
+      "expected": [1]
+    },
+    {
+      "id": "stress-noisy",
+      "kind": "stress",
+      "title": "n = 10⁵, noisy increasing",
+      "generator": "noisy",
+      "params": { "n": 100000, "noise": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": [13365]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [6250, 12500, 25000, 50000, 100000],
+    "seed": 1,
+    "expected": [156, 214, 312, 431, 634]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Example 1",
+      "input": { "str1": "bdefg", "str2": "bfg" },
+      "output": 3,
+      "explanation": "The longest common subsequence is `\"bfg\"`, of length 3."
+    },
+    {
+      "id": "ex2",
+      "kind": "example",
+      "title": "Example 2",
+      "input": { "str1": "mnop", "str2": "mnq" },
+      "output": 2,
+      "explanation": "The longest common subsequence is `\"mn\"`, of length 2."
+    },
+    {
+      "id": "nothing-common",
+      "kind": "edge",
+      "title": "No letter in common",
+      "input": { "str1": "abc", "str2": "xyz" },
+      "output": 0
+    },
+    {
+      "id": "identical",
+      "kind": "edge",
+      "title": "Identical strings",
+      "input": { "str1": "abcde", "str2": "abcde" },
+      "output": 5
+    },
+    {
+      "id": "one-char-same",
+      "kind": "edge",
+      "title": "One character each, equal",
+      "input": { "str1": "a", "str2": "a" },
+      "output": 1
+    },
+    {
+      "id": "one-char-diff",
+      "kind": "edge",
+      "title": "One character each, different",
+      "input": { "str1": "a", "str2": "b" },
+      "output": 0
+    },
+    {
+      "id": "spread-out",
+      "kind": "edge",
+      "title": "Subsequence spread out",
+      "input": { "str1": "axbycz", "str2": "abc" },
+      "output": 3,
+      "note": "not contiguous"
+    },
+    {
+      "id": "order-matters",
+      "kind": "edge",
+      "title": "Same letters, reversed",
+      "input": { "str1": "abc", "str2": "cba" },
+      "output": 1
+    },
+    {
+      "id": "repeats",
+      "kind": "edge",
+      "title": "Repeated letter",
+      "input": { "str1": "aaaa", "str2": "aa" },
+      "output": 2
+    },
+    {
+      "id": "greedy-trap",
+      "kind": "edge",
+      "title": "Greedy first match fails",
+      "input": { "str1": "dabc", "str2": "abcd" },
+      "output": 3,
+      "note": "matching d first leaves nothing"
+    },
+    {
+      "id": "clrs",
+      "kind": "edge",
+      "title": "Several optimal answers",
+      "input": { "str1": "abcbdab", "str2": "bdcaba" },
+      "output": 4,
+      "note": "bcba, bdab and bcab all have length 4"
+    },
+    {
+      "id": "unequal-lengths",
+      "kind": "edge",
+      "title": "Very different lengths",
+      "input": { "str1": "q", "str2": "abcdefghijklmnopqrstuvwxyz" },
+      "output": 1
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, letters a–c",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "alphabet": "abc" },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "expected": [0, 4, 2, 3, 0, 4, 0, 3, 2, 0]
+    },
+    {
+      "id": "random-small-wide",
+      "kind": "random",
+      "title": "Random small, any letter",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1 },
+      "seeds": [1, 2, 3, 4],
+      "expected": [0, 1, 2, 0]
+    },
+    {
+      "id": "random-medium",
+      "kind": "random",
+      "title": "Random, lengths 50–200",
+      "generator": "random",
+      "params": { "n": 200, "nMin": 50, "alphabet": "abcd" },
+      "seeds": [1, 2, 3],
+      "brute": false,
+      "expected": [101, 67, 102]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "1000 × 1000, any letter",
+      "generator": "random",
+      "params": { "n": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": [321]
+    },
+    {
+      "id": "stress-binary",
+      "kind": "stress",
+      "title": "1000 × 1000, letters a and b",
+      "generator": "random",
+      "params": { "n": 1000, "alphabet": "ab" },
+      "seeds": [1],
+      "brute": false,
+      "expected": [806]
+    },
+    {
+      "id": "stress-identical",
+      "kind": "stress",
+      "title": "1000 × 1000, identical",
+      "generator": "identical",
+      "params": { "n": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": [1000]
+    },
+    {
+      "id": "stress-reversed",
+      "kind": "stress",
+      "title": "1000 × 1000, one reversed",
+      "generator": "reversed",
+      "params": { "n": 1000, "alphabet": "abc" },
+      "seeds": [1],
+      "brute": false,
+      "expected": [712]
+    },
+    {
+      "id": "stress-disjoint",
+      "kind": "stress",
+      "title": "1000 × 1000, no letter in common",
+      "generator": "disjoint",
+      "params": { "n": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": [0]
+    },
+    {
+      "id": "stress-uneven",
+      "kind": "stress",
+      "title": "1000 × 1",
+      "generator": "random",
+      "params": { "n": 1000, "m": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": [1]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "alphabet": "abcd" },
+    "sizeParam": "n",
+    "sizes": [125, 250, 500, 1000],
+    "seed": 1,
+    "expected": [79, 160, 319, 650]
+  }
+}

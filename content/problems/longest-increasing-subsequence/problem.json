@@ -1,0 +1,29 @@
+{
+  "id": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "number": 12,
+  "type": "coding",
+  "mode": "function",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming", "binary-search"],
+  "companies": [],
+  "source": "Classic dynamic programming problem",
+  "added": "2026-10-29",
+  "signature": {
+    "name": "lengthOfLIS",
+    "style": "class",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returns": "int"
+  },
+  "limits": { "timeMs": 2000, "memoryMB": 256 },
+  "checker": { "type": "exact" },
+  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "hints": [
+    "Let `dp[i]` be the length of the longest increasing subsequence that ends exactly at index `i`. It is 1 plus the best `dp[j]` over earlier `j` with `nums[j] < nums[i]`. That is O(n²): correct, but too slow for n = 10⁵.",
+    "Instead, keep `tails[L]`: the smallest value that can end an increasing subsequence of length `L + 1`. A smaller ending is always at least as useful, and the list is always sorted.",
+    "For each `x`, binary-search the first entry that is ≥ `x` (`lower_bound` / `bisect_left`) and overwrite it with `x`, or append `x` if there is none. The answer is the final length of `tails`. Use ≥ and not >: equal values must not extend a strictly increasing subsequence."
+  ],
+  "notes": [
+    "The source gave no constraints. This version allows n up to 10⁵ and values up to ±10⁹, so the O(n²) DP times out and the O(n log n) method is needed. (LeetCode's version of this problem caps n at 2500, where the O(n²) DP also passes.)"
+  ]
+}
