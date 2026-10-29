@@ -1,0 +1,39 @@
+{
+  "id": "cses-concert-tickets",
+  "title": "Concert Tickets",
+  "number": 17,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "sorting",
+    "ordered-set",
+    "binary-search"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1091
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + m) log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "For each customer you need the largest remaining price that is at most their limit, and then that ticket disappears.",
+    "A `multiset` keeps the prices sorted and supports both the search and the removal in O(log n).",
+    "`upper_bound(t)` points just past the largest price ≤ t; step back once (if it is not `begin()`), print it and erase that one element by iterator."
+  ],
+  "notes": []
+}

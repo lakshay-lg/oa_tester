@@ -85,6 +85,7 @@ async function processCoding(P, write, companies) {
   const retType = meta.mode === 'function' ? (sig.ret.k === 'void' ? sig.params[sig.outputParam ?? 0].t : sig.ret) : null;
   const customChecker = checker.type === 'custom' ? await loadChecker(P) : null;
   if (checker.type === 'custom' && !customChecker?.check) { rep.error('checker.type is "custom" but checker.js does not export check()'); return rep; }
+  if (checker.storeExpected === false && checker.type !== 'custom') { rep.error('"storeExpected": false only works with a custom checker'); return rep; }
 
   const suite = await readJson(P.file('tests.json'));
   const gen = await loadGen(P);
@@ -179,18 +180,32 @@ async function processCoding(P, write, companies) {
     rep.note(`brute agrees on ${agree}/${idx.length}`);
   } else rep.warn('no brute.py / brute.cpp: add a slow, obviously-correct solution so random tests cross-check the reference');
 
-  // Expected outputs: verify hand-written ones, fill the rest.
+  // Expected outputs: verify hand-written ones, fill the rest. A custom checker with "storeExpected": false
+  // validates answers on its own, so generated tests then keep no reference output (it can be megabytes).
+  const storeExpected = !(checker.type === 'custom' && checker.storeExpected === false);
   let changed = false;
   const byEntry = new Map();
   for (let i = 0; i < tests.length; i++) {
     const t = tests[i];
-    const exp = await expectedFor(refOut[i], isText, checker, retType);
+    const exp = storeExpected ? await expectedFor(refOut[i], isText, checker, retType) : null;
     if (!t.generated) {
       const caseObj = suite.cases.find((x) => x.id === t.id);
       if (caseObj.output !== undefined) {
         const r = await compare(caseObj.output, refOut[i], t);
         if (!r.ok) rep.error(`${t.id}: the hand-written "output" disagrees with the reference (${r.message}). Fix the case or the solution.`);
-      } else if (write) { caseObj.output = refOut[i]; changed = true; } else rep.error(`${t.id}: missing "output" (run: node tools/arena.mjs build ${P.id})`);
+      } else if (!storeExpected) { /* the checker judges this test without a stored answer */ }
+      else if (write) { caseObj.output = refOut[i]; changed = true; } else rep.error(`${t.id}: missing "output" (run: node tools/arena.mjs build ${P.id})`);
+      continue;
+    }
+    if (!storeExpected) {
+      // The checker must accept the reference on its own (it is what visitors are judged by).
+      const self = await customChecker.check({ input: t.input, output: refOut[i], expected: null });
+      if (!(self === true || self?.ok)) rep.error(`${t.id}: checker.js rejects the reference output when no expected answer is given (${self?.message || 'rejected'})`);
+      const entry = t.entry === 'scaling' ? suite.scaling : suite.generated.find((g) => g.id === t.entry);
+      if (entry && (entry.expected || entry.expectedHash)) {
+        if (write) { delete entry.expected; delete entry.expectedHash; delete entry.expectedPreview; changed = true; }
+        else rep.error(`generated entry "${entry.id || 'scaling'}": stores expected outputs although checker.storeExpected is false (run build)`);
+      }
       continue;
     }
     const entry = t.entry === 'scaling' ? suite.scaling : suite.generated.find((g) => g.id === t.entry);

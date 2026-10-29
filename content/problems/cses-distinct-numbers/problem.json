@@ -1,0 +1,38 @@
+{
+  "id": "cses-distinct-numbers",
+  "title": "Distinct Numbers",
+  "number": 14,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sorting",
+    "hashing"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1621
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "After sorting, equal values sit next to each other.",
+    "Count the positions whose value differs from the value just before it (plus the first one).",
+    "A hash set also works in O(n) average time, but sorting is immune to inputs built to collide hashes, which CSES does use."
+  ],
+  "notes": []
+}

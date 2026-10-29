@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5\n2 3 2 2 3\n",
+      "output": "2\n",
+      "explanation": "The values are 2 and 3."
+    },
+    { "id": "one", "kind": "edge", "title": "One value", "input": "1\n7\n", "output": "1\n" },
+    {
+      "id": "all-equal",
+      "kind": "edge",
+      "title": "All equal",
+      "input": "6\n4 4 4 4 4 4\n",
+      "output": "1\n"
+    },
+    {
+      "id": "all-different",
+      "kind": "edge",
+      "title": "All different",
+      "input": "5\n5 1 4 2 3\n",
+      "output": "5\n"
+    },
+    {
+      "id": "extremes",
+      "kind": "edge",
+      "title": "Values at 1 and 10⁹",
+      "input": "4\n1000000000 1 1000000000 1\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "maxV": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["5\n", "5\n", "2\n", "4\n", "5\n", "3\n", "4\n", "4\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000, values up to 1000",
+      "generator": "random",
+      "params": { "n": 1000, "maxV": 1000 },
+      "seeds": [1, 2],
+      "expected": ["632\n", "631\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, values up to 10⁹",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["199979\n"]
+    },
+    {
+      "id": "stress-few",
+      "kind": "stress",
+      "title": "n = 2·10⁵, ten distinct values",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 10 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["10\n"]
+    },
+    {
+      "id": "stress-distinct",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all different",
+      "generator": "allDistinct",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["200000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["24999\n", "49996\n", "99990\n", "199974\n"]
+  }
+}

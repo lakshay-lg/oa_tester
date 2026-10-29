@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 8\n2 7 5 1\n",
+      "output": "2 4\n",
+      "explanation": "Positions 2 and 4 hold 7 and 1."
+    },
+    {
+      "id": "single",
+      "kind": "edge",
+      "title": "Only one value",
+      "input": "1 2\n1\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "half-once",
+      "kind": "edge",
+      "title": "x = 2a with one copy of a",
+      "input": "3 10\n5 1 2\n",
+      "output": "IMPOSSIBLE\n",
+      "note": "the same position cannot be used twice"
+    },
+    {
+      "id": "half-twice",
+      "kind": "edge",
+      "title": "x = 2a with two copies of a",
+      "input": "3 10\n5 1 5\n",
+      "output": "1 3\n"
+    },
+    {
+      "id": "no-solution",
+      "kind": "edge",
+      "title": "No pair works",
+      "input": "4 3\n5 6 7 8\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Values near 10⁹",
+      "input": "2 1000000000\n999999999 1\n",
+      "output": "1 2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "maxV": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["IMPOSSIBLE\n", "4 6\n", "IMPOSSIBLE\n", "IMPOSSIBLE\n", "IMPOSSIBLE\n", "IMPOSSIBLE\n", "IMPOSSIBLE\n", "IMPOSSIBLE\n"]
+    },
+    {
+      "id": "random-planted",
+      "kind": "random",
+      "title": "Random small with a hidden pair",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 2, "maxV": 1000, "plant": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "expected": ["3 4\n", "1 3\n", "2 9\n", "1 4\n", "4 5\n", "2 6\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "random",
+      "params": { "n": 1000, "maxV": 1000000, "plant": 1 },
+      "seeds": [1, 2],
+      "expected": ["484 897\n", "233 271\n"]
+    },
+    {
+      "id": "stress-none",
+      "kind": "stress",
+      "title": "n = 2·10⁵, no solution",
+      "generator": "none",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["IMPOSSIBLE\n"]
+    },
+    {
+      "id": "stress-last",
+      "kind": "stress",
+      "title": "n = 2·10⁵, the only pair at the end",
+      "generator": "none",
+      "params": { "n": 200000, "plantLast": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["199999 200000\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, random",
+      "generator": "random",
+      "params": { "n": 200000, "plant": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["23639 29701\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "none",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["IMPOSSIBLE\n", "IMPOSSIBLE\n", "IMPOSSIBLE\n", "IMPOSSIBLE\n"]
+  }
+}

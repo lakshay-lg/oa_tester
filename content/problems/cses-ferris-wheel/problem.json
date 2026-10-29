@@ -1,0 +1,39 @@
+{
+  "id": "cses-ferris-wheel",
+  "title": "Ferris Wheel",
+  "number": 16,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sorting",
+    "two-pointers",
+    "greedy"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1090
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1)"
+  },
+  "hints": [
+    "Think about the heaviest child. Who, if anyone, should share their gondola?",
+    "Pair the heaviest child with the lightest one if they fit together; if not, the heaviest rides alone.",
+    "Sort, then move two pointers inward from both ends."
+  ],
+  "notes": []
+}

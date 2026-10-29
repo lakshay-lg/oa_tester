@@ -1,0 +1,39 @@
+{
+  "id": "cses-sum-of-two-values",
+  "title": "Sum of Two Values",
+  "number": 20,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sorting",
+    "two-pointers",
+    "hashing"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1640
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "For each value `a`, you are looking for some other position holding `x − a`.",
+    "Remember the positions of values seen so far in a map; for each new value, look up `x − a` before inserting it.",
+    "Or sort (value, position) pairs and move two pointers from both ends. Either way, the two positions must be different."
+  ],
+  "notes": []
+}

@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n5 3 7 8 5\n4 8 3\n",
+      "output": "3\n8\n-1\n",
+      "explanation": "The first customer (limit 4) takes the 3, the second (limit 8) takes the 8, and nothing at or below 3 is left for the third."
+    },
+    {
+      "id": "duplicates",
+      "kind": "edge",
+      "title": "Equal prices sold one at a time",
+      "input": "3 4\n5 5 5\n5 5 5 5\n",
+      "output": "5\n5\n5\n-1\n",
+      "note": "erase one copy, not all"
+    },
+    {
+      "id": "all-too-poor",
+      "kind": "edge",
+      "title": "Nobody can pay",
+      "input": "2 2\n10 20\n5 9\n",
+      "output": "-1\n-1\n"
+    },
+    {
+      "id": "exact-limit",
+      "kind": "edge",
+      "title": "Price equal to the limit",
+      "input": "1 1\n7\n7\n",
+      "output": "7\n"
+    },
+    {
+      "id": "sold-out",
+      "kind": "edge",
+      "title": "More customers than tickets",
+      "input": "1 3\n1\n1000000000 1000000000 1000000000\n",
+      "output": "1\n-1\n-1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "maxV": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["-1\n16\n-1\n-1\n15\n", "4\n10\n9\n1\n", "16\n3\n-1\n10\n-1\n", "5\n-1\n-1\n-1\n-1\n-1\n-1\n", "17\n6\n14\n3\n2\n-1\n", "4\n", "3\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n", "5\n13\n5\n-1\n-1\n5\n-1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n, m up to 500",
+      "generator": "random",
+      "params": { "n": 500, "nMin": 100, "maxV": 1000 },
+      "seeds": [1, 2],
+      "expectedHash": ["47817c3d0ba0b6205d21e66d52d853b4b36c18b25ff1271a654679e7c29897c7", "acbbb3c66fd129d95433a6b27c52cd09eb590daa455c8320c3913da93615f7d6"],
+      "expectedPreview": ["215 258 576 125 224 612 165 57 698 47 602 560 283 610 696 271 983 106 142 15 428 408 233 226 395 478 42 354 525 201 125 683 484 39 511 257 407 112 395 282 988 8…", "372 987 393 751 385 468 438 205 9 883 404 375 824 353 461 843 549 105 137 303 660 153 981 333 214 222 976 365 362 255 907 391 856 417 151 432 326 842 126 566 14"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = m = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["07bf6ba6bbcc090465f2da2f61618745716b622349d9fd45e364500078b992ac"],
+      "expectedPreview": ["436731137 474383804 936439745 610735533 619601884 100324718 991408052 872172599 119095636 343814291 111616062 200367520 39593593 941801671 316023143 851160886 8…"]
+    },
+    {
+      "id": "stress-dupes",
+      "kind": "stress",
+      "title": "n = m = 2·10⁵, many equal prices",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 100 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["95e83692278f5560acdb79c6fe3b46daf81f44109ddf6e6395fa0ac4ebb1a8d7"],
+      "expectedPreview": ["32 46 2 39 39 25 50 31 54 4 48 67 8 47 40 53 56 25 17 56 18 98 15 87 33 87 68 95 75 96 37 80 28 69 22 55 34 59 95 17 13 80 10 30 77 37 2 45 24 4 28 97 31 61 14 …"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "maxV": 1000000000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["d29e13bf37f2942a1850930f0fba6189ad58c0e0dc2a019ea8e4e6283ab4566c", "9ff639fedc999658ae082d16526c7ff221e0c5d2b24d30f2d8b6f5fa5c0ceb3f", "02466226aa2e8ba83ea9d2857be134f4a207b9518e5d7d6711214057a1de89ec", "862880e06ea2655bf201112413c0c8b5dd312ebb9609f9656d9087108c48a4ab"],
+    "expectedPreview": ["36788235 674828709 728656450 348838856 161448823 280998215 613543972 964988000 375326179 293203583 675028063 911475202 424490955 134256414 731648188 278954962 2…", "490563516 458752971 342341813 761668272 12473732 598866032 607188726 888441320 851351040 887300742 527892990 67165512 455653107 610962400 422056375 451387899 87…", "962159924 879215456 542271046 689382435 561258033 189690826 590001639 462008818 12466376 859156083 35451387 899486847 25608711 265167016 128799504 115965564 235…", "522121768 179936737 905179954 74210750 413172183 802334266 885403796 976280711 657287060 404817518 928471816 92375141 60697954 529933925 631108531 582658736 863…"]
+  }
+}

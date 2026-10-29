@@ -1,0 +1,39 @@
+{
+  "id": "cses-movie-festival",
+  "title": "Movie Festival",
+  "number": 19,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "greedy",
+    "sorting",
+    "intervals"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1629
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Which movie should you watch first? Try the one that ends earliest.",
+    "Sort the movies by ending time and take each movie whose start is not before the end of the last movie you took.",
+    "A movie that starts exactly when the previous one ends can be watched: compare with `≥`."
+  ],
+  "notes": []
+}

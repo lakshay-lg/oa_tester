@@ -1,5 +1,5 @@
 {
- "version": "da86139229e0",
+ "version": "892c5b07e152",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -344,6 +344,187 @@
    ],
    "cses": null,
    "sheets": []
+  },
+  {
+   "id": "cses-distinct-numbers",
+   "number": 14,
+   "title": "Distinct Numbers",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sorting",
+    "hashing"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1621,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-apartments",
+   "number": 15,
+   "title": "Apartments",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sorting",
+    "two-pointers",
+    "greedy"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1084,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-ferris-wheel",
+   "number": 16,
+   "title": "Ferris Wheel",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sorting",
+    "two-pointers",
+    "greedy"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1090,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-concert-tickets",
+   "number": 17,
+   "title": "Concert Tickets",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "sorting",
+    "ordered-set",
+    "binary-search"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1091,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-restaurant-customers",
+   "number": 18,
+   "title": "Restaurant Customers",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sorting",
+    "sweep-line"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1619,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-movie-festival",
+   "number": 19,
+   "title": "Movie Festival",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "greedy",
+    "sorting",
+    "intervals"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1629,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-sum-of-two-values",
+   "number": 20,
+   "title": "Sum of Two Values",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sorting",
+    "two-pointers",
+    "hashing"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1640,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -546,48 +727,48 @@
      "id": "sorting-and-searching",
      "title": "Sorting and Searching",
      "count": 35,
-     "built": 0,
+     "built": 7,
      "items": [
       {
        "title": "Distinct Numbers",
        "url": "https://cses.fi/problemset/task/1621",
-       "problem": null,
+       "problem": "cses-distinct-numbers",
        "cses": 1621
       },
       {
        "title": "Apartments",
        "url": "https://cses.fi/problemset/task/1084",
-       "problem": null,
+       "problem": "cses-apartments",
        "cses": 1084
       },
       {
        "title": "Ferris Wheel",
        "url": "https://cses.fi/problemset/task/1090",
-       "problem": null,
+       "problem": "cses-ferris-wheel",
        "cses": 1090
       },
       {
        "title": "Concert Tickets",
        "url": "https://cses.fi/problemset/task/1091",
-       "problem": null,
+       "problem": "cses-concert-tickets",
        "cses": 1091
       },
       {
        "title": "Restaurant Customers",
        "url": "https://cses.fi/problemset/task/1619",
-       "problem": null,
+       "problem": "cses-restaurant-customers",
        "cses": 1619
       },
       {
        "title": "Movie Festival",
        "url": "https://cses.fi/problemset/task/1629",
-       "problem": null,
+       "problem": "cses-movie-festival",
        "cses": 1629
       },
       {
        "title": "Sum of Two Values",
        "url": "https://cses.fi/problemset/task/1640",
-       "problem": null,
+       "problem": "cses-sum-of-two-values",
        "cses": 1640
       },
       {
@@ -2010,7 +2191,7 @@
     }
    ],
    "count": 231,
-   "built": 0
+   "built": 7
   }
  ],
  "companies": [
@@ -2047,15 +2228,27 @@
  ],
  "topics": [
   {
+   "id": "sorting",
+   "count": 10
+  },
+  {
    "id": "greedy",
+   "count": 8
+  },
+  {
+   "id": "hashing",
    "count": 5
+  },
+  {
+   "id": "binary-search",
+   "count": 3
   },
   {
    "id": "dynamic-programming",
    "count": 3
   },
   {
-   "id": "hashing",
+   "id": "intervals",
    "count": 3
   },
   {
@@ -2063,16 +2256,8 @@
    "count": 3
   },
   {
-   "id": "sorting",
+   "id": "two-pointers",
    "count": 3
-  },
-  {
-   "id": "binary-search",
-   "count": 2
-  },
-  {
-   "id": "intervals",
-   "count": 2
   },
   {
    "id": "strings",
@@ -2111,6 +2296,10 @@
    "count": 1
   },
   {
+   "id": "ordered-set",
+   "count": 1
+  },
+  {
    "id": "parity",
    "count": 1
   },
@@ -2128,6 +2317,10 @@
   },
   {
    "id": "sql",
+   "count": 1
+  },
+  {
+   "id": "sweep-line",
    "count": 1
   },
   {

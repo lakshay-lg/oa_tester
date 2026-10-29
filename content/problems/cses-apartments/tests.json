@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 3 5\n60 45 80 60\n30 60 75\n",
+      "output": "2\n",
+      "explanation": "One applicant wanting 60 gets the apartment of size 60, and the applicant wanting 80 gets the one of size 75. The apartment of size 30 fits nobody."
+    },
+    {
+      "id": "k-zero",
+      "kind": "edge",
+      "title": "k = 0: exact sizes only",
+      "input": "3 3 0\n5 5 6\n5 6 7\n",
+      "output": "2\n"
+    },
+    {
+      "id": "none-fit",
+      "kind": "edge",
+      "title": "Nothing fits",
+      "input": "2 2 1\n10 20\n1 100\n",
+      "output": "0\n"
+    },
+    {
+      "id": "huge-k",
+      "kind": "edge",
+      "title": "k = 10⁹",
+      "input": "3 2 1000000000\n1 1000000000 500\n1000000000 1\n",
+      "output": "2\n",
+      "note": "a + k reaches 2·10⁹"
+    },
+    {
+      "id": "greedy-order",
+      "kind": "edge",
+      "title": "Order matters",
+      "input": "2 2 2\n3 5\n1 3\n",
+      "output": "2\n",
+      "note": "applicant 3 takes 1, applicant 5 takes 3"
+    },
+    {
+      "id": "one-each",
+      "kind": "edge",
+      "title": "One applicant, one apartment",
+      "input": "1 1 0\n7\n7\n",
+      "output": "1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "maxV": 30 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "expected": ["2\n", "2\n", "0\n", "1\n", "5\n", "3\n", "1\n", "1\n", "0\n", "1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n, m up to 300",
+      "generator": "random",
+      "params": { "n": 300, "nMin": 50, "maxV": 2000 },
+      "seeds": [1, 2, 3],
+      "expected": ["50\n", "195\n", "66\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = m = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 1000000000, "k": 5000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["133166\n"]
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = m = 2·10⁵, crowded sizes",
+      "generator": "random",
+      "params": { "n": 200000, "maxV": 1000, "k": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["199605\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "maxV": 1000000000, "k": 1000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["1213\n", "4542\n", "16672\n", "57247\n"]
+  }
+}

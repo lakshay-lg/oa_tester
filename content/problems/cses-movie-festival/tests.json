@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3\n3 5\n4 9\n5 8\n",
+      "output": "2\n",
+      "explanation": "Watch 3–5 and then 5–8."
+    },
+    { "id": "one", "kind": "edge", "title": "One movie", "input": "1\n1 1000000000\n", "output": "1\n" },
+    {
+      "id": "touching",
+      "kind": "edge",
+      "title": "Back-to-back movies",
+      "input": "3\n1 2\n2 3\n3 4\n",
+      "output": "3\n",
+      "note": "a movie may start when the previous one ends"
+    },
+    {
+      "id": "same",
+      "kind": "edge",
+      "title": "Identical movies",
+      "input": "3\n2 5\n2 5\n2 5\n",
+      "output": "1\n"
+    },
+    {
+      "id": "long-blocker",
+      "kind": "edge",
+      "title": "Early long movie",
+      "input": "4\n1 100\n2 3\n4 5\n6 7\n",
+      "output": "3\n",
+      "note": "sorting by start time picks the long one"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "maxT": 30 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["2\n", "3\n", "2\n", "3\n", "3\n", "4\n", "4\n", "2\n"]
+    },
+    {
+      "id": "random-short",
+      "kind": "random",
+      "title": "Random small, short movies",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 4, "maxT": 60, "maxLen": 6 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["6\n", "7\n", "4\n", "4\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["705\n"]
+    },
+    {
+      "id": "stress-short",
+      "kind": "stress",
+      "title": "n = 2·10⁵, short movies",
+      "generator": "random",
+      "params": { "n": 200000, "maxLen": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["182482\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "maxLen": 100000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["12258\n", "17721\n", "25194\n", "35694\n"]
+  }
+}

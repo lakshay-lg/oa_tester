@@ -1,0 +1,39 @@
+{
+  "id": "cses-apartments",
+  "title": "Apartments",
+  "number": 15,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sorting",
+    "two-pointers",
+    "greedy"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1084
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n + m log m)",
+    "space": "O(1)"
+  },
+  "hints": [
+    "Sort the desired sizes and the apartment sizes. Which applicant should the smallest apartment go to?",
+    "Walk both sorted lists with two pointers: if the apartment is too small for the current applicant, move to the next apartment; if it is too big, that applicant gets nothing.",
+    "Whenever the apartment fits (`|a − b| ≤ k`), match the two and advance both pointers."
+  ],
+  "notes": []
+}

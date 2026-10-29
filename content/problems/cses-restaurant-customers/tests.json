@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3\n5 8\n2 4\n3 9\n",
+      "output": "2\n",
+      "explanation": "Between times 3 and 4, and again between 5 and 8, two customers are inside."
+    },
+    { "id": "one", "kind": "edge", "title": "One customer", "input": "1\n1 2\n", "output": "1\n" },
+    {
+      "id": "disjoint",
+      "kind": "edge",
+      "title": "Nobody overlaps",
+      "input": "3\n1 2\n3 4\n5 6\n",
+      "output": "1\n"
+    },
+    {
+      "id": "all-overlap",
+      "kind": "edge",
+      "title": "Everyone overlaps",
+      "input": "4\n1 8\n2 7\n3 6\n4 5\n",
+      "output": "4\n"
+    },
+    {
+      "id": "large-times",
+      "kind": "edge",
+      "title": "Times near 10⁹",
+      "input": "2\n999999997 1000000000\n999999998 999999999\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "maxT": 40 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["7\n", "6\n", "8\n", "1\n", "5\n", "1\n", "4\n", "4\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "random",
+      "params": { "n": 1000, "maxT": 100000 },
+      "seeds": [1, 2],
+      "expected": ["512\n", "502\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["100040\n"]
+    },
+    {
+      "id": "stress-nested",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all nested",
+      "generator": "nested",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["200000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["12400\n", "24803\n", "49496\n", "99610\n"]
+  }
+}

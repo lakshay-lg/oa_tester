@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 10\n7 2 3 9\n",
+      "output": "3\n",
+      "explanation": "9 cannot share (9 + 2 > 10), 7 and 2 share a gondola, and 3 rides alone: three gondolas."
+    },
+    { "id": "one-child", "kind": "edge", "title": "One child", "input": "1 5\n5\n", "output": "1\n" },
+    {
+      "id": "all-pairs",
+      "kind": "edge",
+      "title": "Everyone pairs up",
+      "input": "4 10\n5 5 5 5\n",
+      "output": "2\n",
+      "note": "exactly x is allowed"
+    },
+    {
+      "id": "no-pairs",
+      "kind": "edge",
+      "title": "Nobody can share",
+      "input": "3 10\n6 7 8\n",
+      "output": "3\n"
+    },
+    {
+      "id": "odd-left",
+      "kind": "edge",
+      "title": "Odd child out",
+      "input": "5 4\n1 1 1 1 1\n",
+      "output": "3\n"
+    },
+    {
+      "id": "neighbour-trap",
+      "kind": "edge",
+      "title": "Neighbour pairing fails",
+      "input": "4 10\n1 2 8 9\n",
+      "output": "2\n",
+      "note": "1+9 and 2+8, not 1+2 and 8, 9"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "x": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["6\n", "6\n", "5\n", "6\n", "2\n", "5\n", "2\n", "2\n"]
+    },
+    {
+      "id": "random-wide",
+      "kind": "random",
+      "title": "Random small, weights up to 10⁹",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["3\n", "6\n", "1\n", "1\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000, "x": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["100356\n"]
+    },
+    {
+      "id": "stress-tight",
+      "kind": "stress",
+      "title": "n = 2·10⁵, small capacity",
+      "generator": "random",
+      "params": { "n": 200000, "x": 100 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["101324\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "x": 1000000000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["12591\n", "25136\n", "50203\n", "100324\n"]
+  }
+}

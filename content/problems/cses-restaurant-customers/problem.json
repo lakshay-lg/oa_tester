@@ -1,0 +1,38 @@
+{
+  "id": "cses-restaurant-customers",
+  "title": "Restaurant Customers",
+  "number": 18,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sorting",
+    "sweep-line"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1619
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "The count of customers only changes at arrival and leaving times.",
+    "Turn every customer into two events, +1 at arrival and −1 at leaving, and sort all events by time.",
+    "Sweep through the events keeping a running count; the answer is the largest value it reaches. All times are distinct, so ties never occur."
+  ],
+  "notes": []
+}
