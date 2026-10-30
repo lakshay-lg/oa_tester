@@ -96,7 +96,7 @@ const groupByKind = (tests) => {
   return [...counts];
 };
 
-function RunView({ run, probe, onOpenProbe, problem, onGoto, onStop, sigHint, selected, setSelected }) {
+function RunView({ run, probe, onOpenProbe, problem, onGoto, onStop, sigHint, selected, setSelected, nextUp }) {
   const [showAll, setShowAll] = useState(false);
   const s = run.summary;
   const done = run.status === 'done';
@@ -132,6 +132,10 @@ function RunView({ run, probe, onOpenProbe, problem, onGoto, onStop, sigHint, se
             <div class="value">${probe.status === 'done' ? probe.summary?.complexity?.time?.label || '—' : html`<${Spinner} />`}</div>
             <div class="sub">${probe.status === 'done' ? html`<button type="button" class="linklike" onClick=${onOpenProbe}>${{ matches: 'matches the expected', close: 'close to the expected', slower: 'slower than expected' }[probe.summary?.complexity?.timeVsExpected] || 'see the probe'}</button>` : 'measuring…'}</div></div>`
           : html`<div class="metric"><div class="label">Wall time</div><div class="value">${formatMs(s.totalMs)}</div><div class="sub">whole run</div></div>`}
+      </div>`}
+      ${done && run.kind === 'submit' && s.verdict === 'AC' && nextUp && html`<div class="next-up">
+        <span class="small"><span class="label">Up next</span> in ${nextUp.list}</span>
+        <a class="btn small primary" href=${nextUp.href}>${nextUp.title} <${Icon} name="right" size=${12} /></a>
       </div>`}
       ${done && s.verdict === 'IE' && html`<div class="callout warn"><span class="label">Judge error</span>${s.message || 'Something went wrong inside the judge.'}</div>`}
       ${done && run.kind === 'run' && s.verdict === 'AC' && html`<p class="small muted" style="margin:0">Samples pass. <strong>Submit</strong> runs every hidden test: edge cases, random cases checked against a brute force, and maximum-size stress tests.</p>`}
@@ -215,7 +219,7 @@ function TestsView({ problem, examples, customs, setCustoms, errors }) {
 }
 
 export function ConsolePanel(props) {
-  const { problem, tab, setTab, run, probe, examples, customs, setCustoms, customErrors, onGoto, onStop, onProbe, canProbe, busy, sigHint, lang, collapsed, onToggle, hidden = false } = props;
+  const { problem, tab, setTab, run, probe, examples, customs, setCustoms, customErrors, onGoto, onStop, onProbe, canProbe, busy, sigHint, lang, collapsed, onToggle, hidden = false, nextUp = null } = props;
   const [selected, setSelected] = useState(null);
   useEffect(() => setSelected(null), [run?.startedAt]);
   const tabs = [
@@ -230,7 +234,7 @@ export function ConsolePanel(props) {
     </div>
     ${!collapsed && html`<div class="console-body" id="con-panel" role="tabpanel" aria-labelledby=${`con-${tab}`}>
       ${tab === 'tests' && html`<${TestsView} problem=${problem} examples=${examples} customs=${customs} setCustoms=${setCustoms} errors=${customErrors} />`}
-      ${tab === 'result' && (run ? html`<${RunView} run=${run} probe=${probe} onOpenProbe=${() => setTab('probe')} problem=${problem} onGoto=${onGoto} onStop=${onStop} sigHint=${sigHint} selected=${selected} setSelected=${setSelected} />`
+      ${tab === 'result' && (run ? html`<${RunView} run=${run} probe=${probe} onOpenProbe=${() => setTab('probe')} problem=${problem} onGoto=${onGoto} onStop=${onStop} sigHint=${sigHint} selected=${selected} setSelected=${setSelected} nextUp=${nextUp} />`
         : html`<div class="empty small"><strong>Run</strong> (Ctrl+') checks the examples and your own tests. <strong>Submit</strong> (Ctrl+Enter) runs every hidden test.</div>`)}
       ${tab === 'probe' && html`<${ProbeView} probe=${probe} problem=${problem} onProbe=${onProbe} canProbe=${canProbe} busy=${busy} lang=${lang} />`}
     </div>`}

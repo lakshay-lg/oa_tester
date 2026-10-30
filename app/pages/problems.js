@@ -3,16 +3,18 @@ import { html, useMemo, useState } from 'htm/preact';
 import { getIndex, companyName } from '../lib/content.js';
 import { href, setQuery, navigate } from '../lib/router.js';
 import { progress, useStore } from '../lib/store.js';
+import { statusOf, problemFilter, filterQuery } from '../lib/lists.js';
 import { Icon, DiffTag, MODE_LABEL, MODE_SHORT, topicLabel, pad3, useDocumentTitle, useMedia } from '../ui.js';
 
-const STATUS = {
+export const STATUS = {
   solved: { mark: '●', cls: 'tone-pass', label: 'Solved' },
   attempted: { mark: '◐', cls: 'tone-accent', label: 'Attempted' },
   new: { mark: '○', cls: 'tone-muted', label: 'Not started' },
 };
-export const statusOf = (p, prog) => prog.problems[p.id]?.status || 'new';
+export { statusOf };
 
-export function ProblemTable({ problems, empty = 'No problems match these filters.', showCompany = true }) {
+/** linkQuery: what each problem link carries (?list=…), so the problem page steps through this same list. */
+export function ProblemTable({ problems, empty = 'No problems match these filters.', showCompany = true, linkQuery = {} }) {
   const prog = useStore(progress);
   if (!problems.length) return html`<div class="empty">${empty}</div>`;
   return html`<div class="table-wrap"><table class="table">
@@ -27,7 +29,7 @@ export function ProblemTable({ problems, empty = 'No problems match these filter
       return html`<tr>
         <td class=${st.cls}><span class="status-dot" aria-hidden="true">${st.mark}</span><span class="sr-only">${st.label}</span></td>
         <td class="num">${pad3(p.number)}</td>
-        <td><a class="title-link" href=${href(`/p/${p.id}`)}>${p.title}</a>
+        <td><a class="title-link" href=${href(`/p/${p.id}`, linkQuery)}>${p.title}</a>
           <div class="sub">${p.topics.map(topicLabel).join(' · ')}</div>
           <div class="sub only-narrow">${[p.companies.map((c) => companyName(c, true)).join(', '), MODE_SHORT[p.mode]].filter(Boolean).join(' · ')}</div></td>
         ${showCompany && html`<td class="opt-col">${p.companies.map((c) => companyName(c)).join(', ') || html`<span class="muted">—</span>`}</td>`}
@@ -37,8 +39,6 @@ export function ProblemTable({ problems, empty = 'No problems match these filter
     })}</tbody>
   </table></div>`;
 }
-
-const list = (v) => (v ? String(v).split(',').filter(Boolean) : []);
 
 function FilterGroup({ legend, name, options, selected, onToggle }) {
   return html`<fieldset class="group"><legend class="label">${legend}</legend>
@@ -55,22 +55,15 @@ export function ProblemsPage({ route }) {
   const [search, setSearch] = useState(q.q || '');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const narrow = useMedia('(max-width: 860px)');
-  const sel = { company: list(q.company), sheet: list(q.sheet), mode: list(q.mode), difficulty: list(q.difficulty), status: list(q.status), topic: list(q.topic) };
+  const matches = problemFilter({ ...q, q: search }, prog);
+  const { sel } = matches;
   const toggle = (key) => (v) => { const cur = sel[key]; setQuery({ [key]: (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]).join(',') }); };
-  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = (p, skip) => (
-    (skip === 'company' || !sel.company.length || p.companies.some((c) => sel.company.includes(c)) || (sel.company.includes('none') && !p.companies.length)) &&
-    (skip === 'sheet' || !sel.sheet.length || (p.sheets || []).some((x) => sel.sheet.includes(x)) || (sel.sheet.includes('none') && !(p.sheets || []).length)) &&
-    (skip === 'mode' || !sel.mode.length || sel.mode.includes(p.mode)) &&
-    (skip === 'difficulty' || !sel.difficulty.length || sel.difficulty.includes(p.difficulty)) &&
-    (skip === 'status' || !sel.status.length || sel.status.includes(statusOf(p, prog))) &&
-    (skip === 'topic' || !sel.topic.length || sel.topic.every((t) => p.topics.includes(t))) &&
-    (!words.length || words.every((w) => `${p.title} ${p.id} ${pad3(p.number)} ${p.topics.join(' ')} ${p.companies.map((c) => companyName(c)).join(' ')} ${p.source || ''}`.toLowerCase().includes(w)))
-  );
+  // Problems opened from here step through this filtered list.
+  const linkQuery = { list: 'problems', ...filterQuery({ ...q, q: search }) };
   const shown = useMemo(() => idx.problems.filter((p) => matches(p)), [idx, q, search, prog]);
   const count = (key, val, test) => idx.problems.filter((p) => matches(p, key) && test(p, val)).length;
   const solved = idx.problems.filter((p) => statusOf(p, prog) === 'solved').length;
-  const active = Object.values(sel).some((v) => v.length) || words.length > 0;
+  const { active } = matches;
   const companies = idx.companies.filter((c) => c.problems).map((c) => ({ value: c.id, label: c.name, count: count('company', c.id, (p, v) => p.companies.includes(v)) }));
   if (idx.problems.some((p) => !p.companies.length)) companies.push({ value: 'none', label: 'No company tag', count: count('company', 'none', (p) => !p.companies.length) });
   const sheetOpts = (idx.sheets || []).filter((sh) => sh.built).map((sh) => ({ value: sh.id, label: sh.title, count: count('sheet', sh.id, (p, v) => (p.sheets || []).includes(v)) }));
@@ -79,7 +72,7 @@ export function ProblemsPage({ route }) {
   const diffs = ['easy', 'medium', 'hard'].filter((d) => idx.problems.some((p) => p.difficulty === d)).map((d) => ({ value: d, label: d[0].toUpperCase() + d.slice(1), count: count('difficulty', d, (p, v) => p.difficulty === v) }));
   const statuses = Object.entries(STATUS).map(([k, v]) => ({ value: k, label: v.label, count: count('status', k, (p, x) => statusOf(p, prog) === x) }));
   const topics = idx.topics.map((t) => t.id).filter((t) => idx.problems.some((p) => p.topics.includes(t)));
-  const random = () => { const pool = shown.filter((p) => statusOf(p, prog) !== 'solved'); const from = pool.length ? pool : shown; if (from.length) navigate(`/p/${from[Math.floor(Math.random() * from.length)].id}`); };
+  const random = () => { const pool = shown.filter((p) => statusOf(p, prog) !== 'solved'); const from = pool.length ? pool : shown; if (from.length) navigate(href(`/p/${from[Math.floor(Math.random() * from.length)].id}`, linkQuery)); };
 
   return html`<div class="browse">
     <aside class=${'panel filters' + (filtersOpen || !narrow ? ' open' : '')} aria-label="Filters">
@@ -108,7 +101,7 @@ export function ProblemsPage({ route }) {
           <button type="button" class="icon-btn quiet" onClick=${random} aria-label="Open a random unsolved problem from this list" title="Random unsolved problem"><${Icon} name="shuffle" size=${16} /></button>
         </div>
       </div>
-      <${ProblemTable} problems=${shown} />
+      <${ProblemTable} problems=${shown} linkQuery=${linkQuery} />
     </section>
   </div>`;
 }

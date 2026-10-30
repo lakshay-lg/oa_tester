@@ -64,7 +64,7 @@ export function CollectionPage({ id }) {
         <ol class="list">${col.items.map((it, i) => {
           const m = it.type === 'problem' ? problemMeta(it.id) : mcqMeta(it.id);
           return html`<li><span class="mono muted">${String(i + 1).padStart(2, '0')}</span>
-            <a class="strong" href=${href(it.type === 'problem' ? `/p/${it.id}` : `/mcq/${it.id}`)}>${itemTitle(it)}</a>
+            <a class="strong" href=${it.type === 'problem' ? href(`/p/${it.id}`, { list: `oa:${id}` }) : href(`/mcq/${it.id}`)}>${itemTitle(it)}</a>
             <span class="muted small">${it.section || ''}${it.type === 'problem' && m ? ` · ${MODE_LABEL[m.mode]}` : it.type === 'mcq' && m ? ` · ${m.count} MCQs` : ''}</span>
             ${it.type === 'problem' && statusOf({ id: it.id }, prog) === 'solved' && html`<span class="push tone-pass small">solved</span>`}</li>`;
         })}</ol>

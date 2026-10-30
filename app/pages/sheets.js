@@ -10,16 +10,16 @@ const sheetMeta = (id) => getIndex().sheets?.find((s) => s.id === id) || null;
 const hostOf = (url) => { try { return new URL(url).host.replace(/^www\./, ''); } catch { return ''; } };
 
 /** done: solved on this site, or ticked by hand after solving it on the original site. */
-function itemState(it, prog, marks) {
+export function itemState(it, prog, marks) {
   const here = it.problem ? prog.problems[it.problem]?.status : null;
   if (here === 'solved') return 'solved';
   if (marks.done[it.url]) return 'done';
   if (here === 'attempted') return 'attempted';
   return 'todo';
 }
-const isDone = (state) => state === 'solved' || state === 'done';
+export const isDone = (state) => state === 'solved' || state === 'done';
 
-function sheetCounts(sheet, prog, marks) {
+export function sheetCounts(sheet, prog, marks) {
   let done = 0, total = 0;
   for (const sec of sheet.sections) for (const it of sec.items) { total++; if (isDone(itemState(it, prog, marks))) done++; }
   return { done, total };
@@ -52,7 +52,7 @@ export function SheetsPage() {
   </div>`;
 }
 
-const STATE = {
+export const STATE = {
   solved: { mark: '●', cls: 'tone-pass', label: 'Solved here' },
   done: { mark: '✓', cls: 'tone-pass', label: 'Marked done' },
   attempted: { mark: '◐', cls: 'tone-accent', label: 'Attempted here' },
@@ -76,9 +76,9 @@ function SectionPanel({ sheetId, sec, items, prog, marks, open, onToggle }) {
         return html`<tr>
           <td class=${st.cls}><span class="status-dot" aria-hidden="true">${st.mark}</span><span class="sr-only">${st.label}</span></td>
           <td class="num">${String(n).padStart(2, '0')}</td>
-          <td>${it.problem ? html`<a class="title-link" href=${href(`/p/${it.problem}`)}>${it.title}</a>` : html`<span>${it.title}</span>`}
-            <div class="sub only-narrow">${it.problem ? html`<a href=${href(`/p/${it.problem}`)}>solve here</a>` : 'not on this site yet'}</div></td>
-          <td class="opt-col">${it.problem ? html`<a class="btn small" href=${href(`/p/${it.problem}`)}>Solve here</a>` : html`<span class="small muted">not yet</span>`}</td>
+          <td>${it.problem ? html`<a class="title-link" href=${href(`/p/${it.problem}`, { list: `sheet:${sheetId}` })}>${it.title}</a>` : html`<span>${it.title}</span>`}
+            <div class="sub only-narrow">${it.problem ? html`<a href=${href(`/p/${it.problem}`, { list: `sheet:${sheetId}` })}>solve here</a>` : 'not on this site yet'}</div></td>
+          <td class="opt-col">${it.problem ? html`<a class="btn small" href=${href(`/p/${it.problem}`, { list: `sheet:${sheetId}` })}>Solve here</a>` : html`<span class="small muted">not yet</span>`}</td>
           <td><a class="ext-link" href=${it.url} target="_blank" rel="noopener noreferrer">${it.cses ? `CSES ${it.cses}` : hostOf(it.url)}<${Icon} name="external" size=${12} /><span class="sr-only"> (opens in a new tab)</span></a></td>
           <td style="text-align:right"><label class="check" style="justify-content:flex-end;min-height:28px">
             <input type="checkbox" checked=${!!marks.done[it.url] || st === STATE.solved} disabled=${st === STATE.solved}

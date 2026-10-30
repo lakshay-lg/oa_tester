@@ -4,7 +4,7 @@ import { useRoute, navigate, href } from './lib/router.js';
 import { getIndex, companyName } from './lib/content.js';
 import { FAMILIES, MODES, useTheme, setTheme } from './lib/theme.js';
 import { progress } from './lib/store.js';
-import { Icon, Popover, Toasts, ConfirmHost, Seg, pad3, MODE_LABEL } from './ui.js';
+import { Icon, Popover, Toasts, ConfirmHost, Seg, pad3, MODE_LABEL, isTyping } from './ui.js';
 import { HomePage } from './pages/home.js';
 import { ProblemsPage } from './pages/problems.js';
 import { McqHome, McqSetPage, McqRunPage, QuizRunPage } from './pages/mcq.js';
@@ -166,8 +166,6 @@ function CommandPalette({ open, onClose }) {
       <div class="palette-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> move</span><span><span class="kbd">Enter</span> open</span><span><span class="kbd">Esc</span> close</span></div>`}
   </dialog>`;
 }
-
-const isTyping = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.closest?.('.cm-editor'));
 
 export function App() {
   const route = useRoute();

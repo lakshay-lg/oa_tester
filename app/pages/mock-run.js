@@ -38,7 +38,7 @@ function MockResults({ col, session, sets, onRetake }) {
         </div>
         <ul class="list" style="border:1px solid var(--rule);border-radius:var(--radius-sm)">${rows.map((r, i) => html`<li>
           <span class="mono muted">${String(i + 1).padStart(2, '0')}</span>
-          <a class="strong" href=${href(r.it.type === 'problem' ? `/p/${r.it.id}` : `/mcq/${r.it.id}`)}>${itemTitle(r.it)}</a>
+          <a class="strong" href=${r.it.type === 'problem' ? href(`/p/${r.it.id}`, { list: `oa:${col.id}` }) : href(`/mcq/${r.it.id}`)}>${itemTitle(r.it)}</a>
           <span class=${'push small tone-' + r.tone}>${r.text}</span></li>`)}</ul>
         <div class="row"><button type="button" class="btn primary" onClick=${onRetake}>Take it again</button><a class="btn quiet" href=${href(`/oa/${col.id}`)}>Back to the OA</a></div>
         <p class="small muted" style="margin:0">Open each problem from the list to see hints, the editorial and your mock submissions.</p>

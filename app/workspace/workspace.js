@@ -11,6 +11,7 @@ import { href } from '../lib/router.js';
 import { CodeEditor, parseClang, parsePython } from '../editor/editor.js';
 import { Icon, Popover, Splitter, Tabs, toast, confirmDialog, useMedia, LANG_LABEL, Bar } from '../ui.js';
 import { StatementPanel } from './statement.js';
+import { useProblemNav } from './nav.js';
 import { ConsolePanel } from './console.js';
 import { parseCustom, customToRunnable } from './io.js';
 
@@ -71,7 +72,8 @@ function Loading() {
   return html`<div class="ws" aria-busy="true"><div class="panel" style="padding:24px"><p class="muted">Loading the problem…</p></div></div>`;
 }
 
-export function Workspace({ id, mock = null }) {
+/** query: the page's query string; its ?list=… sets the list previous / next step through (none in a mock OA). */
+export function Workspace({ id, mock = null, query = null }) {
   const [P, setP] = useState(null);
   const [error, setError] = useState(null);
   useEffect(() => { setP(null); setError(null); loadProblem(id).then(setP, setError); }, [id]);
@@ -79,11 +81,12 @@ export function Workspace({ id, mock = null }) {
     return html`<div class="panel"><div class="empty"><h1 class="display">Problem not found</h1><p>${String(error.message || error)}</p><a class="btn" href=${href('/problems')}>All problems</a></div></div>`;
   }
   if (!P) return html`<${Loading} />`;
-  return html`<${WorkspaceInner} key=${id} P=${P} mock=${mock} />`;
+  return html`<${WorkspaceInner} key=${id} P=${P} mock=${mock} query=${query} />`;
 }
 
-function WorkspaceInner({ P, mock }) {
+function WorkspaceInner({ P, mock, query }) {
   const meta = P.meta;
+  const nav = useProblemNav(meta.id, query, !mock);
   const s = useStore(settings);
   const theme = useTheme();
   const langs = meta.type === 'sql' ? ['sql'] : meta.languages || ['cpp', 'python'];
@@ -278,7 +281,7 @@ function WorkspaceInner({ P, mock }) {
   return html`<div>
     <${Tabs} class="ws-switch" label="Workspace panes" idPrefix="pane" value=${pane} onChange=${setPane} tabs=${panes} />
     <div class="ws" style=${leftPx ? `--ws-left:${leftPx}px` : ''}>
-      <${StatementPanel} P=${P} lang=${lang} mock=${!!mock} onLoadCode=${mock ? null : loadCode} submissionsKey=${subKey} tab=${stTab} setTab=${setStTab}
+      <${StatementPanel} P=${P} lang=${lang} mock=${!!mock} nav=${nav} onLoadCode=${mock ? null : loadCode} submissionsKey=${subKey} tab=${stTab} setTab=${setStTab}
         submissionCount=${subCount} hidden=${!wide && pane !== 'problem'} />
       <${Splitter} orientation="vertical" value=${leftPx || 520} min=${300} max=${(r) => r.width - 380} label="Resize the problem panel" onResize=${(px) => setLayout((x) => ({ ...x, left: Math.round(px) }))} />
       <div class=${'ws-pane ws-right' + (collapsed && wide ? ' collapsed' : '') + (!wide && pane === 'problem' ? ' off' : '')} style=${bottomPx && !collapsed ? `--ws-bottom:${bottomPx}px` : ''}>
@@ -303,7 +306,7 @@ function WorkspaceInner({ P, mock }) {
           onResize=${(px) => { setCollapsed(false); setLayout((x) => ({ ...x, bottom: Math.round(px) })); }} />
         <${ConsolePanel} problem=${meta} tab=${conTab} setTab=${setConTab} run=${run} probe=${probe} examples=${examples}
           customs=${customs} setCustoms=${setCustomsState} customErrors=${customErrors} onGoto=${(line) => { if (!wide) setPane('code'); editor.current?.goto(line); }}
-          onStop=${stop} onProbe=${() => start('probe')} canProbe=${canProbe} busy=${busy} sigHint=${sigHint} lang=${lang}
+          onStop=${stop} onProbe=${() => start('probe')} canProbe=${canProbe} busy=${busy} sigHint=${sigHint} lang=${lang} nextUp=${nav?.next ? { ...nav.next, list: nav.list.title } : null}
           collapsed=${collapsed && wide} onToggle=${wide ? () => setCollapsed(!collapsed) : null} hidden=${!wide && pane !== 'console'} />
       </div>
     </div>

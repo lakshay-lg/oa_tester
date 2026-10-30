@@ -11,7 +11,8 @@ export function parseHash(hash = location.hash) {
 /** Builds "#/a/b?x=1" from path parts and a query object (empty values are dropped). */
 export function href(path, query = {}) {
   const q = new URLSearchParams(Object.entries(query).filter(([, v]) => v !== '' && v != null && v !== false));
-  const s = q.toString();
+  // ":" and "," are fine in a fragment; leaving them readable keeps links like ?list=sheet:cses legible.
+  const s = q.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
   return '#' + path + (s ? '?' + s : '');
 }
 

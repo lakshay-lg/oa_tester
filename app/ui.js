@@ -27,6 +27,7 @@ const P = {
   chart: html`<path d="M2.5 15.5h13M4 12l3.5-4 3 2.5L15 4" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
   download: html`<path d="M9 2.5v9M5 8l4 4 4-4M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
   upload: html`<path d="M9 12.5v-9M5 7l4-4 4 4M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
+  list: html`<path d="M6.5 4.5h9M6.5 9h9M6.5 13.5h9" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 4.5h1.5M2.5 9h1.5M2.5 13.5h1.5" stroke="currentColor" stroke-width="1.8"/>`,
   shuffle: html`<path d="M2.5 5h3l6 8h4M2.5 13h3l1.6-2.1M11.6 6.9L12.5 5h3M13.5 3l2 2-2 2M13.5 11l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
   logo: html`<rect x="1" y="1" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 4v14M4 11h14" stroke="var(--accent)" stroke-width="2"/>`,
 };
@@ -266,6 +267,9 @@ export function timeAgo(ts) {
   if (d < 30) return `${d} day${d === 1 ? '' : 's'} ago`;
   return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+/** True while focus is somewhere that takes typed characters (fields, the code editor). */
+export const isTyping = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.closest?.('.cm-editor'));
 
 export function useDocumentTitle(title) {
   useEffect(() => { document.title = title ? `${title} · OA Arena` : 'OA Arena'; }, [title]);

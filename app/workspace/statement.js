@@ -11,6 +11,7 @@ import { href } from '../lib/router.js';
 import { progress, markProblem, useStore, listSubmissions } from '../lib/store.js';
 import { Tabs, Markdown, Code, Dialog, DiffTag, MODE_LABEL, LANG_LABEL, topicLabel, pad3, timeAgo, confirmDialog, fmtLimit } from '../ui.js';
 import { ExampleCard } from './io.js';
+import { ProblemNav } from './nav.js';
 
 export const csesUrl = (task) => `https://cses.fi/problemset/task/${task}`;
 
@@ -40,7 +41,7 @@ function signatureText(meta, sig, lang) {
   return lang === 'python' ? pySignatureLine(sig) : cppSignatureLine(sig);
 }
 
-function Brief({ P, lang }) {
+function Brief({ P, lang, showSource }) {
   const { meta } = P;
   const sig = meta.type === 'sql' || meta.mode === 'stdio' ? null : signatureOf(meta);
   const lim = describeLimit(meta, meta.type === 'sql' ? 'sql' : lang, deviceFactor());
@@ -55,6 +56,7 @@ function Brief({ P, lang }) {
       <dt class="label">Format</dt><dd><${Markdown} inline src=${modeLine(meta, sig)} /></dd>
       <dt class="label">Limits</dt><dd>${fmtLimit(lim.timeMs)} and ${meta.limits?.memoryMB ?? 256} MB per test here <span class="muted">(${lim.text})</span></dd>
       ${meta.type !== 'sql' && html`<dt class="label">Checking</dt><dd>${CHECKER_TEXT[(meta.checker || {}).type || (meta.mode === 'stdio' ? 'tokens' : 'exact')]}</dd>`}
+      ${showSource && meta.source && !meta.cses && html`<dt class="label">Source</dt><dd>${meta.source}</dd>`}
       ${meta.cses && html`<dt class="label">CSES</dt><dd>Task ${meta.cses.task}: <a href=${csesUrl(meta.cses.task)} target="_blank" rel="noopener noreferrer">open it on CSES</a> to run the official tests.
         Export your code with the <span class="nowrap">⤓ button</span> above the editor and upload the file on the task's Submit tab.</dd>`}
       ${(meta.companies?.length || cols.length || sheetRefs.length) ? html`<dt class="label">Seen at</dt><dd class="row">
@@ -140,7 +142,7 @@ function Submissions({ meta, refreshKey, onRestore }) {
   </div>`;
 }
 
-export function StatementPanel({ P, lang, mock, onLoadCode, submissionsKey, tab, setTab, submissionCount, hidden = false }) {
+export function StatementPanel({ P, lang, mock, nav = null, onLoadCode, submissionsKey, tab, setTab, submissionCount, hidden = false }) {
   const { meta } = P;
   const tabs = [
     { id: 'brief', label: 'Problem' },
@@ -150,9 +152,10 @@ export function StatementPanel({ P, lang, mock, onLoadCode, submissionsKey, tab,
   const current = tabs.some((t) => t.id === tab) ? tab : 'brief';
   return html`<section class=${'panel ws-pane ws-left' + (hidden ? ' off' : '')} aria-label="Problem">
     <div class="problem-head">
-      <div class="label">N° ${pad3(meta.number)}${meta.source ? ` · ${meta.source}` : ''}</div>
+      ${nav ? html`<${ProblemNav} nav=${nav} />` : html`<div class="label">N° ${pad3(meta.number)}${meta.source ? ` · ${meta.source}` : ''}</div>`}
       <h1 class="display">${meta.title}</h1>
       <div class="tags">
+        ${nav && html`<span class="label pnum" title=${meta.source || ''}>N° ${pad3(meta.number)}</span>`}
         <${DiffTag} d=${meta.difficulty} />
         ${meta.topics.map((t) => html`<a class="tag" href=${href('/problems', { topic: t })}>${topicLabel(t)}</a>`)}
         <span class="tag">${MODE_LABEL[meta.type === 'sql' ? 'sql' : meta.mode]} · ${(meta.type === 'sql' ? ['sql'] : meta.languages || ['cpp', 'python']).map((l) => LANG_LABEL[l]).join(' / ')}</span>
@@ -162,7 +165,7 @@ export function StatementPanel({ P, lang, mock, onLoadCode, submissionsKey, tab,
     <${Tabs} label="Problem sections" idPrefix="st" value=${current} onChange=${setTab} tabs=${tabs} />
     <div class="ws-scroll" id="st-panel" role="tabpanel" aria-labelledby=${`st-${current}`} tabindex="0">
       <div class="problem-body">
-        ${current === 'brief' && html`<${Brief} P=${P} lang=${lang} />`}
+        ${current === 'brief' && html`<${Brief} P=${P} lang=${lang} showSource=${!!nav} />`}
         ${current === 'hints' && html`<${Hints} meta=${meta} />`}
         ${current === 'editorial' && html`<${Editorial} P=${P} onLoadCode=${onLoadCode} />`}
         ${current === 'submissions' && html`<${Submissions} meta=${meta} refreshKey=${submissionsKey} onRestore=${onLoadCode} />`}

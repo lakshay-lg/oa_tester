@@ -55,7 +55,7 @@ export function CompanyPage({ id }) {
         <span class="muted small">${x.items.length} items${x.durationMin ? ` · ${x.durationMin} min` : ''}${x.platform ? ` · ${x.platform}` : ''}</span>
         <a class="btn small push" href=${href(`/oa/${x.id}/run`)}>Start</a></li>`)}</ul></section>`}
     ${probs.length > 0 && html`<section class="panel" aria-labelledby="c-p"><div class="panel-head"><h2 class="label grow" id="c-p">Coding problems</h2></div>
-      <${ProblemTable} problems=${probs} showCompany=${false} /></section>`}
+      <${ProblemTable} problems=${probs} showCompany=${false} linkQuery=${{ list: `company:${id}` }} /></section>`}
     ${sets.length > 0 && html`<section class="panel" aria-labelledby="c-m"><div class="panel-head"><h2 class="label grow" id="c-m">MCQ sets</h2></div>
       <ul class="list">${sets.map((s) => html`<li><a class="strong" href=${href(`/mcq/${s.id}`)}>${s.title}</a><span class="muted small">${s.count} questions${s.timeLimitMin ? ` · ${s.timeLimitMin} min` : ''}</span>
         <span class="push row"><a class="btn small" href=${href(`/mcq/${s.id}/practice`)}>Practice</a><a class="btn small primary" href=${href(`/mcq/${s.id}/test`)}>Test</a></span></li>`)}</ul></section>`}

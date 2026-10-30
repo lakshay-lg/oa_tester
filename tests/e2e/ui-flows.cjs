@@ -1,5 +1,5 @@
 // End-to-end flows through the real UI: submit in each language, compile errors, custom tests,
-// MCQ practice and test, a mock OA, the theme picker and the command palette.
+// MCQ practice and test, a mock OA, problem-page navigation, the theme picker and the command palette.
 //   node tests/e2e/ui-flows.cjs http://127.0.0.1:8090 [screenshot-dir] [flow ...]
 const { chromium } = require('playwright');
 
@@ -48,6 +48,8 @@ const FLOWS = {
     await page.waitForFunction(() => /Scaling/.test(document.querySelector('.metrics')?.textContent || '') && !document.querySelector('.metrics .spinner'), null, { timeout: 120000 }).catch(() => {});
     const scaling = await page.evaluate(() => [...document.querySelectorAll('.metric')].find((m) => /Scaling/.test(m.textContent))?.textContent);
     check('auto scaling probe reports a class', /O\(/.test(scaling || ''), scaling);
+    const nextUp = await page.locator('.next-up a').getAttribute('href').catch(() => null);
+    check('Accepted offers the next problem', nextUp === '#/p/thread-stack?list=all', nextUp);
     await snap(page, 'cpp-accepted');
     await page.click('[role=tab]:has-text("Submissions")');
     await page.waitForSelector('.ws-left table tbody tr');
@@ -155,6 +157,7 @@ const FLOWS = {
     await page.click('.mock-item:has-text("Prepaid")');
     await page.waitForSelector('.cm-editor');
     check('hints and editorial are hidden in a mock', (await page.locator('[role=tab]:has-text("Editorial")').count()) === 0);
+    check('no list navigation inside a mock', (await page.locator('.pnav').count()) === 0);
     await setCode(page, await fetchText(page, 'content/problems/prepaid-wallet-balance/solution.sql'));
     await page.click('button:has-text("Submit")');
     await waitVerdict(page);
@@ -164,6 +167,71 @@ const FLOWS = {
     const res = await page.locator('.panel .list').first().textContent();
     check('mock result lists the accepted problem', /Accepted/.test(res), res.replace(/\s+/g, ' ').slice(0, 140));
     await snap(page, 'mock-result');
+  },
+  async 'navigation'(page) {
+    const hash = () => page.evaluate(() => location.hash);
+    const navText = () => page.locator('.pnav').textContent();
+    await page.goto(`${base}/#/sheets/cses`);
+    await page.click('.sheet-table a.title-link:has-text("Planets Queries I")');
+    await page.waitForSelector('.pnav');
+    check('a sheet link keeps the sheet as the list', (await hash()) === '#/p/cses-planets-queries-i?list=sheet:cses', await hash());
+    const t = (await navText()).replace(/\s+/g, ' ');
+    check('the header names the section and the place in it', /Graph Algorithms/.test(t) && /\b19\b.*\b36\b/.test(t), t);
+    await snap(page, 'nav-header');
+    await page.click('.pnav-steps a[aria-label^="Next"]');
+    await page.waitForFunction(() => location.hash === '#/p/cses-planets-queries-ii?list=sheet:cses');
+    check('next opens the following problem of the sheet', true);
+    await page.waitForSelector('.cm-editor');
+    await page.click('.problem-head h1');
+    await page.keyboard.press('[');
+    await page.waitForFunction(() => location.hash === '#/p/cses-planets-queries-i?list=sheet:cses');
+    check('[ goes back to the previous problem', true);
+    await page.waitForSelector('.cm-editor');
+    await page.click('.cm-content');
+    await page.keyboard.press(']');
+    await page.waitForTimeout(300);
+    check('] typed in the editor stays in the editor', (await hash()) === '#/p/cses-planets-queries-i?list=sheet:cses', await hash());
+    await page.goto(`${base}/#/p/cses-maximum-subarray-sum-ii?list=sheet:cses`);
+    await page.waitForSelector('.pnav');
+    await page.click('.problem-head h1');
+    await page.keyboard.press(']');
+    await page.waitForFunction(() => location.hash === '#/p/cses-dice-combinations?list=sheet:cses');
+    check('next crosses into the following section', true);
+    await page.goto(`${base}/#/p/cses-distinct-routes?list=sheet:cses`);
+    await page.waitForSelector('.pnav');
+    check('the last built problem has no next', (await page.locator('.pnav-steps button[aria-label="Next problem: none"]').count()) === 1);
+    await page.click('.pnav-list');
+    await page.waitForSelector('dialog.drawer[open]');
+    check('the drawer marks the current problem', /Distinct Routes/.test(await page.locator('dialog.drawer [aria-current="page"]').textContent()));
+    await page.click('dialog.drawer summary:has-text("Range Queries")');
+    const off = await page.locator('dialog.drawer .dw-row.off').count();
+    check('problems not built here are listed with their CSES link', off > 0 && (await page.locator('dialog.drawer .dw-row.off a[href^="https://cses.fi/"]').count()) === off, `${off} rows`);
+    await snap(page, 'nav-drawer');
+    await page.fill('dialog.drawer input[type=search]', 'dice');
+    await page.click('dialog.drawer a.dw-row:has-text("Dice Combinations")');
+    await page.waitForFunction(() => location.hash === '#/p/cses-dice-combinations?list=sheet:cses');
+    const closed = await page.waitForFunction(() => !document.querySelector('dialog.drawer[open]'), null, { timeout: 3000 }).then(() => true, () => false);
+    check('picking from the drawer opens the problem and closes the drawer', closed);
+    await page.click('.pnav-steps button[aria-label^="Random"]');
+    await page.waitForFunction(() => /^#\/p\/cses-.+\?list=sheet:cses$/.test(location.hash) && location.hash !== '#/p/cses-dice-combinations?list=sheet:cses');
+    check('random stays in the list', true, await hash());
+    await page.goto(`${base}/#/problems?company=squarepoint`);
+    await page.click('a.title-link:has-text("Sum Pairs")');
+    await page.waitForSelector('.pnav');
+    check('a Problems link keeps the filters as the list', (await hash()) === '#/p/sum-pairs?list=problems&company=squarepoint', await hash());
+    const f = (await navText()).replace(/\s+/g, ' ');
+    check('the filtered list is named and counted', /Filtered problems/.test(f) && /\b3\b.*\b7\b/.test(f), f);
+    await page.click('.pnav-steps a[aria-label^="Next"]');
+    await page.waitForFunction(() => location.hash === '#/p/thread-stack?list=problems&company=squarepoint');
+    check('next follows the filtered list', true);
+    await page.goto(`${base}/#/p/count-nice-subarrays`);
+    await page.waitForSelector('.pnav');
+    check('a problem opened directly steps through every problem', /All problems/.test(await navText()));
+    await page.click('.pnav-list');
+    await page.waitForSelector('dialog.drawer[open] [aria-current="page"]');
+    await page.keyboard.press(']');
+    await page.waitForFunction(() => location.hash === '#/p/campaign-wave-analyzer?list=all' && !document.querySelector('dialog.drawer[open]'));
+    check('] in the drawer moves on and closes it', true);
   },
   async 'chrome'(page) {
     await page.goto(`${base}/#/`);

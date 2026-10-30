@@ -16,6 +16,9 @@ GitHub Pages, and the judge runs in your browser tab.
 - **Workspace.** CodeMirror editor with STL and standard-library suggestions, snippets, inline compile
   errors, optional vim keys; hints revealed one at a time; editorial and reference solutions behind a
   reveal; custom tests whose expected output comes from the reference; saved submissions.
+- **Problem navigation.** Previous / next (or `[` / `]`), a random unsolved pick and a drawer with the whole
+  list, all following the list you opened the problem from: a sheet in section order, the Problems page
+  with its filters, a company or a mock OA. After an accepted submission the next problem is one click away.
 - **MCQs.** Practice with instant feedback, timed tests with the paper's marking and a review flag, custom
   quizzes by topic, bookmarks, per-topic results.
 - **Companies and mock OAs.** Everything grouped by company; a collection replays one real assessment on
