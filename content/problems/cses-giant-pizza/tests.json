@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3 5\n+ 1 + 2\n- 1 + 3\n+ 4 - 2\n",
+      "output": "- + + + -\n",
+      "explanation": "Any valid choice is accepted."
+    },
+    {
+      "id": "same-topping",
+      "kind": "edge",
+      "title": "Both wishes about one topping",
+      "input": "1 1\n+ 1 - 1\n",
+      "output": "+\n"
+    },
+    {
+      "id": "forced",
+      "kind": "edge",
+      "title": "A topping forced on",
+      "input": "2 2\n+ 1 + 1\n- 1 - 2\n",
+      "output": "+ -\n"
+    },
+    {
+      "id": "contradiction",
+      "kind": "edge",
+      "title": "No valid pizza",
+      "input": "4 2\n+ 1 + 2\n+ 1 - 2\n- 1 + 2\n- 1 - 2\n",
+      "output": "IMPOSSIBLE\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "wishes",
+      "params": { "n": 8, "nMin": 1, "m": 8, "mMin": 1, "block": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "id": "random-bad",
+      "kind": "random",
+      "title": "Random small, a contradiction",
+      "generator": "wishes",
+      "params": { "n": 8, "nMin": 4, "m": 8, "mMin": 2, "block": 4, "bad": 1 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "random-tight",
+      "kind": "random",
+      "title": "Random small, many wishes",
+      "generator": "wishes",
+      "params": { "n": 20, "nMin": 12, "m": 6, "mMin": 4 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-possible",
+      "kind": "stress",
+      "title": "n = m = 10⁵",
+      "generator": "wishes",
+      "params": { "n": 100000, "m": 100000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-impossible",
+      "kind": "stress",
+      "title": "n = m = 10⁵, one contradiction",
+      "generator": "wishes",
+      "params": { "n": 100000, "m": 100000, "bad": 1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = 10⁵ wishes on 2000 toppings",
+      "generator": "wishes",
+      "params": { "n": 100000, "m": 2000 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "wishes",
+    "params": { "m": 100000 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1
+  }
+}

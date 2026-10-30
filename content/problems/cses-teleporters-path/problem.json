@@ -1,0 +1,41 @@
+{
+  "id": "cses-teleporters-path",
+  "title": "Teleporters Path",
+  "number": 101,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "euler-tour"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1693
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Using every teleporter exactly once from level 1 to level n is a directed Euler path.",
+    "It exists exactly when level 1 has one more teleporter out than in, level n one more in than out, every other level balanced, and all teleporters connected.",
+    "Run Hierholzer's algorithm from level 1, recording levels as you back out, and reverse the result. If it uses fewer than m teleporters, some were unreachable."
+  ],
+  "notes": [
+    "A recursive Euler-tour search goes as deep as the tour is long, so the tests here have at most about 5000 edges, which keeps recursion within this browser's stack (about 10⁴ nested calls). CSES's own tests are larger; check there too."
+  ]
+}

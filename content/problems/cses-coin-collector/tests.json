@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 4\n4 5 2 7\n1 2\n2 1\n1 3\n2 4\n",
+      "output": "16\n",
+      "explanation": "Rooms 1 and 2 form a loop worth 9, then room 4 adds 7."
+    },
+    { "id": "one", "kind": "edge", "title": "One room", "input": "1 1\n5\n1 1\n", "output": "5\n" },
+    {
+      "id": "no-way-back",
+      "kind": "edge",
+      "title": "The richest room is a dead end",
+      "input": "3 2\n1 1 10\n1 2\n3 2\n",
+      "output": "11\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Sums over 32 bits",
+      "input": "3 3\n1000000000 1000000000 1000000000\n1 2\n2 3\n3 1\n",
+      "output": "3000000000\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "clusters",
+      "params": { "n": 8, "nMin": 1, "m": 10, "cluster": 3, "strong": 0, "kMax": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["26\n", "45\n", "57\n", "2\n", "42\n", "42\n", "50\n", "15\n"]
+    },
+    {
+      "id": "random-clusters",
+      "kind": "random",
+      "title": "Random small clusters",
+      "generator": "clusters",
+      "params": { "n": 9, "nMin": 3, "m": 12, "cluster": 4, "kMax": 20 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["34\n", "40\n", "35\n", "78\n"]
+    },
+    {
+      "id": "stress-clusters",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵",
+      "generator": "clusters",
+      "params": { "n": 100000, "m": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["2232897934576\n"]
+    },
+    {
+      "id": "stress-deep",
+      "kind": "stress",
+      "title": "n = 10⁵, small clusters in many layers",
+      "generator": "clusters",
+      "params": { "n": 100000, "m": 200000, "cluster": 3, "layers": 1000, "inside": 0.2 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["24386945329\n"]
+    },
+    {
+      "id": "stress-one-layer",
+      "kind": "stress",
+      "title": "n = 10⁵, no arcs between clusters",
+      "generator": "clusters",
+      "params": { "n": 100000, "m": 200000, "layers": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["748501020920\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "clusters",
+    "params": { "m": 200000 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1,
+    "expected": ["2149861952049\n", "2101745103748\n", "2250540876718\n", "2222564979540\n"]
+  }
+}

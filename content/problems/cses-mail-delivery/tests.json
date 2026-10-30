@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "6 8\n1 2\n1 3\n2 3\n2 4\n2 6\n3 5\n3 6\n4 5\n",
+      "output": "1 2 6 3 2 4 5 3 1\n",
+      "explanation": "Any valid route is accepted."
+    },
+    {
+      "id": "triangle",
+      "kind": "edge",
+      "title": "A triangle",
+      "input": "3 3\n1 2\n2 3\n3 1\n",
+      "output": "1 2 3 1\n"
+    },
+    {
+      "id": "odd",
+      "kind": "edge",
+      "title": "Crossings with an odd number of streets",
+      "input": "2 1\n1 2\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "apart",
+      "kind": "edge",
+      "title": "Streets that crossing 1 cannot reach",
+      "input": "6 6\n1 2\n2 3\n3 1\n4 5\n5 6\n6 4\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "post-office-alone",
+      "kind": "edge",
+      "title": "No street at the post office",
+      "input": "4 3\n2 3\n3 4\n4 2\n",
+      "output": "IMPOSSIBLE\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small circuits",
+      "generator": "euler",
+      "params": { "n": 6, "nMin": 3, "m": 6 },
+      "seeds": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "id": "random-odd",
+      "kind": "random",
+      "title": "Random small, one extra street",
+      "generator": "euler",
+      "params": { "n": 6, "nMin": 4, "m": 5, "odd": 1 },
+      "seeds": [1, 2, 3]
+    },
+    {
+      "id": "stress-circuit",
+      "kind": "stress",
+      "title": "n = 10⁵, about 5000 streets",
+      "generator": "euler",
+      "params": { "n": 100000, "m": 5000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "5000 streets among 300 crossings",
+      "generator": "euler",
+      "params": { "n": 300, "m": 5000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-apart",
+      "kind": "stress",
+      "title": "About 5000 streets, a separate circuit",
+      "generator": "euler",
+      "params": { "n": 2000, "m": 5000, "apart": 1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-odd",
+      "kind": "stress",
+      "title": "About 5000 streets, one odd pair",
+      "generator": "euler",
+      "params": { "n": 2000, "m": 5000, "odd": 1 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "euler",
+    "params": { "n": 100000 },
+    "sizeParam": "m",
+    "sizes": [625, 1250, 2500, 5000],
+    "seed": 1
+  }
+}

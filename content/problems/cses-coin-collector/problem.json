@@ -1,0 +1,41 @@
+{
+  "id": "cses-coin-collector",
+  "title": "Coin Collector",
+  "number": 98,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "strongly-connected-components",
+    "dynamic-programming"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1686
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Inside a strongly connected component you can visit every room and come back, so you can collect all its coins.",
+    "Shrink each component to one node holding the sum of its coins. The result has no cycles.",
+    "Find the path with the largest total in that DAG: in reverse topological order, best[c] = coins[c] + the largest best among the components c has tunnels to."
+  ],
+  "notes": [
+    "In the tests no route without repeated nodes is longer than about 4500 nodes, so a recursive DFS (Tarjan or Kosaraju) stays within this browser's stack (about 10⁴ nested calls). CSES's own tests are larger; check there too."
+  ]
+}

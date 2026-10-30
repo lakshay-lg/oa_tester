@@ -1,0 +1,42 @@
+{
+  "id": "cses-giant-pizza",
+  "title": "Giant Pizza",
+  "number": 97,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "2-sat",
+    "strongly-connected-components"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1684
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Each wish says \"A or B\" about two statements of the form \"topping x is in / not in\": this is 2-SAT.",
+    "\"A or B\" is the same as \"if not A then B\" and \"if not B then A\". Build a graph with a node per statement and these implications as arcs.",
+    "It is impossible exactly when some topping's \"in\" and \"not in\" are in the same strongly connected component. Otherwise choose, for each topping, the statement whose component comes later in topological order."
+  ],
+  "notes": [
+    "Every wish in the tests involves two toppings from the same block of at most 1000 toppings, so a recursive DFS on the implication graph stays within this browser's stack (about 10⁴ nested calls). CSES's own tests are larger; check there too."
+  ]
+}

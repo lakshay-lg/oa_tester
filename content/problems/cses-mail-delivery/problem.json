@@ -1,0 +1,41 @@
+{
+  "id": "cses-mail-delivery",
+  "title": "Mail Delivery",
+  "number": 99,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "euler-tour"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1691
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "A route that uses every street exactly once and returns to the start is an Euler circuit.",
+    "It exists exactly when every crossing has an even number of streets and all streets are connected to crossing 1.",
+    "Hierholzer's algorithm: walk along unused streets until you are stuck, and add crossings to the route as you back out. Keep a pointer per crossing to its next unused street so the whole run is linear."
+  ],
+  "notes": [
+    "A recursive Euler-tour search goes as deep as the tour is long, so the tests here have at most about 5000 edges, which keeps recursion within this browser's stack (about 10⁴ nested calls). CSES's own tests are larger; check there too."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 6\n1 2\n2 3\n3 1\n3 4\n4 5\n5 4\n",
+      "output": "2\n1 1 1 2 2\n",
+      "explanation": "Any labelling with the same groups is accepted."
+    },
+    { "id": "one", "kind": "edge", "title": "One planet", "input": "1 1\n1 1\n", "output": "1\n1\n" },
+    {
+      "id": "chain",
+      "kind": "edge",
+      "title": "A one-way chain",
+      "input": "3 2\n1 2\n2 3\n",
+      "output": "3\n1 2 3\n"
+    },
+    {
+      "id": "cycle",
+      "kind": "edge",
+      "title": "One big cycle",
+      "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+      "output": "1\n1 1 1 1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "clusters",
+      "params": { "n": 10, "nMin": 1, "m": 12, "cluster": 4, "strong": 0 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-clusters",
+      "kind": "random",
+      "title": "Random small clusters",
+      "generator": "clusters",
+      "params": { "n": 12, "nMin": 3, "m": 16, "cluster": 5 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "stress-clusters",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵, clusters up to 1500",
+      "generator": "clusters",
+      "params": { "n": 100000, "m": 200000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-singletons",
+      "kind": "stress",
+      "title": "n = 10⁵, mostly lone planets",
+      "generator": "clusters",
+      "params": { "n": 100000, "m": 200000, "cluster": 3, "layers": 1000, "inside": 0.05 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, random arcs inside clusters only",
+      "generator": "clusters",
+      "params": { "n": 100000, "m": 200000, "strong": 0, "inside": 1 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "clusters",
+    "params": { "m": 200000 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1
+  }
+}

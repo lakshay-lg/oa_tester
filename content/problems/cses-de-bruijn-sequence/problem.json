@@ -1,0 +1,42 @@
+{
+  "id": "cses-de-bruijn-sequence",
+  "title": "De Bruijn Sequence",
+  "number": 100,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "euler-tour",
+    "strings"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1692
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(2ⁿ)",
+    "space": "O(2ⁿ)"
+  },
+  "hints": [
+    "The string must have length 2ⁿ + n − 1, so every one of its 2ⁿ windows of length n is a different n-bit string.",
+    "Make a node for every (n − 1)-bit string, and for each n-bit string an arc from its first n − 1 bits to its last n − 1 bits. Every node has two arcs in and two out.",
+    "An Euler circuit of that graph uses every n-bit string once. Write the starting node, then the last bit of every arc in circuit order."
+  ],
+  "notes": [
+    "The tests use n ≤ 12 (up to 4096 edges in the Euler tour), so a recursive Hierholzer stays within this browser's stack. CSES also tests n = 13 … 15; check there too."
+  ]
+}

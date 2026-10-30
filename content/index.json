@@ -1,5 +1,5 @@
 {
- "version": "9f1a3a1c4c42",
+ "version": "26687b27f8b8",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -2455,6 +2455,164 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-planets-and-kingdoms",
+   "number": 96,
+   "title": "Planets and Kingdoms",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "strongly-connected-components"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1683,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-giant-pizza",
+   "number": 97,
+   "title": "Giant Pizza",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "2-sat",
+    "strongly-connected-components"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1684,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-coin-collector",
+   "number": 98,
+   "title": "Coin Collector",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "strongly-connected-components",
+    "dynamic-programming"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1686,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-mail-delivery",
+   "number": 99,
+   "title": "Mail Delivery",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "euler-tour"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1691,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-de-bruijn-sequence",
+   "number": 100,
+   "title": "De Bruijn Sequence",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "euler-tour",
+    "strings"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1692,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-teleporters-path",
+   "number": 101,
+   "title": "Teleporters Path",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "euler-tour"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1693,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -3021,7 +3179,7 @@
      "id": "graph-algorithms",
      "title": "Graph Algorithms",
      "count": 36,
-     "built": 24,
+     "built": 30,
      "items": [
       {
        "title": "Counting Rooms",
@@ -3170,37 +3328,37 @@
       {
        "title": "Planets and Kingdoms",
        "url": "https://cses.fi/problemset/task/1683",
-       "problem": null,
+       "problem": "cses-planets-and-kingdoms",
        "cses": 1683
       },
       {
        "title": "Giant Pizza",
        "url": "https://cses.fi/problemset/task/1684",
-       "problem": null,
+       "problem": "cses-giant-pizza",
        "cses": 1684
       },
       {
        "title": "Coin Collector",
        "url": "https://cses.fi/problemset/task/1686",
-       "problem": null,
+       "problem": "cses-coin-collector",
        "cses": 1686
       },
       {
        "title": "Mail Delivery",
        "url": "https://cses.fi/problemset/task/1691",
-       "problem": null,
+       "problem": "cses-mail-delivery",
        "cses": 1691
       },
       {
        "title": "De Bruijn Sequence",
        "url": "https://cses.fi/problemset/task/1692",
-       "problem": null,
+       "problem": "cses-de-bruijn-sequence",
        "cses": 1692
       },
       {
        "title": "Teleporters Path",
        "url": "https://cses.fi/problemset/task/1693",
-       "problem": null,
+       "problem": "cses-teleporters-path",
        "cses": 1693
       },
       {
@@ -4121,7 +4279,7 @@
     }
    ],
    "count": 231,
-   "built": 82
+   "built": 88
   }
  ],
  "companies": [
@@ -4159,11 +4317,11 @@
  "topics": [
   {
    "id": "dynamic-programming",
-   "count": 30
+   "count": 31
   },
   {
    "id": "graphs",
-   "count": 25
+   "count": 31
   },
   {
    "id": "greedy",
@@ -4242,6 +4400,14 @@
    "count": 4
   },
   {
+   "id": "strings",
+   "count": 4
+  },
+  {
+   "id": "strongly-connected-components",
+   "count": 4
+  },
+  {
    "id": "union-find",
    "count": 4
   },
@@ -4258,15 +4424,15 @@
    "count": 3
   },
   {
+   "id": "euler-tour",
+   "count": 3
+  },
+  {
    "id": "fenwick-tree",
    "count": 3
   },
   {
    "id": "functional-graphs",
-   "count": 3
-  },
-  {
-   "id": "strings",
    "count": 3
   },
   {
@@ -4296,6 +4462,10 @@
   {
    "id": "sweep-line",
    "count": 2
+  },
+  {
+   "id": "2-sat",
+   "count": 1
   },
   {
    "id": "aggregation",
@@ -4359,10 +4529,6 @@
   },
   {
    "id": "sql",
-   "count": 1
-  },
-  {
-   "id": "strongly-connected-components",
    "count": 1
   }
  ]

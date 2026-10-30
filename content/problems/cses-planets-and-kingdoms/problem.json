@@ -1,0 +1,41 @@
+{
+  "id": "cses-planets-and-kingdoms",
+  "title": "Planets and Kingdoms",
+  "number": 96,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "strongly-connected-components"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1683
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Kingdoms are the strongly connected components of the teleporter graph.",
+    "Kosaraju: a first DFS records the order in which planets finish; then, in reverse finishing order, a search on the reversed teleporters collects one kingdom at a time.",
+    "Tarjan's algorithm finds them in one DFS with low-link values. Either way, label each kingdom with its own number."
+  ],
+  "notes": [
+    "In the tests no route without repeated nodes is longer than about 4500 nodes, so a recursive DFS (Tarjan or Kosaraju) stays within this browser's stack (about 10⁴ nested calls). CSES's own tests are larger; check there too."
+  ]
+}
