@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3\n",
+      "output": "2\n1\n1\n4\n"
+    },
+    { "id": "single", "kind": "edge", "title": "One value", "input": "1 1\n7\n1 1\n", "output": "7\n" },
+    {
+      "id": "ends",
+      "kind": "edge",
+      "title": "Minimum at either end of the range",
+      "input": "5 3\n1 5 6 7 2\n1 5\n2 5\n2 4\n",
+      "output": "1\n2\n5\n"
+    },
+    {
+      "id": "pow2",
+      "kind": "edge",
+      "title": "Ranges of length 2ʲ and 2ʲ + 1",
+      "input": "9 4\n9 8 7 6 5 4 3 2 1\n1 8\n1 9\n2 9\n4 5\n",
+      "output": "2\n1\n1\n5\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "q": 10, "qMin": 1, "hi": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1\n1\n1\n2\n1\n4\n", "1\n2\n1\n2\n1\n", "1\n5\n5\n1\n1\n1\n5\n", "4\n5\n4\n3\n2\n", "2\n1\n1\n1\n2\n1\n1\n1\n", "1\n", "2\n2\n2\n2\n", "1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000",
+      "generator": "random",
+      "params": { "n": 1000, "q": 1000 },
+      "seeds": [1, 2],
+      "expectedHash": ["fd173d281b17ed45c4e5babcf87fbea64de713963af057abf35514cc30ae9036", "9ded8e59edef9679e1c21f9fb05e6c735b24189eb09c0019bc59439626405d70"],
+      "expectedPreview": ["388450 56994846 3292579 3292579 388450 4786515 388450 7582652 4786515 4786515 3292579 4786515 3292579 388450 388450 7582652 388450 11081634 388450 9526223 47865…", "795735 419240 419240 10376516 795735 18145643 1832681 419240 1832681 9822531 18145643 18145643 16149459 795735 9822531 419240 419240 795735 419240 1832681 79573…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["a69b696e01534d540b41e7fcefb7ff03cfffe48d3425095d13f486ae5a0c7845"],
+      "expectedPreview": ["5547 9919 3163 3163 5547 96722 5547 46992 5547 2835 2835 5547 2835 817544 5547 2835 2835 3163 3163 2835 5547 3163 3163 32645 3163 5547 32645 17006 32645 241219 …"]
+    },
+    {
+      "id": "stress-wide",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, every range covers half the array",
+      "generator": "random",
+      "params": { "n": 200000, "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["f3869f184ef5a7d3de0979e002c22f272f38a5affe0a7a99e7fc182251d838bc"],
+      "expectedPreview": ["5712 5712 5712 4346 5712 5712 5712 5712 5712 5712 5712 5712 5712 14846 5712 5712 14846 4346 5712 5712 14846 5712 5712 5712 5712 5712 5712 5712 5712 5712 5712 57…"]
+    },
+    {
+      "id": "stress-increasing",
+      "kind": "stress",
+      "title": "Increasing values",
+      "generator": "sorted",
+      "params": { "n": 200000, "order": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["261c587957738b05db9e40c0d2a9c65d04dcdd976c43ad409f979763cfc902a9"],
+      "expectedPreview": ["795265605 606636763 72253232 96297941 4120128 776918826 833631110 51430485 716321906 400672832 500944174 673317699 439770201 455825554 8135841 71197634 51887803…"]
+    },
+    {
+      "id": "stress-decreasing",
+      "kind": "stress",
+      "title": "Decreasing values, wide ranges",
+      "generator": "sorted",
+      "params": { "n": 200000, "order": -1, "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["c54f8d0f4364a92eb7324c3d94f6d1a8c35951886790002d1963323a27858cb1"],
+      "expectedPreview": ["20963510 135137966 176529944 250554031 169852316 203502974 59069964 165156801 40185211 160996917 121561456 66167262 65685781 27056604 9367103 155864038 12384005…"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "wide": 1 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["d2317790f38eb80b665f5348ac2952423360d4cfa6eeae75bd486a7e941c2ed6", "1a60ee56dcb3f2074e4857db2a04e60ebceb788bea5b7421432afa2bc14d05ae", "47bebb11cd6cd6ffb400b3748ca792aad1d9df5c051d4cef3cacac23eafdd820", "a7a6b7a1e075e8f3f45b90eaa704e6d4431a2d243e6f4ddbdbd03fea5d442b3a"],
+    "expectedPreview": ["33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 33875 3387…", "3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 …", "3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 3197 …", "10994 3197 10994 3197 18589 10994 3197 10994 17491 3197 10994 3197 17491 10994 3197 10994 10994 3197 17491 3197 3197 3197 10994 3197 17491 3197 3197 10994 3197 …"]
+  }
+}

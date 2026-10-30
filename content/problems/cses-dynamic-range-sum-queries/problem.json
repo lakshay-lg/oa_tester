@@ -1,0 +1,38 @@
+{
+  "id": "cses-dynamic-range-sum-queries",
+  "title": "Dynamic Range Sum Queries",
+  "number": 110,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "fenwick-tree",
+    "segment-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1648
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Prefix sums answer in O(1) but an update changes up to n of them.",
+    "A Fenwick tree (binary indexed tree) keeps partial sums so that both changing one value and summing a prefix take O(log n).",
+    "Setting position k to u is adding u − xₖ; remember the current values. Sums reach 2·10¹⁴: 64-bit."
+  ],
+  "notes": []
+}

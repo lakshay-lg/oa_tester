@@ -1,0 +1,37 @@
+{
+  "id": "cses-dynamic-range-minimum-queries",
+  "title": "Dynamic Range Minimum Queries",
+  "number": 111,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "segment-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1649
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "A sparse table answers fast but one update can change O(n log n) of its entries.",
+    "A segment tree stores the minimum of each node's half-ranges; changing one value only touches the log n nodes above it.",
+    "The bottom-up (iterative) segment tree is short: leaves at n … 2n − 1, node i is the minimum of 2i and 2i + 1."
+  ],
+  "notes": []
+}

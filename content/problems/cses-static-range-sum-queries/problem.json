@@ -1,0 +1,38 @@
+{
+  "id": "cses-static-range-sum-queries",
+  "title": "Static Range Sum Queries",
+  "number": 108,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "prefix-sums",
+    "arrays"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1646
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Adding up each range from scratch costs up to n steps per query: 4·10¹⁰ in total.",
+    "Prefix sums: with P₀ = 0 and Pᵢ = x₁ + … + xᵢ, the sum of positions a … b is P_b − P_{a−1}.",
+    "A sum reaches 2·10⁵ · 10⁹ = 2·10¹⁴, far beyond 32 bits."
+  ],
+  "notes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-static-range-minimum-queries",
+  "title": "Static Range Minimum Queries",
+  "number": 109,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "sparse-table",
+    "segment-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1647
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n + q)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "Scanning each range is up to 4·10¹⁰ steps. Minimums cannot be subtracted like sums, so prefix sums do not help.",
+    "Precompute the minimum of every block of length 2ʲ starting at each position: a sparse table, built from the blocks of length 2ʲ⁻¹.",
+    "Any range is covered by two (overlapping) blocks of the largest power of two that fits in it, and overlap does not matter for a minimum."
+  ],
+  "notes": []
+}

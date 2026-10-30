@@ -1,0 +1,38 @@
+{
+  "id": "cses-range-xor-queries",
+  "title": "Range Xor Queries",
+  "number": 112,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "prefix-sums",
+    "bit-manipulation"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1650
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Xor behaves like addition here: it is associative, and every value is its own inverse (v ⊕ v = 0).",
+    "Prefix xors: P₀ = 0, Pᵢ = Pᵢ₋₁ ⊕ xᵢ. Then the xor of positions a … b is P_b ⊕ P_{a−1}.",
+    "All values are below 2³⁰, so a plain int holds every xor."
+  ],
+  "notes": []
+}

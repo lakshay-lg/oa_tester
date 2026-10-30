@@ -1,5 +1,5 @@
 {
- "version": "281f6f56769a",
+ "version": "c3f977ced01d",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -2769,6 +2769,155 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-static-range-sum-queries",
+   "number": 108,
+   "title": "Static Range Sum Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "prefix-sums",
+    "arrays"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1646,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-static-range-minimum-queries",
+   "number": 109,
+   "title": "Static Range Minimum Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "sparse-table",
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1647,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-dynamic-range-sum-queries",
+   "number": 110,
+   "title": "Dynamic Range Sum Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "fenwick-tree",
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1648,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-dynamic-range-minimum-queries",
+   "number": 111,
+   "title": "Dynamic Range Minimum Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1649,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-range-xor-queries",
+   "number": 112,
+   "title": "Range Xor Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "prefix-sums",
+    "bit-manipulation"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1650,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-range-update-queries",
+   "number": 113,
+   "title": "Range Update Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "fenwick-tree",
+    "difference-array"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1651,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -3559,42 +3708,42 @@
      "id": "range-queries",
      "title": "Range Queries",
      "count": 25,
-     "built": 0,
+     "built": 6,
      "items": [
       {
        "title": "Static Range Sum Queries",
        "url": "https://cses.fi/problemset/task/1646",
-       "problem": null,
+       "problem": "cses-static-range-sum-queries",
        "cses": 1646
       },
       {
        "title": "Static Range Minimum Queries",
        "url": "https://cses.fi/problemset/task/1647",
-       "problem": null,
+       "problem": "cses-static-range-minimum-queries",
        "cses": 1647
       },
       {
        "title": "Dynamic Range Sum Queries",
        "url": "https://cses.fi/problemset/task/1648",
-       "problem": null,
+       "problem": "cses-dynamic-range-sum-queries",
        "cses": 1648
       },
       {
        "title": "Dynamic Range Minimum Queries",
        "url": "https://cses.fi/problemset/task/1649",
-       "problem": null,
+       "problem": "cses-dynamic-range-minimum-queries",
        "cses": 1649
       },
       {
        "title": "Range Xor Queries",
        "url": "https://cses.fi/problemset/task/1650",
-       "problem": null,
+       "problem": "cses-range-xor-queries",
        "cses": 1650
       },
       {
        "title": "Range Update Queries",
        "url": "https://cses.fi/problemset/task/1651",
-       "problem": null,
+       "problem": "cses-range-update-queries",
        "cses": 1651
       },
       {
@@ -4435,7 +4584,7 @@
     }
    ],
    "count": 231,
-   "built": 94
+   "built": 100
   }
  ],
  "companies": [
@@ -4496,16 +4645,16 @@
    "count": 9
   },
   {
+   "id": "prefix-sums",
+   "count": 9
+  },
+  {
    "id": "math",
    "count": 8
   },
   {
    "id": "two-pointers",
    "count": 8
-  },
-  {
-   "id": "prefix-sums",
-   "count": 7
   },
   {
    "id": "combinatorics",
@@ -4528,12 +4677,20 @@
    "count": 5
   },
   {
+   "id": "fenwick-tree",
+   "count": 5
+  },
+  {
    "id": "grids",
    "count": 5
   },
   {
    "id": "knapsack",
    "count": 5
+  },
+  {
+   "id": "arrays",
+   "count": 4
   },
   {
    "id": "cycles",
@@ -4556,6 +4713,10 @@
    "count": 4
   },
   {
+   "id": "segment-tree",
+   "count": 4
+  },
+  {
    "id": "simulation",
    "count": 4
   },
@@ -4572,10 +4733,6 @@
    "count": 4
   },
   {
-   "id": "arrays",
-   "count": 3
-  },
-  {
    "id": "binary-lifting",
    "count": 3
   },
@@ -4589,10 +4746,6 @@
   },
   {
    "id": "euler-tour",
-   "count": 3
-  },
-  {
-   "id": "fenwick-tree",
    "count": 3
   },
   {
@@ -4644,7 +4797,15 @@
    "count": 1
   },
   {
+   "id": "bit-manipulation",
+   "count": 1
+  },
+  {
    "id": "circular-arrays",
+   "count": 1
+  },
+  {
+   "id": "difference-array",
    "count": 1
   },
   {
@@ -4692,11 +4853,11 @@
    "count": 1
   },
   {
-   "id": "segment-tree",
+   "id": "sets",
    "count": 1
   },
   {
-   "id": "sets",
+   "id": "sparse-table",
    "count": 1
   },
   {

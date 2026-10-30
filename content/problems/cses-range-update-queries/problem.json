@@ -1,0 +1,38 @@
+{
+  "id": "cses-range-update-queries",
+  "title": "Range Update Queries",
+  "number": 113,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "fenwick-tree",
+    "difference-array"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1651
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Here ranges change and single values are asked for: the opposite of a range-sum query.",
+    "Keep a difference array d: adding u to a … b is d[a] += u and d[b + 1] −= u, and the current value at k is xₖ plus the prefix sum d₁ + … + d_k.",
+    "A Fenwick tree over d makes both operations O(log n). Values reach 10⁹ + 2·10⁵·10⁹: 64-bit."
+  ],
+  "notes": []
+}
