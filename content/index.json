@@ -1,5 +1,5 @@
 {
- "version": "d9650ce37930",
+ "version": "65c43cfc595e",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -1822,6 +1822,167 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-counting-rooms",
+   "number": 72,
+   "title": "Counting Rooms",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "bfs",
+    "grids"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1192,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-labyrinth",
+   "number": 73,
+   "title": "Labyrinth",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "bfs",
+    "grids"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1193,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-building-roads",
+   "number": 74,
+   "title": "Building Roads",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "union-find",
+    "dfs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1666,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-message-route",
+   "number": 75,
+   "title": "Message Route",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "bfs",
+    "shortest-paths"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1667,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-building-teams",
+   "number": 76,
+   "title": "Building Teams",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "bipartite",
+    "bfs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1668,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-round-trip",
+   "number": 77,
+   "title": "Round Trip",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "dfs",
+    "cycles"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1669,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -2388,42 +2549,42 @@
      "id": "graph-algorithms",
      "title": "Graph Algorithms",
      "count": 36,
-     "built": 0,
+     "built": 6,
      "items": [
       {
        "title": "Counting Rooms",
        "url": "https://cses.fi/problemset/task/1192",
-       "problem": null,
+       "problem": "cses-counting-rooms",
        "cses": 1192
       },
       {
        "title": "Labyrinth",
        "url": "https://cses.fi/problemset/task/1193",
-       "problem": null,
+       "problem": "cses-labyrinth",
        "cses": 1193
       },
       {
        "title": "Building Roads",
        "url": "https://cses.fi/problemset/task/1666",
-       "problem": null,
+       "problem": "cses-building-roads",
        "cses": 1666
       },
       {
        "title": "Message Route",
        "url": "https://cses.fi/problemset/task/1667",
-       "problem": null,
+       "problem": "cses-message-route",
        "cses": 1667
       },
       {
        "title": "Building Teams",
        "url": "https://cses.fi/problemset/task/1668",
-       "problem": null,
+       "problem": "cses-building-teams",
        "cses": 1668
       },
       {
        "title": "Round Trip",
        "url": "https://cses.fi/problemset/task/1669",
-       "problem": null,
+       "problem": "cses-round-trip",
        "cses": 1669
       },
       {
@@ -3488,7 +3649,7 @@
     }
    ],
    "count": 231,
-   "built": 58
+   "built": 64
   }
  ],
  "companies": [
@@ -3553,6 +3714,10 @@
    "count": 8
   },
   {
+   "id": "graphs",
+   "count": 7
+  },
+  {
    "id": "prefix-sums",
    "count": 7
   },
@@ -3571,6 +3736,14 @@
   {
    "id": "knapsack",
    "count": 5
+  },
+  {
+   "id": "bfs",
+   "count": 4
+  },
+  {
+   "id": "grids",
+   "count": 4
   },
   {
    "id": "ordered-set",
@@ -3601,7 +3774,7 @@
    "count": 2
   },
   {
-   "id": "grids",
+   "id": "dfs",
    "count": 2
   },
   {
@@ -3621,6 +3794,10 @@
    "count": 2
   },
   {
+   "id": "union-find",
+   "count": 2
+  },
+  {
    "id": "aggregation",
    "count": 1
   },
@@ -3629,7 +3806,15 @@
    "count": 1
   },
   {
+   "id": "bipartite",
+   "count": 1
+  },
+  {
    "id": "circular-arrays",
+   "count": 1
+  },
+  {
+   "id": "cycles",
    "count": 1
   },
   {
@@ -3638,10 +3823,6 @@
   },
   {
    "id": "game-theory",
-   "count": 1
-  },
-  {
-   "id": "graphs",
    "count": 1
   },
   {
@@ -3677,11 +3858,11 @@
    "count": 1
   },
   {
-   "id": "sql",
+   "id": "shortest-paths",
    "count": 1
   },
   {
-   "id": "union-find",
+   "id": "sql",
    "count": 1
   }
  ]

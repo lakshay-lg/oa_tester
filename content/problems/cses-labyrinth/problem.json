@@ -1,0 +1,40 @@
+{
+  "id": "cses-labyrinth",
+  "title": "Labyrinth",
+  "number": 73,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "bfs",
+    "grids"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1193
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(n·m)"
+  },
+  "hints": [
+    "Breadth-first search from A visits squares in order of distance, so the first time it reaches B is along a shortest path.",
+    "For every square, remember the move that first reached it.",
+    "Walk back from B by undoing those moves until you reach A, then reverse the collected letters."
+  ],
+  "notes": []
+}

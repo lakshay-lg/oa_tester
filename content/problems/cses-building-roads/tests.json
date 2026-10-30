@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 2\n1 2\n3 4\n",
+      "output": "1\n2 3\n",
+      "explanation": "Any road between the two groups works."
+    },
+    {
+      "id": "connected",
+      "kind": "edge",
+      "title": "Already connected",
+      "input": "3 2\n1 2\n2 3\n",
+      "output": "0\n"
+    },
+    {
+      "id": "two",
+      "kind": "edge",
+      "title": "Two cities, one road",
+      "input": "2 1\n1 2\n",
+      "output": "0\n"
+    },
+    {
+      "id": "scattered",
+      "kind": "edge",
+      "title": "Isolated cities",
+      "input": "5 1\n2 4\n",
+      "output": "3\n1 2\n2 3\n3 5\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "groups",
+      "params": { "n": 10, "nMin": 2, "m": 6, "group": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "groups",
+      "params": { "n": 1000, "m": 1500, "group": 50 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-groups",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵, components up to 5000",
+      "generator": "groups",
+      "params": { "n": 100000, "m": 200000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-tiny",
+      "kind": "stress",
+      "title": "n = 10⁵, components of up to 3 cities",
+      "generator": "groups",
+      "params": { "n": 100000, "m": 50000, "group": 3 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-isolated",
+      "kind": "stress",
+      "title": "n = 10⁵, one road",
+      "generator": "groups",
+      "params": { "n": 100000, "m": 1, "group": 1 },
+      "seeds": [1],
+      "brute": false,
+      "note": "99 998 new roads"
+    }
+  ],
+  "scaling": {
+    "generator": "groups",
+    "params": { "mPerNode": 2 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1
+  }
+}

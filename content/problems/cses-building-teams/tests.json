@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n1 2\n1 3\n4 5\n",
+      "output": "1 2 2 1 2\n",
+      "explanation": "Any valid split is accepted."
+    },
+    {
+      "id": "triangle",
+      "kind": "edge",
+      "title": "Three mutual friends",
+      "input": "3 3\n1 2\n2 3\n1 3\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "square",
+      "kind": "edge",
+      "title": "An even cycle",
+      "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+      "output": "1 2 1 2\n"
+    },
+    {
+      "id": "lonely",
+      "kind": "edge",
+      "title": "Pupils without friends",
+      "input": "4 1\n2 3\n",
+      "output": "1 1 2 1\n"
+    },
+    {
+      "id": "odd-far",
+      "kind": "edge",
+      "title": "An odd cycle in the second component",
+      "input": "7 5\n1 2\n3 4\n4 5\n5 6\n6 3\n",
+      "output": "1 2 1 2 1 2 1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "groups",
+      "params": { "n": 10, "nMin": 2, "m": 8, "group": 6 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-bip",
+      "kind": "random",
+      "title": "Random small, splittable",
+      "generator": "groups",
+      "params": { "n": 12, "nMin": 4, "m": 10, "group": 8, "tree": 1, "bip": 1 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000, splittable",
+      "generator": "groups",
+      "params": { "n": 1000, "m": 2000, "group": 200, "tree": 1, "bip": 1 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-bip",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵, splittable",
+      "generator": "groups",
+      "params": { "n": 100000, "m": 200000, "tree": 1, "bip": 1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-odd",
+      "kind": "stress",
+      "title": "n = 10⁵, one odd cycle",
+      "generator": "groups",
+      "params": { "n": 100000, "m": 200000, "tree": 1, "bip": 1, "odd": 1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, random friendships",
+      "generator": "groups",
+      "params": { "n": 100000, "m": 200000 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "groups",
+    "params": { "mPerNode": 2, "tree": 1, "bip": 1 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1
+  }
+}

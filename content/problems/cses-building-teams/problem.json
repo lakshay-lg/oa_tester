@@ -1,0 +1,42 @@
+{
+  "id": "cses-building-teams",
+  "title": "Building Teams",
+  "number": 76,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "bipartite",
+    "bfs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1668
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Friends must end up in different teams: you are colouring the friendship graph with two colours.",
+    "Colour each component from any pupil: team 1, their friends team 2, the friends of those team 1, and so on (BFS or DFS).",
+    "If a friendship ever joins two pupils of the same colour, the component has an odd cycle: print IMPOSSIBLE."
+  ],
+  "notes": [
+    "Every component in the tests has at most 5000 nodes, so a recursive DFS stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have larger components; check there too."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "cses-building-roads",
+  "title": "Building Roads",
+  "number": 74,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "union-find",
+    "dfs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1666
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Group the cities into connected components. How many new roads are needed to join c components?",
+    "Exactly c − 1: each new road merges at most two components into one.",
+    "Pick one city from every component (with union-find, BFS or DFS) and connect consecutive representatives."
+  ],
+  "notes": [
+    "Every component in the tests has at most 5000 nodes, so a recursive DFS stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have larger components; check there too."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 8\n########\n#..#...#\n####.#.#\n#..#...#\n########\n",
+      "output": "3\n"
+    },
+    {
+      "id": "one-floor",
+      "kind": "edge",
+      "title": "One floor square",
+      "input": "1 1\n.\n",
+      "output": "1\n"
+    },
+    { "id": "one-wall", "kind": "edge", "title": "Only walls", "input": "1 1\n#\n", "output": "0\n" },
+    {
+      "id": "diagonal",
+      "kind": "edge",
+      "title": "Diagonal squares are not connected",
+      "input": "2 2\n.#\n#.\n",
+      "output": "2\n"
+    },
+    {
+      "id": "ring",
+      "kind": "edge",
+      "title": "A ring around a pillar",
+      "input": "3 3\n...\n.#.\n...\n",
+      "output": "1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small maps",
+      "generator": "random",
+      "params": { "n": 6, "nMin": 1, "m": 6, "mMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["2\n", "1\n", "1\n", "1\n", "4\n", "1\n", "3\n", "1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "Random maps up to 60 × 60",
+      "generator": "random",
+      "params": { "n": 60, "nMin": 30, "m": 60, "mMin": 30, "p": 0.45 },
+      "seeds": [1, 2],
+      "expected": ["106\n", "76\n"]
+    },
+    {
+      "id": "stress-open",
+      "kind": "stress",
+      "title": "1000 × 1000, all floor",
+      "generator": "pattern",
+      "params": { "n": 1000, "kind": "open" },
+      "seeds": [1],
+      "brute": false,
+      "note": "a recursive flood fill overflows here",
+      "expected": ["1\n"]
+    },
+    {
+      "id": "stress-checker",
+      "kind": "stress",
+      "title": "1000 × 1000 checkerboard",
+      "generator": "pattern",
+      "params": { "n": 1000, "kind": "checker" },
+      "seeds": [1],
+      "brute": false,
+      "note": "500 000 rooms",
+      "expected": ["500000\n"]
+    },
+    {
+      "id": "stress-snake",
+      "kind": "stress",
+      "title": "1000 × 1000, one winding room",
+      "generator": "pattern",
+      "params": { "n": 1000, "kind": "snake" },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "1000 × 1000, random walls",
+      "generator": "random",
+      "params": { "n": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["25636\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [125, 250, 500, 1000],
+    "seed": 1,
+    "expected": ["409\n", "1660\n", "6466\n", "25641\n"]
+  }
+}

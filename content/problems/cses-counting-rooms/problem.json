@@ -1,0 +1,41 @@
+{
+  "id": "cses-counting-rooms",
+  "title": "Counting Rooms",
+  "number": 72,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "bfs",
+    "grids"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1192
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(n·m)"
+  },
+  "hints": [
+    "Rooms are the connected components of the floor squares.",
+    "Scan the map; every floor square that has not been visited yet starts a new room. Count it and mark every square reachable from it.",
+    "Mark with a breadth-first search or an explicit stack. A recursive flood fill can go 10⁶ calls deep on an open map, more than this browser allows."
+  ],
+  "notes": [
+    "The tests include fully open 1000 × 1000 maps, as on CSES. There a recursive flood fill recurses about 10⁶ deep, which overflows this browser's stack (about 10⁴ nested calls): use BFS or an explicit stack."
+  ]
+}

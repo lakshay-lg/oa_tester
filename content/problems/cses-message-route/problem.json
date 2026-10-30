@@ -1,0 +1,40 @@
+{
+  "id": "cses-message-route",
+  "title": "Message Route",
+  "number": 75,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "bfs",
+    "shortest-paths"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1667
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Every connection costs the same, so breadth-first search from computer 1 finds shortest routes.",
+    "When BFS reaches a computer for the first time, record the computer it came from.",
+    "Follow those links from n back to 1, then reverse the list."
+  ],
+  "notes": []
+}
