@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 5\n1 2\n1 3\n2 3\n3 4\n1 4\n",
+      "output": "2\n3 4\n1 4\n",
+      "explanation": "Any two streets that cut the bank off from the harbour are accepted."
+    },
+    {
+      "id": "direct",
+      "kind": "edge",
+      "title": "One street",
+      "input": "2 1\n1 2\n",
+      "output": "1\n1 2\n"
+    },
+    {
+      "id": "apart",
+      "kind": "edge",
+      "title": "Already separated",
+      "input": "4 2\n1 2\n3 4\n",
+      "output": "0\n"
+    },
+    {
+      "id": "bottleneck",
+      "kind": "edge",
+      "title": "One bridge between two triangles",
+      "input": "6 7\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 4\n",
+      "output": "1\n3 4\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 6, "nMin": 2, "m": 7, "tree": 0 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-connected",
+      "kind": "random",
+      "title": "Random small, connected",
+      "generator": "random",
+      "params": { "n": 7, "nMin": 3, "m": 9 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 500, m = 1000",
+      "generator": "random",
+      "params": { "n": 500, "m": 1000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-halves",
+      "kind": "stress",
+      "title": "n = 500, two halves joined by 40 streets",
+      "generator": "halves",
+      "params": { "n": 500, "m": 1000, "bridges": 40 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = 46, m = 1000",
+      "generator": "random",
+      "params": { "n": 46, "m": 1000 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "n": 500 },
+    "sizeParam": "m",
+    "sizes": [625, 750, 875, 1000],
+    "seed": 1
+  }
+}

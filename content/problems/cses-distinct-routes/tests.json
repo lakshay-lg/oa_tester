@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "6 7\n1 2\n1 3\n2 6\n3 4\n3 5\n4 6\n5 6\n",
+      "output": "2\n3\n1 2 6\n4\n1 3 4 6\n",
+      "explanation": "Any two routes that share no teleporter are accepted."
+    },
+    {
+      "id": "one",
+      "kind": "edge",
+      "title": "One teleporter",
+      "input": "2 1\n1 2\n",
+      "output": "1\n2\n1 2\n"
+    },
+    {
+      "id": "none",
+      "kind": "edge",
+      "title": "Room n cannot be reached",
+      "input": "3 1\n1 2\n",
+      "output": "0\n"
+    },
+    {
+      "id": "reroute",
+      "kind": "edge",
+      "title": "The first route must be changed",
+      "input": "4 5\n1 2\n1 3\n2 3\n2 4\n3 4\n",
+      "output": "2\n3\n1 2 4\n3\n1 3 4\n"
+    },
+    {
+      "id": "revisit",
+      "kind": "edge",
+      "title": "A route that passes a room twice",
+      "input": "4 5\n1 2\n2 3\n3 2\n2 4\n1 4\n",
+      "output": "2\n3\n1 2 4\n2\n1 4\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 6, "nMin": 2, "m": 12 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-layered",
+      "kind": "random",
+      "title": "Small layered",
+      "generator": "layered",
+      "params": { "n": 10, "m": 20, "layers": 3, "back": 0.2 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 500, m = 1000",
+      "generator": "random",
+      "params": { "n": 500, "m": 1000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-layered",
+      "kind": "stress",
+      "title": "n = 500, m = 1000, 4 layers",
+      "generator": "layered",
+      "params": { "n": 500, "m": 1000, "layers": 4, "back": 0.1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = 40, m = 1000",
+      "generator": "random",
+      "params": { "n": 40, "m": 1000 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "layered",
+    "params": { "n": 500, "layers": 4, "back": 0.1 },
+    "sizeParam": "m",
+    "sizes": [125, 250, 500, 1000],
+    "seed": 1
+  }
+}

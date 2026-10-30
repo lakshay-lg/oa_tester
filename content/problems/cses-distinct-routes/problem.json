@@ -1,0 +1,39 @@
+{
+  "id": "cses-distinct-routes",
+  "title": "Distinct Routes",
+  "number": 107,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "max-flow"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1711
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(m²)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Teleporters used at most once each: give every teleporter capacity 1. The number of days is the maximum flow from 1 to n.",
+    "Augmenting paths (DFS or BFS) find it; the flow is at most the number of teleporters out of room 1, so at most m rounds of O(m).",
+    "To print the routes, follow teleporters that carry flow from room 1 to room n, marking each one as used, once per day."
+  ],
+  "notes": []
+}

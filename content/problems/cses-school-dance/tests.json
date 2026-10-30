@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3 2 4\n1 1\n1 2\n2 1\n3 1\n",
+      "output": "2\n1 2\n3 1\n",
+      "explanation": "Any two pairs without a shared dancer are accepted."
+    },
+    { "id": "one", "kind": "edge", "title": "One pair", "input": "1 1 1\n1 1\n", "output": "1\n1 1\n" },
+    {
+      "id": "reroute",
+      "kind": "edge",
+      "title": "The first choice must be changed",
+      "input": "2 2 3\n1 1\n1 2\n2 1\n",
+      "output": "2\n1 2\n2 1\n"
+    },
+    {
+      "id": "one-girl",
+      "kind": "edge",
+      "title": "Many boys, one girl",
+      "input": "3 1 3\n1 1\n2 1\n3 1\n",
+      "output": "1\n1 1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 5, "nMin": 1, "m": 5, "mMin": 1, "k": 8 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-hidden",
+      "kind": "random",
+      "title": "Small, with a hidden perfect matching",
+      "generator": "hidden",
+      "params": { "n": 5, "k": 9 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = m = 500, k = 1000",
+      "generator": "random",
+      "params": { "n": 500, "m": 500, "k": 1000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-hidden",
+      "kind": "stress",
+      "title": "n = m = 500, a hidden perfect matching",
+      "generator": "hidden",
+      "params": { "n": 500, "k": 1000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-unbalanced",
+      "kind": "stress",
+      "title": "500 boys, 20 girls",
+      "generator": "random",
+      "params": { "n": 500, "m": 20, "k": 1000 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "hidden",
+    "params": { "n": 500 },
+    "sizeParam": "k",
+    "sizes": [625, 750, 875, 1000],
+    "seed": 1
+  }
+}

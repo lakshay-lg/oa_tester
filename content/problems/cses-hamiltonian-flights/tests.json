@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 6\n1 2\n1 3\n2 3\n3 2\n2 4\n3 4\n",
+      "output": "2\n",
+      "explanation": "1 → 2 → 3 → 4 and 1 → 3 → 2 → 4."
+    },
+    { "id": "two", "kind": "edge", "title": "Two cities", "input": "2 1\n1 2\n", "output": "1\n" },
+    {
+      "id": "wrong-way",
+      "kind": "edge",
+      "title": "Only flights into city 1",
+      "input": "2 1\n2 1\n",
+      "output": "0\n"
+    },
+    {
+      "id": "parallel",
+      "kind": "edge",
+      "title": "Parallel flights",
+      "input": "3 4\n1 2\n1 2\n2 3\n2 3\n",
+      "output": "4\n"
+    },
+    {
+      "id": "skips",
+      "kind": "edge",
+      "title": "Routes that skip a city do not count",
+      "input": "3 2\n1 3\n2 3\n",
+      "output": "0\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 7, "nMin": 2, "m": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["2\n", "8\n", "12\n", "0\n", "0\n", "11\n", "0\n", "8\n"]
+    },
+    {
+      "id": "random-complete",
+      "kind": "random",
+      "title": "All flights, n = 8",
+      "generator": "complete",
+      "params": { "n": 8 },
+      "seeds": [1],
+      "note": "6! routes",
+      "expected": ["720\n"]
+    },
+    {
+      "id": "stress-complete",
+      "kind": "stress",
+      "title": "n = 20, all flights",
+      "generator": "complete",
+      "params": { "n": 20 },
+      "seeds": [1],
+      "brute": false,
+      "note": "18! routes",
+      "expected": ["660911389\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 20, m = 400 random flights",
+      "generator": "random",
+      "params": { "n": 20, "m": 400 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["288282326\n"]
+    },
+    {
+      "id": "stress-sparse",
+      "kind": "stress",
+      "title": "n = 20, m = 60",
+      "generator": "random",
+      "params": { "n": 20, "m": 60 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["0\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "complete",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [14, 16, 18, 20],
+    "seed": 1,
+    "expected": ["479001600\n", "178290591\n", "789741546\n", "660911389\n"]
+  }
+}

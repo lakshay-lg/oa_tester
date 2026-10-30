@@ -109,12 +109,12 @@
         {"title": "Mail Delivery", "url": "https://cses.fi/problemset/task/1691", "cses": 1691, "problem": "cses-mail-delivery"},
         {"title": "De Bruijn Sequence", "url": "https://cses.fi/problemset/task/1692", "cses": 1692, "problem": "cses-de-bruijn-sequence"},
         {"title": "Teleporters Path", "url": "https://cses.fi/problemset/task/1693", "cses": 1693, "problem": "cses-teleporters-path"},
-        {"title": "Hamiltonian Flights", "url": "https://cses.fi/problemset/task/1690", "cses": 1690},
-        {"title": "Knight's Tour", "url": "https://cses.fi/problemset/task/1689", "cses": 1689},
-        {"title": "Download Speed", "url": "https://cses.fi/problemset/task/1694", "cses": 1694},
-        {"title": "Police Chase", "url": "https://cses.fi/problemset/task/1695", "cses": 1695},
-        {"title": "School Dance", "url": "https://cses.fi/problemset/task/1696", "cses": 1696},
-        {"title": "Distinct Routes", "url": "https://cses.fi/problemset/task/1711", "cses": 1711}
+        {"title": "Hamiltonian Flights", "url": "https://cses.fi/problemset/task/1690", "cses": 1690, "problem": "cses-hamiltonian-flights"},
+        {"title": "Knight's Tour", "url": "https://cses.fi/problemset/task/1689", "cses": 1689, "problem": "cses-knights-tour"},
+        {"title": "Download Speed", "url": "https://cses.fi/problemset/task/1694", "cses": 1694, "problem": "cses-download-speed"},
+        {"title": "Police Chase", "url": "https://cses.fi/problemset/task/1695", "cses": 1695, "problem": "cses-police-chase"},
+        {"title": "School Dance", "url": "https://cses.fi/problemset/task/1696", "cses": 1696, "problem": "cses-school-dance"},
+        {"title": "Distinct Routes", "url": "https://cses.fi/problemset/task/1711", "cses": 1711, "problem": "cses-distinct-routes"}
       ]
     },
     {

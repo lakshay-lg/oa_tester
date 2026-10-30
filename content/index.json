@@ -1,5 +1,5 @@
 {
- "version": "26687b27f8b8",
+ "version": "281f6f56769a",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -2613,6 +2613,162 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-hamiltonian-flights",
+   "number": 102,
+   "title": "Hamiltonian Flights",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "bitmask-dp"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1690,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-knights-tour",
+   "number": 103,
+   "title": "Knight's Tour",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "backtracking",
+    "graphs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1689,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-download-speed",
+   "number": 104,
+   "title": "Download Speed",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "max-flow"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1694,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-police-chase",
+   "number": 105,
+   "title": "Police Chase",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "max-flow",
+    "min-cut"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1695,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-school-dance",
+   "number": 106,
+   "title": "School Dance",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "bipartite-matching",
+    "max-flow"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1696,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-distinct-routes",
+   "number": 107,
+   "title": "Distinct Routes",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "max-flow"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1711,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -3179,7 +3335,7 @@
      "id": "graph-algorithms",
      "title": "Graph Algorithms",
      "count": 36,
-     "built": 30,
+     "built": 36,
      "items": [
       {
        "title": "Counting Rooms",
@@ -3364,37 +3520,37 @@
       {
        "title": "Hamiltonian Flights",
        "url": "https://cses.fi/problemset/task/1690",
-       "problem": null,
+       "problem": "cses-hamiltonian-flights",
        "cses": 1690
       },
       {
        "title": "Knight's Tour",
        "url": "https://cses.fi/problemset/task/1689",
-       "problem": null,
+       "problem": "cses-knights-tour",
        "cses": 1689
       },
       {
        "title": "Download Speed",
        "url": "https://cses.fi/problemset/task/1694",
-       "problem": null,
+       "problem": "cses-download-speed",
        "cses": 1694
       },
       {
        "title": "Police Chase",
        "url": "https://cses.fi/problemset/task/1695",
-       "problem": null,
+       "problem": "cses-police-chase",
        "cses": 1695
       },
       {
        "title": "School Dance",
        "url": "https://cses.fi/problemset/task/1696",
-       "problem": null,
+       "problem": "cses-school-dance",
        "cses": 1696
       },
       {
        "title": "Distinct Routes",
        "url": "https://cses.fi/problemset/task/1711",
-       "problem": null,
+       "problem": "cses-distinct-routes",
        "cses": 1711
       }
      ]
@@ -4279,7 +4435,7 @@
     }
    ],
    "count": 231,
-   "built": 88
+   "built": 94
   }
  ],
  "companies": [
@@ -4316,11 +4472,11 @@
  ],
  "topics": [
   {
-   "id": "dynamic-programming",
-   "count": 31
+   "id": "graphs",
+   "count": 37
   },
   {
-   "id": "graphs",
+   "id": "dynamic-programming",
    "count": 31
   },
   {
@@ -4392,6 +4548,10 @@
    "count": 4
   },
   {
+   "id": "max-flow",
+   "count": 4
+  },
+  {
    "id": "ordered-set",
    "count": 4
   },
@@ -4420,6 +4580,10 @@
    "count": 3
   },
   {
+   "id": "bitmask-dp",
+   "count": 3
+  },
+  {
    "id": "coordinate-compression",
    "count": 3
   },
@@ -4441,10 +4605,6 @@
   },
   {
    "id": "bellman-ford",
-   "count": 2
-  },
-  {
-   "id": "bitmask-dp",
    "count": 2
   },
   {
@@ -4472,7 +4632,15 @@
    "count": 1
   },
   {
+   "id": "backtracking",
+   "count": 1
+  },
+  {
    "id": "bipartite",
+   "count": 1
+  },
+  {
+   "id": "bipartite-matching",
    "count": 1
   },
   {
@@ -4497,6 +4665,10 @@
   },
   {
    "id": "meet-in-the-middle",
+   "count": 1
+  },
+  {
+   "id": "min-cut",
    "count": 1
   },
   {

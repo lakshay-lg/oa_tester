@@ -1,0 +1,39 @@
+{
+  "id": "cses-knights-tour",
+  "title": "Knight's Tour",
+  "number": 103,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "backtracking",
+    "graphs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1689
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(64·8) with Warnsdorff",
+    "space": "O(64)"
+  },
+  "hints": [
+    "Plain backtracking can take astronomically long. You need a good order in which to try moves.",
+    "Warnsdorff's rule: always move to the square with the fewest onward moves. Squares that are hard to reach get visited before they become dead ends.",
+    "Warnsdorff alone can fail with unlucky ties; wrapping it in backtracking (try moves in Warnsdorff order, undo on failure) finds a tour from every square almost instantly."
+  ],
+  "notes": []
+}

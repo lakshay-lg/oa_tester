@@ -1,0 +1,40 @@
+{
+  "id": "cses-police-chase",
+  "title": "Police Chase",
+  "number": 105,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "max-flow",
+    "min-cut"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1695
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "The fewest streets whose removal separates 1 from n is a minimum cut, and its size equals the maximum flow when every street has capacity 1.",
+    "Run max flow with capacity 1 in both directions of each street. The flow is at most the number of streets at crossing 1, so even simple augmenting paths are fast.",
+    "Afterwards, the crossings reachable from 1 in the residual network form one side of a minimum cut: the streets with exactly one end on that side are the answer."
+  ],
+  "notes": []
+}

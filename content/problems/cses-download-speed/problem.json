@@ -1,0 +1,40 @@
+{
+  "id": "cses-download-speed",
+  "title": "Download Speed",
+  "number": 104,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "max-flow"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1694
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n²·m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "This is the maximum flow from computer 1 to computer n, with the connection speeds as capacities.",
+    "Ford–Fulkerson: while the residual network has a path from 1 to n, push as much as its weakest link allows, and add reverse capacity so later paths can undo earlier choices.",
+    "With speeds up to 10⁹, find paths cleverly: shortest paths first (Edmonds–Karp) or Dinic's blocking flows. The total reaches 10¹²: 64-bit."
+  ],
+  "notes": [
+    "The constraints allow n = 1, where the server and the downloader are the same computer and the answer is not defined. No test uses n = 1 (the reference prints 0)."
+  ]
+}

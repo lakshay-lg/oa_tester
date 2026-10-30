@@ -1,0 +1,38 @@
+{
+  "id": "cses-hamiltonian-flights",
+  "title": "Hamiltonian Flights",
+  "number": 102,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "bitmask-dp"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1690
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(2ⁿ·m)",
+    "space": "O(2ⁿ·n)"
+  },
+  "hints": [
+    "n ≤ 20: keep the set of cities already visited as a bitmask.",
+    "ways[S][v]: routes from city 1 that visit exactly the cities in S and end at v. Extend with every flight v → u to a city u not in S.",
+    "City n must come last, so skip every set that contains n except the full one. The answer is ways[all][n]."
+  ],
+  "notes": []
+}

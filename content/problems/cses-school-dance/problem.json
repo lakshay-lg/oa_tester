@@ -1,0 +1,40 @@
+{
+  "id": "cses-school-dance",
+  "title": "School Dance",
+  "number": 106,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "bipartite-matching",
+    "max-flow"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1696
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n·k)",
+    "space": "O(n + m + k)"
+  },
+  "hints": [
+    "This is a maximum matching in a bipartite graph: boys on one side, girls on the other.",
+    "Kuhn's algorithm: for each boy, look for an augmenting path. Try each girl he likes; if she is free or her partner can switch to another girl (recursively), take her.",
+    "Mark girls visited per boy so each search is linear: n searches of O(k) each."
+  ],
+  "notes": []
+}
