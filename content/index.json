@@ -1,5 +1,5 @@
 {
- "version": "c3f977ced01d",
+ "version": "78012b467f51",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -2918,6 +2918,155 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-forest-queries",
+   "number": 114,
+   "title": "Forest Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "prefix-sums",
+    "grids"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1652,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-hotel-queries",
+   "number": 115,
+   "title": "Hotel Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "segment-tree",
+    "binary-search"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1143,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-list-removals",
+   "number": 116,
+   "title": "List Removals",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "fenwick-tree",
+    "binary-search"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1749,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-salary-queries",
+   "number": 117,
+   "title": "Salary Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "fenwick-tree",
+    "coordinate-compression",
+    "ordered-set"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1144,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-prefix-sum-queries",
+   "number": 118,
+   "title": "Prefix Sum Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2166,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-pizzeria-queries",
+   "number": 119,
+   "title": "Pizzeria Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2206,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -3708,7 +3857,7 @@
      "id": "range-queries",
      "title": "Range Queries",
      "count": 25,
-     "built": 6,
+     "built": 12,
      "items": [
       {
        "title": "Static Range Sum Queries",
@@ -3749,37 +3898,37 @@
       {
        "title": "Forest Queries",
        "url": "https://cses.fi/problemset/task/1652",
-       "problem": null,
+       "problem": "cses-forest-queries",
        "cses": 1652
       },
       {
        "title": "Hotel Queries",
        "url": "https://cses.fi/problemset/task/1143",
-       "problem": null,
+       "problem": "cses-hotel-queries",
        "cses": 1143
       },
       {
        "title": "List Removals",
        "url": "https://cses.fi/problemset/task/1749",
-       "problem": null,
+       "problem": "cses-list-removals",
        "cses": 1749
       },
       {
        "title": "Salary Queries",
        "url": "https://cses.fi/problemset/task/1144",
-       "problem": null,
+       "problem": "cses-salary-queries",
        "cses": 1144
       },
       {
        "title": "Prefix Sum Queries",
        "url": "https://cses.fi/problemset/task/2166",
-       "problem": null,
+       "problem": "cses-prefix-sum-queries",
        "cses": 2166
       },
       {
        "title": "Pizzeria Queries",
        "url": "https://cses.fi/problemset/task/2206",
-       "problem": null,
+       "problem": "cses-pizzeria-queries",
        "cses": 2206
       },
       {
@@ -4584,7 +4733,7 @@
     }
    ],
    "count": 231,
-   "built": 100
+   "built": 106
   }
  ],
  "companies": [
@@ -4638,14 +4787,14 @@
   },
   {
    "id": "binary-search",
-   "count": 9
-  },
-  {
-   "id": "hashing",
-   "count": 9
+   "count": 11
   },
   {
    "id": "prefix-sums",
+   "count": 10
+  },
+  {
+   "id": "hashing",
    "count": 9
   },
   {
@@ -4657,7 +4806,19 @@
    "count": 8
   },
   {
+   "id": "fenwick-tree",
+   "count": 7
+  },
+  {
+   "id": "segment-tree",
+   "count": 7
+  },
+  {
    "id": "combinatorics",
+   "count": 6
+  },
+  {
+   "id": "grids",
    "count": 6
   },
   {
@@ -4677,19 +4838,19 @@
    "count": 5
   },
   {
-   "id": "fenwick-tree",
-   "count": 5
-  },
-  {
-   "id": "grids",
-   "count": 5
-  },
-  {
    "id": "knapsack",
    "count": 5
   },
   {
+   "id": "ordered-set",
+   "count": 5
+  },
+  {
    "id": "arrays",
+   "count": 4
+  },
+  {
+   "id": "coordinate-compression",
    "count": 4
   },
   {
@@ -4706,14 +4867,6 @@
   },
   {
    "id": "max-flow",
-   "count": 4
-  },
-  {
-   "id": "ordered-set",
-   "count": 4
-  },
-  {
-   "id": "segment-tree",
    "count": 4
   },
   {
@@ -4738,10 +4891,6 @@
   },
   {
    "id": "bitmask-dp",
-   "count": 3
-  },
-  {
-   "id": "coordinate-compression",
    "count": 3
   },
   {

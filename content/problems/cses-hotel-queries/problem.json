@@ -1,0 +1,38 @@
+{
+  "id": "cses-hotel-queries",
+  "title": "Hotel Queries",
+  "number": 115,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "segment-tree",
+    "binary-search"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1143
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + m) log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Scanning the hotels from the left for each group is O(n·m) in the worst case: 4·10¹⁰.",
+    "Keep a segment tree of the maximum free rooms. If the whole street's maximum is below r, the answer is 0.",
+    "Otherwise walk down from the root: go left whenever the left child's maximum is at least r. That finds the first fitting hotel in O(log n); then lower its value and fix the maxima above it."
+  ],
+  "notes": []
+}

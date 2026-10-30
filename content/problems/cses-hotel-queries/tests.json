@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "8 5\n3 2 4 1 5 5 2 6\n4 4 7 1 1\n",
+      "output": "3 5 0 1 1\n"
+    },
+    {
+      "id": "exact",
+      "kind": "edge",
+      "title": "A group that needs exactly the free rooms",
+      "input": "1 3\n5\n5 1 1\n",
+      "output": "1 0 0\n"
+    },
+    {
+      "id": "skip",
+      "kind": "edge",
+      "title": "A group that fits nowhere takes nothing",
+      "input": "2 3\n3 4\n9 4 3\n",
+      "output": "0 2 1\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Room counts up to 10⁹",
+      "input": "2 2\n1000000000 999999999\n999999999 2\n",
+      "output": "1 2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "m": 10, "mMin": 1, "hi": 10, "rhi": 12 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1\n", "1 2 2\n", "1 1 1 0 0 2 3\n", "1 0 1 3 0 2 4 3\n", "1 2 2 5 3 6 4\n", "0 0 1 0 0 0 0 1 0\n", "0 1 4 1 2 3 1 6 0\n", "1 1 8 0 4\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = m = 1000",
+      "generator": "random",
+      "params": { "n": 1000, "hi": 1000, "rhi": 300 },
+      "seeds": [1, 2],
+      "expectedHash": ["ab1bca0816b0db61c49d410999dc03f04cc827e5b69a68af8b75fdd9250d28c6", "59faf711e61f392a1c433ae9c164a0a8185fd44e1a16912ead8124bbdce5946c"],
+      "expectedPreview": ["1 1 1 1 3 3 2 3 1 4 5 5 5 6 6 1 6 1 7 7 2 3 7 5 8 7 8 10 1 8 12 8 12 12 15 15 15 9 16 9 2 10 11 16 10 16 17 17 14 10 20 15 19 23 10 26 20 21 22 17 27 23 12 27 2…", "1 2 2 2 2 1 3 2 3 3 3 5 5 6 2 7 6 7 7 2 7 3 8 7 8 8 5 8 9 9 9 4 9 11 11 11 11 12 11 12 12 15 15 17 14 15 16 17 4 9 4 17 18 17 18 18 19 19 7 4 20 10 22 22 6 23 2…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = m = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000, "hi": 1000000, "rhi": 10000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["5c4fba2df484c80409e9814c7006dbac9c8ae8847dbff449e8233dee95d56c31"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 1 2 1 2 2 2 2 2 2 2 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 3 2 3 3 3 3 3 3 3 3 3 …"]
+    },
+    {
+      "id": "stress-tail",
+      "kind": "stress",
+      "title": "n = m = 2·10⁵, only the last hotels fit",
+      "generator": "tail",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["e18f84f0106074d0c1aa8c69f16d5a4eef7340182480995f005d4a002595f96b"],
+      "expectedPreview": ["199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998…"]
+    },
+    {
+      "id": "stress-big",
+      "kind": "stress",
+      "title": "n = m = 2·10⁵, values up to 10⁹",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["560cfbe264d1808f080e6e9b0dde4a95d4cc5aeba84ea4736f1ba9fd9069bceb"],
+      "expectedPreview": ["1 6 14 16 11 1 39 19 5 7 8 1 21 24 2 2 2 28 3 48 113 9 3 15 51 55 2 6 2 30 36 56 1 20 31 35 38 10 46 37 59 41 61 65 12 53 52 17 22 66 54 43 20 16 57 72 26 60 8 …"]
+    }
+  ],
+  "scaling": {
+    "generator": "tail",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["e9aa036888760389a3432ba92264e364a7ff282ea550903349ee06ec4c90a8c6", "7606725f8b1a06ce58fdd99c77e88e19eb9f0e18dec7cc43a4cc64237147e919", "7fecda15281fc4352c19484a239e56f1fc9e1ebbef111ad534abcd787f052f30", "e18f84f0106074d0c1aa8c69f16d5a4eef7340182480995f005d4a002595f96b"],
+    "expectedPreview": ["24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 24998 2499…", "49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 49998 4999…", "99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 99998 9999…", "199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998 199998…"]
+  }
+}

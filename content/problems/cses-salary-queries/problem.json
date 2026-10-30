@@ -1,0 +1,39 @@
+{
+  "id": "cses-salary-queries",
+  "title": "Salary Queries",
+  "number": 117,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "fenwick-tree",
+    "coordinate-compression",
+    "ordered-set"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1144
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log(n + q))",
+    "space": "O(n + q)"
+  },
+  "hints": [
+    "Salaries go up to 10⁹, too many to index an array by salary directly.",
+    "Read every query first. Only the starting salaries and the salaries set by \"!\" ever occur: at most n + q distinct values. Sort them and number them.",
+    "A Fenwick tree over those numbers counts employees per salary. A change is −1 at the old salary and +1 at the new one; a question is a prefix count up to b minus one up to a − 1 (found with binary search)."
+  ],
+  "notes": []
+}

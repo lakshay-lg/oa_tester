@@ -1,0 +1,37 @@
+{
+  "id": "cses-prefix-sum-queries",
+  "title": "Prefix Sum Queries",
+  "number": 118,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "segment-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2166
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "For a fixed range, the answer is the largest of 0, x_a, x_a + x_{a+1}, …: a running sum and its maximum.",
+    "Two adjacent pieces combine: the best prefix of the whole is either the best prefix of the left piece, or all of the left piece plus the best prefix of the right one. So store (sum, best prefix) per segment-tree node.",
+    "The combination is not symmetric, so a query must join its pieces in left-to-right order. Sums reach 2·10¹⁴: 64-bit."
+  ],
+  "notes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-forest-queries",
+  "title": "Forest Queries",
+  "number": 114,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "prefix-sums",
+    "grids"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1652
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n² + q)",
+    "space": "O(n²)"
+  },
+  "hints": [
+    "Counting each rectangle square by square is up to 10⁶ steps per question.",
+    "Two-dimensional prefix sums: S[y][x] = trees in the rectangle from (1, 1) to (y, x), built from S[y−1][x] + S[y][x−1] − S[y−1][x−1].",
+    "A rectangle is then four lookups: S[y₂][x₂] − S[y₁−1][x₂] − S[y₂][x₁−1] + S[y₁−1][x₁−1]."
+  ],
+  "notes": []
+}

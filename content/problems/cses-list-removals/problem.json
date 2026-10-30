@@ -1,0 +1,38 @@
+{
+  "id": "cses-list-removals",
+  "title": "List Removals",
+  "number": 116,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "fenwick-tree",
+    "binary-search"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1749
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Erasing from the middle of an array shifts everything after it: O(n²) moves in total when you keep removing near the front.",
+    "Never move anything. Mark removed slots and keep a Fenwick tree of 1s for the slots still present: the element at current position p is the slot where the prefix count first reaches p.",
+    "Find that slot in O(log n) by descending the Fenwick tree bit by bit (or binary search over prefix sums in O(log² n))."
+  ],
+  "notes": []
+}
