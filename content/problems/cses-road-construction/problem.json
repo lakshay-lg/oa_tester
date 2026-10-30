@@ -1,0 +1,38 @@
+{
+  "id": "cses-road-construction",
+  "title": "Road Construction",
+  "number": 94,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "union-find"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1676
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + m) α(n))",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Each new road either joins two components into one or changes nothing.",
+    "Keep the components in a union-find structure with sizes: the count drops by one on every merge, and the largest size can only grow.",
+    "Union by size keeps the trees shallow; together with path compression every operation is almost constant time."
+  ],
+  "notes": []
+}

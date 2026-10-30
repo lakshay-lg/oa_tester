@@ -1,5 +1,5 @@
 {
- "version": "7b118ac3d9c0",
+ "version": "9f1a3a1c4c42",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -2299,6 +2299,162 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-planets-queries-i",
+   "number": 90,
+   "title": "Planets Queries I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "binary-lifting",
+    "functional-graphs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1750,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-planets-queries-ii",
+   "number": 91,
+   "title": "Planets Queries II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "binary-lifting",
+    "functional-graphs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1160,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-planets-cycles",
+   "number": 92,
+   "title": "Planets Cycles",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "functional-graphs",
+    "cycles"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1751,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-road-reparation",
+   "number": 93,
+   "title": "Road Reparation",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "minimum-spanning-tree",
+    "union-find"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1675,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-road-construction",
+   "number": 94,
+   "title": "Road Construction",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "union-find"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1676,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-flight-routes-check",
+   "number": 95,
+   "title": "Flight Routes Check",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "strongly-connected-components",
+    "dfs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1682,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -2865,7 +3021,7 @@
      "id": "graph-algorithms",
      "title": "Graph Algorithms",
      "count": 36,
-     "built": 18,
+     "built": 24,
      "items": [
       {
        "title": "Counting Rooms",
@@ -2978,37 +3134,37 @@
       {
        "title": "Planets Queries I",
        "url": "https://cses.fi/problemset/task/1750",
-       "problem": null,
+       "problem": "cses-planets-queries-i",
        "cses": 1750
       },
       {
        "title": "Planets Queries II",
        "url": "https://cses.fi/problemset/task/1160",
-       "problem": null,
+       "problem": "cses-planets-queries-ii",
        "cses": 1160
       },
       {
        "title": "Planets Cycles",
        "url": "https://cses.fi/problemset/task/1751",
-       "problem": null,
+       "problem": "cses-planets-cycles",
        "cses": 1751
       },
       {
        "title": "Road Reparation",
        "url": "https://cses.fi/problemset/task/1675",
-       "problem": null,
+       "problem": "cses-road-reparation",
        "cses": 1675
       },
       {
        "title": "Road Construction",
        "url": "https://cses.fi/problemset/task/1676",
-       "problem": null,
+       "problem": "cses-road-construction",
        "cses": 1676
       },
       {
        "title": "Flight Routes Check",
        "url": "https://cses.fi/problemset/task/1682",
-       "problem": null,
+       "problem": "cses-flight-routes-check",
        "cses": 1682
       },
       {
@@ -3965,7 +4121,7 @@
     }
    ],
    "count": 231,
-   "built": 76
+   "built": 82
   }
  ],
  "companies": [
@@ -4007,7 +4163,7 @@
   },
   {
    "id": "graphs",
-   "count": 19
+   "count": 25
   },
   {
    "id": "greedy",
@@ -4066,6 +4222,14 @@
    "count": 5
   },
   {
+   "id": "cycles",
+   "count": 4
+  },
+  {
+   "id": "dfs",
+   "count": 4
+  },
+  {
    "id": "dijkstra",
    "count": 4
   },
@@ -4078,7 +4242,15 @@
    "count": 4
   },
   {
+   "id": "union-find",
+   "count": 4
+  },
+  {
    "id": "arrays",
+   "count": 3
+  },
+  {
+   "id": "binary-lifting",
    "count": 3
   },
   {
@@ -4086,15 +4258,11 @@
    "count": 3
   },
   {
-   "id": "cycles",
-   "count": 3
-  },
-  {
-   "id": "dfs",
-   "count": 3
-  },
-  {
    "id": "fenwick-tree",
+   "count": 3
+  },
+  {
+   "id": "functional-graphs",
    "count": 3
   },
   {
@@ -4130,15 +4298,7 @@
    "count": 2
   },
   {
-   "id": "union-find",
-   "count": 2
-  },
-  {
    "id": "aggregation",
-   "count": 1
-  },
-  {
-   "id": "binary-lifting",
    "count": 1
   },
   {
@@ -4170,6 +4330,10 @@
    "count": 1
   },
   {
+   "id": "minimum-spanning-tree",
+   "count": 1
+  },
+  {
    "id": "monotonic-queue",
    "count": 1
   },
@@ -4195,6 +4359,10 @@
   },
   {
    "id": "sql",
+   "count": 1
+  },
+  {
+   "id": "strongly-connected-components",
    "count": 1
   }
  ]

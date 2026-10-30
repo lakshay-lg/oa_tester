@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 6\n1 2 3\n2 3 5\n2 4 2\n3 4 8\n5 1 7\n5 4 4\n",
+      "output": "14\n"
+    },
+    {
+      "id": "two",
+      "kind": "edge",
+      "title": "Two cities, one road",
+      "input": "2 1\n1 2 9\n",
+      "output": "9\n"
+    },
+    {
+      "id": "apart",
+      "kind": "edge",
+      "title": "Cities that cannot be connected",
+      "input": "4 2\n1 2 1\n3 4 1\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "skip-expensive",
+      "kind": "edge",
+      "title": "A cheaper way around",
+      "input": "3 3\n1 2 10\n2 3 1\n1 3 1\n",
+      "output": "2\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Total over 32 bits",
+      "input": "3 2\n1 2 1000000000\n2 3 1000000000\n",
+      "output": "2000000000\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, maybe disconnected",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 2, "m": 8, "tree": 0, "cMax": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["74\n", "19\n", "52\n", "60\n", "27\n", "46\n", "IMPOSSIBLE\n", "18\n"]
+    },
+    {
+      "id": "random-connected",
+      "kind": "random",
+      "title": "Random small, connected",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 2, "m": 20, "cMax": 10 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["26\n", "12\n", "20\n", "15\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 200",
+      "generator": "random",
+      "params": { "n": 200, "m": 1000 },
+      "seeds": [1, 2],
+      "expected": ["23430797092\n", "21891985383\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 100000, "m": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["28563993145860\n"]
+    },
+    {
+      "id": "stress-equal",
+      "kind": "stress",
+      "title": "n = 10⁵, every cost 10⁹",
+      "generator": "random",
+      "params": { "n": 100000, "m": 200000, "cMin": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer about 10¹⁴",
+      "expected": ["99999000000000\n"]
+    },
+    {
+      "id": "stress-apart",
+      "kind": "stress",
+      "title": "n = 10⁵, two separate parts",
+      "generator": "random",
+      "params": { "n": 100000, "m": 200000, "parts": 2 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["IMPOSSIBLE\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "n": 100000 },
+    "sizeParam": "m",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["50000572794609\n", "50000572794609\n", "49999861223251\n", "28648111719808\n"]
+  }
+}

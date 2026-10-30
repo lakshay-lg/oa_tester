@@ -1,0 +1,39 @@
+{
+  "id": "cses-road-reparation",
+  "title": "Road Reparation",
+  "number": 93,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "minimum-spanning-tree",
+    "union-find"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1675
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 128
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(m log m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "You want the cheapest set of roads that connects all cities: a minimum spanning tree.",
+    "Kruskal: go through the roads from cheapest to most expensive and repair a road whenever it joins two cities that are not yet connected.",
+    "Track connectivity with union-find. If fewer than n − 1 roads get repaired, the cities cannot all be connected."
+  ],
+  "notes": []
+}

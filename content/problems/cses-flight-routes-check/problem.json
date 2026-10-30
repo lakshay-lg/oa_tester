@@ -1,0 +1,42 @@
+{
+  "id": "cses-flight-routes-check",
+  "title": "Flight Routes Check",
+  "number": 95,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "strongly-connected-components",
+    "dfs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1682
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Every city can reach every other one exactly when city 1 can reach every city and every city can reach city 1.",
+    "One search from city 1 along the flights checks the first part; one search from city 1 along reversed flights checks the second.",
+    "If a city v is missed by the first search, (1, v) is a valid answer; if it is missed by the second, (v, 1) is."
+  ],
+  "notes": [
+    "In the tests no flight route without repeated cities is longer than about 4000 cities, so a recursive DFS stays within this browser's stack (about 10⁴ nested calls). CSES's own tests are larger; check there too."
+  ]
+}

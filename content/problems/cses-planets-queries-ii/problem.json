@@ -1,0 +1,41 @@
+{
+  "id": "cses-planets-queries-ii",
+  "title": "Planets Queries II",
+  "number": 91,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "binary-lifting",
+    "functional-graphs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1160
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "Every planet leads, after some steps, into a cycle. Find the cycles, and for every planet its distance to its cycle and the cycle planet where it enters.",
+    "If b lies on a cycle, a reaches b exactly when they share that cycle: go to a's entry planet, then around the cycle from there to b.",
+    "If b is not on a cycle, a reaches b only if b lies on a's way to the cycle: a is deeper, and jumping a up by the depth difference (binary lifting) lands on b."
+  ],
+  "notes": [
+    "In the tests no tail or cycle of teleporters is longer than 2500 planets, so walking recursively from a planet stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have longer ones; check there too."
+  ]
+}

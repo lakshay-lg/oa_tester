@@ -1,0 +1,41 @@
+{
+  "id": "cses-planets-cycles",
+  "title": "Planets Cycles",
+  "number": 92,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "functional-graphs",
+    "cycles"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1751
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "From any planet the walk enters a cycle and goes around it once before repeating a planet.",
+    "So the answer for a planet is its distance to the cycle plus the cycle's length; for planets on the cycle it is just the length.",
+    "Walk from every unvisited planet while marking the planets of the current walk; meeting a planet of the current walk closes a new cycle. Then fill the walk backwards: answer[x] = answer[t[x]] + 1."
+  ],
+  "notes": [
+    "In the tests no tail or cycle of teleporters is longer than 2500 planets, so walking recursively from a planet stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have longer ones; check there too."
+  ]
+}

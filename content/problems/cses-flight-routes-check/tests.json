@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 5\n1 2\n2 3\n3 1\n1 4\n3 4\n",
+      "output": "NO\n4 2\n",
+      "explanation": "City 4 has no flights out. Any valid pair is accepted."
+    },
+    {
+      "id": "cycle",
+      "kind": "edge",
+      "title": "One cycle through every city",
+      "input": "3 3\n1 2\n2 3\n3 1\n",
+      "output": "YES\n"
+    },
+    {
+      "id": "one-way",
+      "kind": "edge",
+      "title": "A one-way connection",
+      "input": "2 1\n1 2\n",
+      "output": "NO\n2 1\n"
+    },
+    {
+      "id": "island",
+      "kind": "edge",
+      "title": "A city with no flights",
+      "input": "3 2\n1 2\n2 1\n",
+      "output": "NO\n1 3\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, strongly connected",
+      "generator": "hub",
+      "params": { "n": 8, "nMin": 2, "m": 12, "cluster": 3 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "random-cut",
+      "kind": "random",
+      "title": "Random small, one cluster cut off",
+      "generator": "hub",
+      "params": { "n": 8, "nMin": 3, "m": 12, "cluster": 3, "cut": 1 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "random-lonely",
+      "kind": "random",
+      "title": "Random small, a city without flights",
+      "generator": "hub",
+      "params": { "n": 8, "nMin": 3, "m": 12, "cluster": 3, "lonely": 1 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-yes",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵, strongly connected",
+      "generator": "hub",
+      "params": { "n": 100000, "m": 200000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-cut",
+      "kind": "stress",
+      "title": "n = 10⁵, one cluster cannot return",
+      "generator": "hub",
+      "params": { "n": 100000, "m": 200000, "cut": 1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-lonely",
+      "kind": "stress",
+      "title": "n = 10⁵, one city without flights",
+      "generator": "hub",
+      "params": { "n": 100000, "m": 200000, "lonely": 1 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "hub",
+    "params": { "m": 200000 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1
+  }
+}

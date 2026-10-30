@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 3\n2 1 1 4\n1 2\n3 4\n4 1\n",
+      "output": "1\n2\n4\n"
+    },
+    { "id": "zero", "kind": "edge", "title": "k = 0", "input": "2 1\n2 1\n1 0\n", "output": "1\n" },
+    {
+      "id": "self",
+      "kind": "edge",
+      "title": "A planet teleporting to itself",
+      "input": "1 2\n1\n1 1000000000\n1 0\n",
+      "output": "1\n1\n"
+    },
+    {
+      "id": "big-k",
+      "kind": "edge",
+      "title": "k = 10⁹ on a cycle of three",
+      "input": "3 1\n2 3 1\n1 1000000000\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, small k",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "q": 10, "kMax": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "expected": ["2\n4\n2\n4\n2\n6\n2\n2\n6\n2\n", "4\n4\n4\n4\n2\n4\n2\n5\n4\n5\n", "1\n1\n2\n2\n1\n1\n2\n1\n1\n2\n", "4\n4\n2\n3\n2\n3\n3\n3\n4\n4\n", "2\n2\n2\n2\n2\n2\n2\n2\n2\n1\n", "1\n2\n2\n1\n1\n2\n2\n2\n2\n1\n"]
+    },
+    {
+      "id": "random-big-k",
+      "kind": "random",
+      "title": "Random small, k up to 10⁹",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "q": 10 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["7\n7\n1\n7\n1\n1\n7\n4\n7\n4\n", "1\n1\n6\n1\n3\n2\n1\n2\n1\n2\n", "2\n5\n2\n5\n4\n5\n2\n5\n5\n2\n", "4\n4\n5\n1\n3\n7\n3\n3\n4\n3\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000, "q": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["a80b3ca9217e91713899ed325aabbcac3c267b2aaed4bc0154a36823a35f098a"],
+      "expectedPreview": ["123508 130738 14192 87731 33522 97386 23742 161824 6095 146652 31086 122427 22233 34105 164438 124918 181616 124918 169166 163133 190779 180771 118552 124918 15…"]
+    },
+    {
+      "id": "stress-cycle",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, one big cycle",
+      "generator": "random",
+      "params": { "n": 200000, "q": 200000, "shape": "cycle" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["b966a17c9591b75f3f409fb149605729fb8dd8f3cc063541f6a47275329432b6"],
+      "expectedPreview": ["169824 146523 114631 126626 166945 78165 5425 133052 140343 74862 192554 10372 182884 31935 114763 155532 177037 199232 96410 48452 20989 183644 123812 95417 43…"]
+    },
+    {
+      "id": "stress-path",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, one long tail",
+      "generator": "random",
+      "params": { "n": 200000, "q": 200000, "shape": "path" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["9afb45d51dd2b3b5856c2b8c76fd498b75a3d9065528517656b98f232d68206d"],
+      "expectedPreview": ["25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 25366 2536…"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "q": 200000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["51b3e35be5755c0d74af91d1997aa9bd2d698bf409ada5615658a7a9165e2b2d", "4dd8d6e29202e73e6e36a8e97e005340cf9a0316515362cdbeed238d6cda4bb5", "69bfc1714201cb5fda07bb27c176b9784a755fd54fdba81cab42399e5ef0c277", "3c905fef679a5222ce39e0af3101c1b74a1c88aa60c5588040b57abfa6eac35d"],
+    "expectedPreview": ["19417 22897 3426 18171 22218 22798 1250 19355 15321 2402 10826 2131 22379 22861 7483 14220 9674 13197 817 17471 10826 1801 16103 13909 13029 2361 18142 9392 403…", "25546 14665 5493 42889 25056 25829 24296 42889 49590 5493 5493 15487 48413 18419 39174 8659 20726 14712 12715 7203 12715 39174 43222 14665 24256 25056 49590 422…", "16934 2597 8404 88355 61326 46017 73118 10462 43416 84758 41753 50063 55108 58689 12506 41753 88381 41753 41318 78394 55139 22976 90978 73118 16087 98358 34376 …", "31116 95373 21243 194751 14200 111588 21243 31116 111588 194751 120799 21243 51862 21243 31116 194751 194751 150712 31116 111588 21243 194751 21243 194751 21243…"]
+  }
+}

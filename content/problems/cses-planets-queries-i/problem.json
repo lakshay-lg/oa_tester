@@ -1,0 +1,39 @@
+{
+  "id": "cses-planets-queries-i",
+  "title": "Planets Queries I",
+  "number": 90,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "binary-lifting",
+    "functional-graphs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1750
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log k)",
+    "space": "O(n + q)"
+  },
+  "hints": [
+    "k reaches 10⁹, so walking one teleporter at a time is too slow. Precompute jumps of length 2^j.",
+    "up[0][v] = t[v] and up[j][v] = up[j − 1][up[j − 1][v]]: two jumps of 2^(j − 1).",
+    "Answer a query by writing k in binary and making the jumps for its set bits; 30 levels cover k ≤ 10⁹."
+  ],
+  "notes": []
+}
