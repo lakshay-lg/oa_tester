@@ -1,0 +1,38 @@
+{
+  "id": "cses-visible-buildings-queries",
+  "title": "Visible Buildings Queries",
+  "number": 120,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "binary-lifting",
+    "monotonic-stack"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3304
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "Starting from building a, the visible buildings are a, then the first building taller than a, then the first one taller than that, and so on: a chain of \"next taller\" jumps.",
+    "Compute next[i], the first building after i that is strictly taller, for all i with a monotonic stack (right to left).",
+    "The answer is 1 plus the number of jumps from a that stay within b. Count them with binary lifting: up[j][i] is where 2ʲ jumps from i lead."
+  ],
+  "notes": []
+}

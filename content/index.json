@@ -1,5 +1,5 @@
 {
- "version": "78012b467f51",
+ "version": "f34a091f61b3",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -3067,6 +3067,155 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-visible-buildings-queries",
+   "number": 120,
+   "title": "Visible Buildings Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "binary-lifting",
+    "monotonic-stack"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3304,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-range-interval-queries",
+   "number": 121,
+   "title": "Range Interval Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "fenwick-tree",
+    "offline-queries",
+    "sweep-line"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3163,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-subarray-sum-queries",
+   "number": 122,
+   "title": "Subarray Sum Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1190,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-subarray-sum-queries-ii",
+   "number": 123,
+   "title": "Subarray Sum Queries II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3226,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-distinct-values-queries",
+   "number": 124,
+   "title": "Distinct Values Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "fenwick-tree",
+    "offline-queries"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1734,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-distinct-values-queries-ii",
+   "number": 125,
+   "title": "Distinct Values Queries II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "segment-tree",
+    "sets"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Range Queries",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3356,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -3857,7 +4006,7 @@
      "id": "range-queries",
      "title": "Range Queries",
      "count": 25,
-     "built": 12,
+     "built": 18,
      "items": [
       {
        "title": "Static Range Sum Queries",
@@ -3934,37 +4083,37 @@
       {
        "title": "Visible Buildings Queries",
        "url": "https://cses.fi/problemset/task/3304",
-       "problem": null,
+       "problem": "cses-visible-buildings-queries",
        "cses": 3304
       },
       {
        "title": "Range Interval Queries",
        "url": "https://cses.fi/problemset/task/3163",
-       "problem": null,
+       "problem": "cses-range-interval-queries",
        "cses": 3163
       },
       {
        "title": "Subarray Sum Queries",
        "url": "https://cses.fi/problemset/task/1190",
-       "problem": null,
+       "problem": "cses-subarray-sum-queries",
        "cses": 1190
       },
       {
        "title": "Subarray Sum Queries II",
        "url": "https://cses.fi/problemset/task/3226",
-       "problem": null,
+       "problem": "cses-subarray-sum-queries-ii",
        "cses": 3226
       },
       {
        "title": "Distinct Values Queries",
        "url": "https://cses.fi/problemset/task/1734",
-       "problem": null,
+       "problem": "cses-distinct-values-queries",
        "cses": 1734
       },
       {
        "title": "Distinct Values Queries II",
        "url": "https://cses.fi/problemset/task/3356",
-       "problem": null,
+       "problem": "cses-distinct-values-queries-ii",
        "cses": 3356
       },
       {
@@ -4733,7 +4882,7 @@
     }
    ],
    "count": 231,
-   "built": 106
+   "built": 112
   }
  ],
  "companies": [
@@ -4794,6 +4943,14 @@
    "count": 10
   },
   {
+   "id": "segment-tree",
+   "count": 10
+  },
+  {
+   "id": "fenwick-tree",
+   "count": 9
+  },
+  {
    "id": "hashing",
    "count": 9
   },
@@ -4804,14 +4961,6 @@
   {
    "id": "two-pointers",
    "count": 8
-  },
-  {
-   "id": "fenwick-tree",
-   "count": 7
-  },
-  {
-   "id": "segment-tree",
-   "count": 7
   },
   {
    "id": "combinatorics",
@@ -4847,6 +4996,10 @@
   },
   {
    "id": "arrays",
+   "count": 4
+  },
+  {
+   "id": "binary-lifting",
    "count": 4
   },
   {
@@ -4886,10 +5039,6 @@
    "count": 4
   },
   {
-   "id": "binary-lifting",
-   "count": 3
-  },
-  {
    "id": "bitmask-dp",
    "count": 3
   },
@@ -4899,6 +5048,14 @@
   },
   {
    "id": "functional-graphs",
+   "count": 3
+  },
+  {
+   "id": "monotonic-stack",
+   "count": 3
+  },
+  {
+   "id": "sweep-line",
    "count": 3
   },
   {
@@ -4914,7 +5071,7 @@
    "count": 2
   },
   {
-   "id": "monotonic-stack",
+   "id": "offline-queries",
    "count": 2
   },
   {
@@ -4922,7 +5079,7 @@
    "count": 2
   },
   {
-   "id": "sweep-line",
+   "id": "sets",
    "count": 2
   },
   {
@@ -4999,10 +5156,6 @@
   },
   {
    "id": "queues",
-   "count": 1
-  },
-  {
-   "id": "sets",
    "count": 1
   },
   {

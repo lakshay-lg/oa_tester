@@ -1,0 +1,38 @@
+{
+  "id": "cses-distinct-values-queries",
+  "title": "Distinct Values Queries",
+  "number": 124,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "fenwick-tree",
+    "offline-queries"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1734
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n + q)"
+  },
+  "hints": [
+    "Counting distinct values range by range is O(n) per question.",
+    "Sort the questions by their right end b. While sweeping positions left to right, count each value only at its latest occurrence so far.",
+    "Keep a Fenwick tree with a 1 at each value's latest position: moving a value's mark from its previous position to the current one is −1 and +1. Then a question (a, b) is the sum over a … b at the moment the sweep reaches b."
+  ],
+  "notes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-distinct-values-queries-ii",
+  "title": "Distinct Values Queries II",
+  "number": 125,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "segment-tree",
+    "sets"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3356
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log(n + q))",
+    "space": "O(n + q)"
+  },
+  "hints": [
+    "Let next[i] be the next position after i holding the same value (n + 1 if none). A range a … b has a repeated value exactly when some i in a … b has next[i] ≤ b.",
+    "So a question is \"is min(next[a … b]) > b?\": a minimum segment tree over next.",
+    "Changing xₖ alters next for at most three positions: k itself, k's previous occurrence among its old value and its previous occurrence among the new value. Keep a sorted set of positions per value to find them."
+  ],
+  "notes": []
+}

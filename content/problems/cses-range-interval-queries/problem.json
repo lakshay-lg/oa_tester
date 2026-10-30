@@ -1,0 +1,39 @@
+{
+  "id": "cses-range-interval-queries",
+  "title": "Range Interval Queries",
+  "number": 121,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "fenwick-tree",
+    "offline-queries",
+    "sweep-line"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3163
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n + q)"
+  },
+  "hints": [
+    "Let f(p, v) count the positions i ≤ p with xᵢ ≤ v. A question is f(b, d) − f(b, c − 1) − f(a − 1, d) + f(a − 1, c − 1).",
+    "Answer all the f values offline: sweep p from 1 to n, adding xₚ to a Fenwick tree indexed by value, and evaluate every f whose position is p.",
+    "Values go up to 10⁹: index the tree by each value's rank in the sorted array (binary search turns c and d into ranks)."
+  ],
+  "notes": []
+}

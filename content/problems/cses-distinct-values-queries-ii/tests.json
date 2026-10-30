@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 4\n3 2 7 2 8\n2 3 5\n2 2 5\n1 2 9\n2 2 5\n",
+      "output": "YES\nNO\nYES\n"
+    },
+    {
+      "id": "single",
+      "kind": "edge",
+      "title": "One value",
+      "input": "1 2\n4\n1 1 4\n2 1 1\n",
+      "output": "YES\n"
+    },
+    {
+      "id": "move",
+      "kind": "edge",
+      "title": "A duplicate appears and disappears",
+      "input": "4 5\n1 2 3 4\n2 1 4\n1 4 2\n2 1 4\n1 2 5\n2 1 4\n",
+      "output": "YES\nNO\nYES\n"
+    },
+    {
+      "id": "chain",
+      "kind": "edge",
+      "title": "Removing the middle of three equal values",
+      "input": "5 4\n7 1 7 2 7\n2 1 2\n1 3 9\n2 1 5\n2 2 5\n",
+      "output": "YES\nNO\nYES\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "q": 12, "qMin": 1, "hi": 6, "maxLen": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["YES\nYES\nYES\nYES\nYES\nYES\n", "YES\n", "YES\nYES\nYES\n", "YES\nYES\nNO\nYES\n", "YES\nYES\nYES\nNO\n", "YES\n", "YES\nYES\nYES\n", "YES\nYES\nYES\nYES\nNO\nYES\nYES\n"]
+    },
+    {
+      "id": "random-updates",
+      "kind": "random",
+      "title": "Mostly updates",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "q": 20, "hi": 5, "upd": 0.8, "maxLen": 3 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["YES\nYES\n", "YES\nYES\nYES\n", "NO\nYES\nYES\nYES\nYES\nNO\n", "YES\nYES\nYES\nNO\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000, a permutation",
+      "generator": "permutation",
+      "params": { "n": 1000, "upd": 0.1 },
+      "seeds": [1, 2],
+      "expectedHash": ["b76f0ac47f7f671c1b945f32dfe6b8a37ab57414b2168f53b32928f1517c3b0b", "d5174e9b8ee1b7b0bfc23b2986611331a2c25b1928ea66099664c0df384138d9"],
+      "expectedPreview": ["YES YES YES YES YES YES YES YES YES YES YES YES NO YES NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO …", "YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES NO NO YES YES NO YES NO YES NO NO NO YES NO …"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, values up to 10⁹",
+      "generator": "random",
+      "params": { "n": 200000, "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["779f812fc6da9f524f122887db5509588f9a4011ff2fd3f7d8a8c7e1085e6201"],
+      "expectedPreview": ["NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO N…"]
+    },
+    {
+      "id": "stress-permutation",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, a permutation with few updates",
+      "generator": "permutation",
+      "params": { "n": 200000, "upd": 0.02 },
+      "seeds": [1],
+      "brute": false,
+      "note": "long YES ranges",
+      "expectedHash": ["bae27337e77926715ca3013309ae29c15f2b4c77d409269233c484398e3d2ffb"],
+      "expectedPreview": ["YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES …"]
+    },
+    {
+      "id": "stress-short",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, values up to 50, short ranges",
+      "generator": "random",
+      "params": { "n": 200000, "hi": 50, "maxLen": 12 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["0eca3c407696d0ce272d21ba2fc791447494c6f53514b656377c67de79cc81ef"],
+      "expectedPreview": ["NO NO YES NO YES NO NO NO YES YES YES NO NO YES YES YES YES NO YES NO YES YES YES NO YES NO YES YES YES NO YES YES NO YES YES YES YES NO YES YES NO NO YES YES Y…"]
+    }
+  ],
+  "scaling": {
+    "generator": "permutation",
+    "params": { "upd": 0.1 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["2aca77c5e923628f9e66f64596630c869e98dd085731ce4472edf90d7baeb9c8", "89873557f860bab6b3a5a55eb4b57788eebb9d01b5d307c1092c25cfdfc19a8d", "a8e5e853aecbaaa68a7d3b3e2e1f20bec820f01563e92c4cbbb0870613595caa", "de5aee9850e0a7480207b13e264fdc477c7596851805626dba09b7248f9d65a2"],
+    "expectedPreview": ["YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES YES NO YES YES YES NO NO YES NO YES YES NO YES NO YES YES YES NO NO NO YES NO YES YES YES YES YES YE…", "YES YES YES YES YES YES YES YES YES YES YES YES YES YES NO NO YES YES NO NO NO NO NO NO YES NO NO YES YES NO NO YES NO NO NO YES NO YES YES YES NO YES NO YES YE…", "YES YES YES YES YES YES NO YES NO NO NO YES YES NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO N…", "YES YES YES YES YES YES NO YES NO NO NO YES YES NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO N…"]
+  }
+}

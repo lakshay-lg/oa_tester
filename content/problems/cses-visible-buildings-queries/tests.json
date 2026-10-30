@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n4 1 2 2 3\n1 5\n2 5\n3 4\n",
+      "output": "1\n3\n1\n"
+    },
+    {
+      "id": "single",
+      "kind": "edge",
+      "title": "One building",
+      "input": "1 1\n5\n1 1\n",
+      "output": "1\n"
+    },
+    {
+      "id": "equal",
+      "kind": "edge",
+      "title": "Equal heights hide each other",
+      "input": "3 2\n2 2 2\n1 3\n2 3\n",
+      "output": "1\n1\n"
+    },
+    {
+      "id": "increasing",
+      "kind": "edge",
+      "title": "Every building visible",
+      "input": "4 2\n1 2 3 4\n1 4\n2 3\n",
+      "output": "4\n2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, few heights",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "q": 10, "qMin": 1, "hi": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1\n", "4\n2\n4\n2\n1\n", "2\n2\n1\n2\n", "1\n1\n1\n", "1\n1\n1\n1\n1\n", "2\n2\n", "1\n1\n1\n1\n1\n1\n1\n1\n1\n", "2\n1\n2\n1\n1\n2\n2\n"]
+    },
+    {
+      "id": "random-small-wide",
+      "kind": "random",
+      "title": "Random small, many heights",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "q": 10, "hi": 100 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["2\n2\n2\n1\n1\n1\n1\n2\n1\n2\n", "2\n2\n1\n2\n2\n1\n1\n1\n2\n1\n", "1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n", "1\n1\n2\n2\n3\n1\n2\n3\n4\n4\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000, increasing",
+      "generator": "random",
+      "params": { "n": 1000, "shape": "increasing" },
+      "seeds": [1, 2],
+      "expectedHash": ["02f3ebad3f6033280a2649998ba5911bb36d0ec501ceee1b294db69da2ab37f9", "c48cfe985079de01c5e4fb90e3324b14845a935a9088ea418e6d5e2890de165c"],
+      "expectedPreview": ["739 8 409 387 562 69 47 38 366 167 5 682 187 143 453 214 378 543 68 314 129 223 459 404 172 511 916 284 4 75 510 219 3 617 300 13 157 715 395 533 426 649 360 34…", "374 346 797 731 212 138 228 63 9 362 131 337 313 88 27 374 57 404 367 225 32 68 179 847 331 254 157 188 163 306 19 555 103 178 29 793 190 889 106 39 480 882 426…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, q = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 100000, "q": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["c9a3d328dc4929b09c63b48225b6f88e8ee6f48210d461fe8711db4956e405d9"],
+      "expectedPreview": ["8 11 12 12 12 4 9 13 10 11 13 10 13 12 18 9 6 10 13 7 12 11 8 13 11 6 5 8 12 10 10 12 8 13 12 18 7 10 18 10 11 8 16 8 15 8 14 16 9 7 9 12 13 9 15 9 6 17 13 12 1…"]
+    },
+    {
+      "id": "stress-increasing",
+      "kind": "stress",
+      "title": "n = 10⁵, increasing heights, wide ranges",
+      "generator": "random",
+      "params": { "n": 100000, "q": 200000, "shape": "increasing", "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "note": "long visible chains",
+      "expectedHash": ["38d0b22a99995871001298103f407ca7428b99ec707f5dff8d82d2bbeea3a943"],
+      "expectedPreview": ["84583 82217 61943 61158 66125 72516 69163 66739 76336 58855 81609 64591 73357 75521 74383 68312 71896 74546 70817 72107 56475 59305 78068 84466 70073 78488 8762…"]
+    },
+    {
+      "id": "stress-decreasing",
+      "kind": "stress",
+      "title": "n = 10⁵, decreasing heights",
+      "generator": "random",
+      "params": { "n": 100000, "q": 200000, "shape": "decreasing", "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["85ffbf2b7ae41a995efdeb6adab583976c346cd752e8e86ffe93ca070fe2396b"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "shape": "increasing", "wide": 1 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1,
+    "expectedHash": ["fd8c7cccf62c5fb83528a7fa30468aa9207fc4d1f1f0c969e6c771e1883d93ec", "0091063ca302ea212f767334d55c9caae53a862a2334fcd26c0be2e1af9bef99", "40b12fb1b46ae9db794e34963c3b0147200851589861750d37249d440718acdd", "edd30e133377e2ea64a8201c058e5c881441e60c0cc95cbf141c839fb0fc211e"],
+    "expectedPreview": ["9702 10562 10454 9726 9774 6756 8886 8837 9811 8732 11407 10969 8466 7914 7992 9398 8080 9417 8141 9071 7915 11154 8701 7509 9135 8299 9363 10496 7124 8675 1167…", "17780 15870 19281 19962 15351 19298 15524 15601 17920 18777 15393 13607 21929 19766 23054 16655 20284 18973 23177 19995 14287 20674 13284 16359 18344 20907 1760…", "35993 30237 34625 35924 42879 35653 39816 38798 32474 48061 32166 31514 32661 35707 35530 30062 33061 41028 39670 39549 40053 45547 37391 38285 39066 37082 4241…", "59433 64411 68760 66036 89832 78752 62575 77100 90085 69629 64091 98826 72536 75630 68780 72980 76968 78800 91397 74366 60485 74406 72049 77169 55577 83789 6897…"]
+  }
+}
