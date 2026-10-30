@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3 7\n3 2 5\n",
+      "output": "8\n",
+      "explanation": "In 8 seconds the machines make 2 + 4 + 1 = 7 products; in 7 seconds only 2 + 3 + 1 = 6."
+    },
+    {
+      "id": "one",
+      "kind": "edge",
+      "title": "One machine, one product",
+      "input": "1 1\n5\n",
+      "output": "5\n"
+    },
+    {
+      "id": "round-up",
+      "kind": "edge",
+      "title": "Products do not split evenly",
+      "input": "3 10\n1 1 1\n",
+      "output": "4\n"
+    },
+    {
+      "id": "huge",
+      "kind": "edge",
+      "title": "Answer 10¹⁸",
+      "input": "1 1000000000\n1000000000\n",
+      "output": "1000000000000000000\n",
+      "note": "needs 64-bit integers",
+      "brute": false
+    },
+    {
+      "id": "slow-useless",
+      "kind": "edge",
+      "title": "A machine too slow to help",
+      "input": "2 5\n1 1000000000\n",
+      "output": "5\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 6, "nMin": 1, "tMax": 30, "kMax": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["32\n", "12\n", "3\n", "6\n", "30\n", "15\n", "12\n", "15\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 100, t up to 5000",
+      "generator": "random",
+      "params": { "n": 100, "tMax": 5000, "kMax": 1000 },
+      "seeds": [1, 2],
+      "expected": ["2284\n", "3150\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, t = 10⁹",
+      "generator": "random",
+      "params": { "n": 200000, "t": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["330492112680\n"]
+    },
+    {
+      "id": "stress-slow",
+      "kind": "stress",
+      "title": "n = 2·10⁵, every machine 10⁹ s",
+      "generator": "same",
+      "params": { "n": 200000, "t": 1000000000, "k": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer 5·10¹²",
+      "expected": ["5000000000000\n"]
+    },
+    {
+      "id": "stress-overflow",
+      "kind": "stress",
+      "title": "One slow machine, 2·10⁵ − 1 fast ones",
+      "generator": "oneSlow",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "with an upper bound like 10¹⁸, sums overflow unless capped at t",
+      "expected": ["5001\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "t": 1000000000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["3723818421807\n", "1338013611330\n", "728345706970\n", "320229414286\n"]
+  }
+}

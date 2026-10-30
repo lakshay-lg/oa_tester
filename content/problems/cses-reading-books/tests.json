@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3\n2 8 3\n",
+      "output": "16\n",
+      "explanation": "The long book is read twice, one friend after the other, which already takes 16; the short books fit around it."
+    },
+    { "id": "one", "kind": "edge", "title": "One book", "input": "1\n5\n", "output": "10\n" },
+    { "id": "tie", "kind": "edge", "title": "Both bounds equal", "input": "2\n4 4\n", "output": "8\n" },
+    {
+      "id": "sum-wins",
+      "kind": "edge",
+      "title": "The sum dominates",
+      "input": "3\n5 6 5\n",
+      "output": "16\n",
+      "note": "the order of reading matters, but the sum is reachable"
+    },
+    {
+      "id": "max",
+      "kind": "edge",
+      "title": "Sum over 32 bits",
+      "input": "3\n1000000000 1000000000 1000000000\n",
+      "output": "3000000000\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 4, "nMin": 1, "hi": 6 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["13\n", "8\n", "12\n", "22\n", "8\n", "4\n", "6\n", "12\n"]
+    },
+    {
+      "id": "random-five",
+      "kind": "random",
+      "title": "Five books",
+      "generator": "random",
+      "params": { "n": 5, "nMin": 5, "hi": 20 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["58\n", "58\n", "42\n", "64\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["100116921920722\n"]
+    },
+    {
+      "id": "stress-max",
+      "kind": "stress",
+      "title": "n = 2·10⁵, every book 10⁹",
+      "generator": "random",
+      "params": { "n": 200000, "lo": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer 2·10¹⁴",
+      "expected": ["200000000000000\n"]
+    },
+    {
+      "id": "stress-one-long",
+      "kind": "stress",
+      "title": "n = 2·10⁵, one very long book",
+      "generator": "oneLong",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["2000000000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["12443275275879\n", "24885926870962\n", "49900762636033\n", "99868814820714\n"]
+  }
+}

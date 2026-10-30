@@ -1,0 +1,38 @@
+{
+  "id": "cses-subarray-sums-ii",
+  "title": "Subarray Sums II",
+  "number": 43,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "prefix-sums",
+    "hashing"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1661
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "With negative values the window from Subarray Sums I breaks: making a subarray longer can lower its sum.",
+    "With prefix sums P (P₀ = 0), the subarray ending at i and starting after j has sum Pᵢ − Pⱼ. For each i, how many earlier j have Pⱼ = Pᵢ − x?",
+    "Count the prefix sums seen so far in a map. Prefix sums reach 2·10¹⁴ in absolute value and the answer about 2·10¹⁰: 64-bit everywhere."
+  ],
+  "notes": []
+}

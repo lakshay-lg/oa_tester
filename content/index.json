@@ -1,5 +1,5 @@
 {
- "version": "d8fc7ba2b783",
+ "version": "2a1b85e81ea2",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -897,7 +897,7 @@
    "topics": [
     "greedy",
     "sorting",
-    "heaps"
+    "heap"
    ],
    "companies": [],
    "source": "CSES Problem Set · Sorting and Searching",
@@ -910,6 +910,335 @@
     "checker.js"
    ],
    "cses": 1164,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-factory-machines",
+   "number": 36,
+   "title": "Factory Machines",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "binary-search",
+    "math"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1620,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-tasks-and-deadlines",
+   "number": 37,
+   "title": "Tasks and Deadlines",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "greedy",
+    "sorting"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1630,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-reading-books",
+   "number": 38,
+   "title": "Reading Books",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "greedy",
+    "math"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1631,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-sum-of-three-values",
+   "number": 39,
+   "title": "Sum of Three Values",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "two-pointers",
+    "sorting"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1641,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-sum-of-four-values",
+   "number": 40,
+   "title": "Sum of Four Values",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "hashing",
+    "meet-in-the-middle"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1642,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-nearest-smaller-values",
+   "number": 41,
+   "title": "Nearest Smaller Values",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "monotonic-stack"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1645,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-subarray-sums-i",
+   "number": 42,
+   "title": "Subarray Sums I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "two-pointers",
+    "sliding-window"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1660,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-subarray-sums-ii",
+   "number": 43,
+   "title": "Subarray Sums II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "prefix-sums",
+    "hashing"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1661,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-subarray-divisibility",
+   "number": 44,
+   "title": "Subarray Divisibility",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "prefix-sums",
+    "math"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1662,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-distinct-values-subarrays-ii",
+   "number": 45,
+   "title": "Distinct Values Subarrays II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "sliding-window",
+    "two-pointers",
+    "coordinate-compression"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2428,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-array-division",
+   "number": 46,
+   "title": "Array Division",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "binary-search",
+    "greedy"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1085,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-movie-festival-ii",
+   "number": 47,
+   "title": "Movie Festival II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "greedy",
+    "ordered-set",
+    "intervals"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1632,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-maximum-subarray-sum-ii",
+   "number": 48,
+   "title": "Maximum Subarray Sum II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "prefix-sums",
+    "sliding-window",
+    "monotonic-queue"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Sorting and Searching",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1644,
    "sheets": [
     "cses"
    ]
@@ -1115,7 +1444,7 @@
      "id": "sorting-and-searching",
      "title": "Sorting and Searching",
      "count": 35,
-     "built": 22,
+     "built": 35,
      "items": [
       {
        "title": "Distinct Numbers",
@@ -1252,79 +1581,79 @@
       {
        "title": "Factory Machines",
        "url": "https://cses.fi/problemset/task/1620",
-       "problem": null,
+       "problem": "cses-factory-machines",
        "cses": 1620
       },
       {
        "title": "Tasks and Deadlines",
        "url": "https://cses.fi/problemset/task/1630",
-       "problem": null,
+       "problem": "cses-tasks-and-deadlines",
        "cses": 1630
       },
       {
        "title": "Reading Books",
        "url": "https://cses.fi/problemset/task/1631",
-       "problem": null,
+       "problem": "cses-reading-books",
        "cses": 1631
       },
       {
        "title": "Sum of Three Values",
        "url": "https://cses.fi/problemset/task/1641",
-       "problem": null,
+       "problem": "cses-sum-of-three-values",
        "cses": 1641
       },
       {
        "title": "Sum of Four Values",
        "url": "https://cses.fi/problemset/task/1642",
-       "problem": null,
+       "problem": "cses-sum-of-four-values",
        "cses": 1642
       },
       {
        "title": "Nearest Smaller Values",
        "url": "https://cses.fi/problemset/task/1645",
-       "problem": null,
+       "problem": "cses-nearest-smaller-values",
        "cses": 1645
       },
       {
        "title": "Subarray Sums I",
        "url": "https://cses.fi/problemset/task/1660",
-       "problem": null,
+       "problem": "cses-subarray-sums-i",
        "cses": 1660
       },
       {
        "title": "Subarray Sums II",
        "url": "https://cses.fi/problemset/task/1661",
-       "problem": null,
+       "problem": "cses-subarray-sums-ii",
        "cses": 1661
       },
       {
        "title": "Subarray Divisibility",
        "url": "https://cses.fi/problemset/task/1662",
-       "problem": null,
+       "problem": "cses-subarray-divisibility",
        "cses": 1662
       },
       {
        "title": "Distinct Values Subarrays II",
        "url": "https://cses.fi/problemset/task/2428",
-       "problem": null,
+       "problem": "cses-distinct-values-subarrays-ii",
        "cses": 2428
       },
       {
        "title": "Array Division",
        "url": "https://cses.fi/problemset/task/1085",
-       "problem": null,
+       "problem": "cses-array-division",
        "cses": 1085
       },
       {
        "title": "Movie Festival II",
        "url": "https://cses.fi/problemset/task/1632",
-       "problem": null,
+       "problem": "cses-movie-festival-ii",
        "cses": 1632
       },
       {
        "title": "Maximum Subarray Sum II",
        "url": "https://cses.fi/problemset/task/1644",
-       "problem": null,
+       "problem": "cses-maximum-subarray-sum-ii",
        "cses": 1644
       }
      ]
@@ -2579,7 +2908,7 @@
     }
    ],
    "count": 231,
-   "built": 22
+   "built": 35
   }
  ],
  "companies": [
@@ -2617,22 +2946,38 @@
  "topics": [
   {
    "id": "sorting",
-   "count": 16
+   "count": 18
   },
   {
    "id": "greedy",
-   "count": 13
+   "count": 17
   },
   {
    "id": "hashing",
-   "count": 7
-  },
-  {
-   "id": "binary-search",
-   "count": 5
+   "count": 9
   },
   {
    "id": "two-pointers",
+   "count": 8
+  },
+  {
+   "id": "binary-search",
+   "count": 7
+  },
+  {
+   "id": "math",
+   "count": 7
+  },
+  {
+   "id": "prefix-sums",
+   "count": 7
+  },
+  {
+   "id": "sliding-window",
+   "count": 6
+  },
+  {
+   "id": "intervals",
    "count": 5
   },
   {
@@ -2640,15 +2985,7 @@
    "count": 4
   },
   {
-   "id": "intervals",
-   "count": 4
-  },
-  {
-   "id": "math",
-   "count": 4
-  },
-  {
-   "id": "prefix-sums",
+   "id": "ordered-set",
    "count": 4
   },
   {
@@ -2660,15 +2997,15 @@
    "count": 3
   },
   {
-   "id": "ordered-set",
-   "count": 3
-  },
-  {
-   "id": "sliding-window",
-   "count": 3
+   "id": "coordinate-compression",
+   "count": 2
   },
   {
    "id": "fenwick-tree",
+   "count": 2
+  },
+  {
+   "id": "heap",
    "count": 2
   },
   {
@@ -2700,10 +3037,6 @@
    "count": 1
   },
   {
-   "id": "coordinate-compression",
-   "count": 1
-  },
-  {
    "id": "graphs",
    "count": 1
   },
@@ -2712,11 +3045,15 @@
    "count": 1
   },
   {
-   "id": "heap",
+   "id": "meet-in-the-middle",
    "count": 1
   },
   {
-   "id": "heaps",
+   "id": "monotonic-queue",
+   "count": 1
+  },
+  {
+   "id": "monotonic-stack",
    "count": 1
   },
   {

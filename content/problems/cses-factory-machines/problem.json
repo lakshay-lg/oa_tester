@@ -1,0 +1,38 @@
+{
+  "id": "cses-factory-machines",
+  "title": "Factory Machines",
+  "number": 36,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "binary-search",
+    "math"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1620
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log C)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "If t products can be made within T seconds, they can also be made within T + 1. So the answer can be binary searched.",
+    "Within T seconds machine i makes ⌊T / kᵢ⌋ products, independently of the others. T is enough when these add up to at least t.",
+    "The answer is at most min(k)·t ≤ 10¹⁸. While adding up, stop as soon as the total reaches t: the full sum can overflow 64 bits."
+  ],
+  "notes": []
+}

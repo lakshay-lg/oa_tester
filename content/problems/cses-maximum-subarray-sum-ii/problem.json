@@ -1,0 +1,39 @@
+{
+  "id": "cses-maximum-subarray-sum-ii",
+  "title": "Maximum Subarray Sum II",
+  "number": 48,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "prefix-sums",
+    "sliding-window",
+    "monotonic-queue"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1644
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "With prefix sums P, the subarray ending at i with length L has sum Pᵢ − Pᵢ₋L.",
+    "For a fixed end i, the best start uses the smallest Pⱼ with j in [i − b, i − a]. As i grows, that range slides right by one.",
+    "A sliding-window minimum: keep a deque of indices with increasing P. Push i − a when it becomes allowed, drop indices below i − b from the front; the front is the minimum."
+  ],
+  "notes": []
+}

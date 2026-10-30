@@ -1,0 +1,38 @@
+{
+  "id": "cses-reading-books",
+  "title": "Reading Books",
+  "number": 38,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "greedy",
+    "math"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1631
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "hints": [
+    "Two lower bounds: each friend reads every book, so it takes at least S = Σ tᵢ; and the longest book is read twice, never at the same time, so at least 2·max tᵢ.",
+    "Try to show that the larger of the two bounds can always be reached. Look at the longest book L separately from the rest.",
+    "Friend A reads L first and then the other books; friend B reads the other books in the same order and then L. Check that this never clashes."
+  ],
+  "notes": []
+}

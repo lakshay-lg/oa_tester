@@ -1,0 +1,39 @@
+{
+  "id": "cses-distinct-values-subarrays-ii",
+  "title": "Distinct Values Subarrays II",
+  "number": 45,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "sliding-window",
+    "two-pointers",
+    "coordinate-compression"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2428
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "If a subarray has at most k distinct values, so does every subarray inside it.",
+    "So for each right end i the valid left ends form a range [left, i], and left never moves back as i grows.",
+    "Slide a window with a count per value and the number of distinct values in it. While there are more than k, drop elements from the left. Add i − left + 1 at each step."
+  ],
+  "notes": []
+}

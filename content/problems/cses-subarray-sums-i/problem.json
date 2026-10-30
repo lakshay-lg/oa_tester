@@ -1,0 +1,38 @@
+{
+  "id": "cses-subarray-sums-i",
+  "title": "Subarray Sums I",
+  "number": 42,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "two-pointers",
+    "sliding-window"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1660
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "hints": [
+    "All values are positive, so making a subarray longer always makes its sum larger.",
+    "For each right end there is at most one left end with sum exactly x, and that left end never moves back as the right end grows.",
+    "Two pointers: add a[r] to the window, drop elements from the left while the sum is above x, and count when it equals x."
+  ],
+  "notes": []
+}

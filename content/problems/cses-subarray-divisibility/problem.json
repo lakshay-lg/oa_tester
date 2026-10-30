@@ -1,0 +1,38 @@
+{
+  "id": "cses-subarray-divisibility",
+  "title": "Subarray Divisibility",
+  "number": 44,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "prefix-sums",
+    "math"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1662
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "A subarray sum is Pᵢ − Pⱼ for prefix sums P. When is that divisible by n?",
+    "Exactly when Pᵢ and Pⱼ leave the same remainder modulo n. Count the prefix sums (including P₀ = 0) by remainder.",
+    "A remainder that occurs c times gives c(c − 1)/2 subarrays. In C++ the remainder of a negative number is negative: normalize it with ((s % n) + n) % n."
+  ],
+  "notes": []
+}

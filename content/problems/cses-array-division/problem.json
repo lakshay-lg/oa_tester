@@ -1,0 +1,38 @@
+{
+  "id": "cses-array-division",
+  "title": "Array Division",
+  "number": 46,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "binary-search",
+    "greedy"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1085
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log S)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Turn it around: for a limit S, what is the fewest number of parts with every part sum at most S?",
+    "Greedy: keep adding elements to the current part while it stays ≤ S, otherwise start a new part. S works when the greedy needs at most k parts, because parts can always be split further (k ≤ n).",
+    "A larger limit never needs more parts, so binary search S between max xᵢ and Σ xᵢ (up to 2·10¹⁴)."
+  ],
+  "notes": []
+}

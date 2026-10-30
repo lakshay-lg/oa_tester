@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 7\n2 -1 3 5 -2\n",
+      "output": "2\n",
+      "explanation": "[2, −1, 3, 5, −2] and [−1, 3, 5]."
+    },
+    {
+      "id": "one",
+      "kind": "edge",
+      "title": "One negative value",
+      "input": "1 -5\n-5\n",
+      "output": "1\n"
+    },
+    {
+      "id": "zeros",
+      "kind": "edge",
+      "title": "All zeros, x = 0",
+      "input": "4 0\n0 0 0 0\n",
+      "output": "10\n"
+    },
+    {
+      "id": "negative-x",
+      "kind": "edge",
+      "title": "Negative target",
+      "input": "3 -3\n-1 -2 3\n",
+      "output": "1\n"
+    },
+    {
+      "id": "cancel",
+      "kind": "edge",
+      "title": "Values that cancel out",
+      "input": "5 0\n1 -1 1 -1 1\n",
+      "output": "6\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "lo": -3, "hi": 3, "xLo": -4, "xHi": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3\n", "0\n", "2\n", "0\n", "0\n", "0\n", "6\n", "6\n"]
+    },
+    {
+      "id": "random-picked",
+      "kind": "random",
+      "title": "Random small, large values",
+      "generator": "picked",
+      "params": { "n": 12, "nMin": 1, "maxLen": 4 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["1\n", "1\n", "1\n", "1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 2000",
+      "generator": "random",
+      "params": { "n": 2000, "lo": -5, "hi": 5, "xLo": -10, "xHi": 10 },
+      "seeds": [1, 2],
+      "expected": ["11999\n", "11995\n"]
+    },
+    {
+      "id": "stress-zeros",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all zeros",
+      "generator": "random",
+      "params": { "n": 200000, "lo": 0, "hi": 0, "x": 0 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer n(n + 1)/2",
+      "expected": ["20000100000\n"]
+    },
+    {
+      "id": "stress-big",
+      "kind": "stress",
+      "title": "n = 2·10⁵, every value 10⁹",
+      "generator": "random",
+      "params": { "n": 200000, "lo": 1000000000, "hi": 1000000000, "x": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "prefix sums up to 2·10¹⁴",
+      "expected": ["200000\n"]
+    },
+    {
+      "id": "stress-small",
+      "kind": "stress",
+      "title": "n = 2·10⁵, values in [−1, 1]",
+      "generator": "random",
+      "params": { "n": 200000, "lo": -1, "hi": 1, "x": 0 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["46041032\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, large values",
+      "generator": "picked",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "picked",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["1\n", "1\n", "1\n", "1\n"]
+  }
+}

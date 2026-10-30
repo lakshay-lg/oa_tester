@@ -1,0 +1,39 @@
+{
+  "id": "cses-movie-festival-ii",
+  "title": "Movie Festival II",
+  "number": 47,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "greedy",
+    "ordered-set",
+    "intervals"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1632
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "With k = 1 this is Movie Festival: go through the movies by end time. Keep that order here.",
+    "A movie can be taken if some member is free by its start. If several are, which one should watch it?",
+    "The one who became free latest (largest free time ≤ start): the members free earlier stay available for movies that start earlier. A multiset of free times with upper_bound finds them in O(log k)."
+  ],
+  "notes": []
+}

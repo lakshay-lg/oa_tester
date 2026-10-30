@@ -1,0 +1,86 @@
+{
+  "cases": [
+    { "id": "ex1", "kind": "example", "title": "Sample", "input": "5 2\n1 2 3 1 1\n", "output": "10\n" },
+    { "id": "one", "kind": "edge", "title": "One value", "input": "1 1\n5\n", "output": "1\n" },
+    {
+      "id": "k-one",
+      "kind": "edge",
+      "title": "k = 1: runs of equal values",
+      "input": "6 1\n1 1 2 2 2 3\n",
+      "output": "10\n"
+    },
+    {
+      "id": "k-n",
+      "kind": "edge",
+      "title": "k = n: every subarray",
+      "input": "4 4\n1 2 3 4\n",
+      "output": "10\n"
+    },
+    {
+      "id": "distinct-k-one",
+      "kind": "edge",
+      "title": "All different, k = 1",
+      "input": "4 1\n4 3 2 1\n",
+      "output": "4\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "hi": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["38\n", "1\n", "3\n", "21\n", "2\n", "3\n", "36\n", "15\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 2000",
+      "generator": "random",
+      "params": { "n": 2000, "hi": 50, "kMax": 30 },
+      "seeds": [1, 2],
+      "expected": ["19790\n", "8421\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, random k",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["3656650085\n"]
+    },
+    {
+      "id": "stress-few",
+      "kind": "stress",
+      "title": "n = 2·10⁵, 100 values, k = 50",
+      "generator": "random",
+      "params": { "n": 200000, "hi": 100, "k": 50 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["13984636\n"]
+    },
+    {
+      "id": "stress-k-max",
+      "kind": "stress",
+      "title": "n = 2·10⁵, k = n",
+      "generator": "random",
+      "params": { "n": 200000, "k": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer n(n + 1)/2",
+      "expected": ["20000100000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "hi": 1000, "k": 100 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["2629769\n", "5266279\n", "10532567\n", "21072226\n"]
+  }
+}

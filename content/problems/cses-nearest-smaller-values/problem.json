@@ -1,0 +1,37 @@
+{
+  "id": "cses-nearest-smaller-values",
+  "title": "Nearest Smaller Values",
+  "number": 41,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "monotonic-stack"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1645
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Suppose j < i and xⱼ ≥ xᵢ. Can j be the answer for any position after i?",
+    "No: i is closer and at least as small. Discard such positions, and the remaining candidates have increasing values from left to right.",
+    "Keep the candidates on a stack. For each new value, pop while the top is ≥ it; the top is then the answer. Push the new position."
+  ],
+  "notes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-sum-of-four-values",
+  "title": "Sum of Four Values",
+  "number": 40,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "hashing",
+    "meet-in-the-middle"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Sorting and Searching",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1642
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)"
+  },
+  "hints": [
+    "n ≤ 1000: there are only about 5·10⁵ pairs, but 1.7·10⁸ triples.",
+    "Split the four positions into two pairs. A pair with sum s needs another pair with sum x − s that uses different positions.",
+    "Scan j from left to right as the third position. For each k > j, look up x − aⱼ − aₖ among the sums of pairs (p, q) with q < j; then add the pairs (i, j), i < j. The four positions are then always different."
+  ],
+  "notes": []
+}

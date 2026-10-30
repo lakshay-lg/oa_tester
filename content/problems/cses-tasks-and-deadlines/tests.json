@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3\n6 10\n8 15\n5 12\n",
+      "output": "2\n",
+      "explanation": "Order 3, 1, 2 finishes at 5, 11 and 19: (12 − 5) + (10 − 11) + (15 − 19) = 2."
+    },
+    { "id": "one", "kind": "edge", "title": "One task", "input": "1\n3 10\n", "output": "7\n" },
+    {
+      "id": "late",
+      "kind": "edge",
+      "title": "Negative reward",
+      "input": "1\n1000000 1\n",
+      "output": "-999999\n"
+    },
+    {
+      "id": "deadline-trap",
+      "kind": "edge",
+      "title": "Earliest deadline first is wrong",
+      "input": "2\n10 1\n1 100\n",
+      "output": "89\n",
+      "note": "by deadline: 80"
+    },
+    {
+      "id": "same-length",
+      "kind": "edge",
+      "title": "Equal durations",
+      "input": "3\n4 5\n4 9\n4 1\n",
+      "output": "-9\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "aMax": 10, "dMax": 30 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["46\n", "22\n", "7\n", "-6\n", "12\n", "17\n", "-42\n", "53\n"]
+    },
+    {
+      "id": "random-wide",
+      "kind": "random",
+      "title": "Random small, any values",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 5 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["-9208292\n", "-7532906\n", "-13376971\n", "-3553137\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["-6674252707656462\n"]
+    },
+    {
+      "id": "stress-worst",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all long and late",
+      "generator": "worst",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer about −2·10¹⁶",
+      "expected": ["-20000099999800000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["-103454550114742\n", "-414840028424193\n", "-1665157207819589\n", "-6662740366384141\n"]
+  }
+}

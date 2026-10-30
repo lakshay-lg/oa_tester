@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n2 4 7 3 5\n",
+      "output": "8\n",
+      "explanation": "Split as [2, 4], [7], [3, 5]: sums 6, 7 and 8."
+    },
+    { "id": "one", "kind": "edge", "title": "One element", "input": "1 1\n7\n", "output": "7\n" },
+    {
+      "id": "k-one",
+      "kind": "edge",
+      "title": "k = 1: the whole array",
+      "input": "3 1\n1 2 3\n",
+      "output": "6\n"
+    },
+    {
+      "id": "k-n",
+      "kind": "edge",
+      "title": "k = n: every element alone",
+      "input": "4 4\n5 1 9 2\n",
+      "output": "9\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Sum over 32 bits",
+      "input": "2 1\n1000000000 1000000000\n",
+      "output": "2000000000\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 9, "nMin": 1, "hi": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["6\n", "19\n", "7\n", "3\n", "13\n", "9\n", "6\n", "11\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 60",
+      "generator": "random",
+      "params": { "n": 60, "hi": 1000 },
+      "seeds": [1, 2],
+      "expected": ["1945\n", "997\n"]
+    },
+    {
+      "id": "stress-k-one",
+      "kind": "stress",
+      "title": "n = 2·10⁵, k = 1, every value 10⁹",
+      "generator": "random",
+      "params": { "n": 200000, "k": 1, "lo": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer 2·10¹⁴",
+      "expected": ["200000000000000\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, random k",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1246581963\n"]
+    },
+    {
+      "id": "stress-k-n",
+      "kind": "stress",
+      "title": "n = 2·10⁵, k = n",
+      "generator": "random",
+      "params": { "n": 200000, "k": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["999996259\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "k": 100 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["125424594753\n", "250060010987\n", "499273107022\n", "999276004387\n"]
+  }
+}

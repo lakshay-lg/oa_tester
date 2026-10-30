@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 7\n2 4 1 2 7\n",
+      "output": "3\n",
+      "explanation": "[2, 4, 1], [4, 1, 2] and [7]."
+    },
+    {
+      "id": "one-yes",
+      "kind": "edge",
+      "title": "One value, equal to x",
+      "input": "1 5\n5\n",
+      "output": "1\n"
+    },
+    {
+      "id": "one-no",
+      "kind": "edge",
+      "title": "One value, not x",
+      "input": "1 5\n4\n",
+      "output": "0\n"
+    },
+    { "id": "ones", "kind": "edge", "title": "All ones", "input": "5 2\n1 1 1 1 1\n", "output": "4\n" },
+    {
+      "id": "too-big",
+      "kind": "edge",
+      "title": "x above the total",
+      "input": "3 100\n10 20 30\n",
+      "output": "0\n"
+    },
+    {
+      "id": "max",
+      "kind": "edge",
+      "title": "Largest values",
+      "input": "2 1000000000\n1000000000 1000000000\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "picked",
+      "params": { "n": 12, "nMin": 1, "hi": 5, "maxLen": 6 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["2\n", "1\n", "2\n", "3\n", "2\n", "2\n", "1\n", "2\n"]
+    },
+    {
+      "id": "random-any",
+      "kind": "random",
+      "title": "Random small, random x",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "hi": 5, "xMax": 20 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["4\n", "0\n", "2\n", "2\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 2000",
+      "generator": "picked",
+      "params": { "n": 2000, "hi": 1000, "maxLen": 30 },
+      "seeds": [1, 2],
+      "expected": ["5\n", "5\n"]
+    },
+    {
+      "id": "stress-ones",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all ones",
+      "generator": "ones",
+      "params": { "n": 200000, "x": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer n − 999",
+      "expected": ["199001\n"]
+    },
+    {
+      "id": "stress-picked",
+      "kind": "stress",
+      "title": "n = 2·10⁵, small values",
+      "generator": "picked",
+      "params": { "n": 200000, "hi": 10000, "maxLen": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["41\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, large values",
+      "generator": "picked",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "picked",
+    "params": { "hi": 10000, "maxLen": 1000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["2\n", "7\n", "18\n", "33\n"]
+  }
+}
