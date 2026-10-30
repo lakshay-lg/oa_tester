@@ -1,0 +1,38 @@
+{
+  "id": "cses-array-description",
+  "title": "Array Description",
+  "number": 56,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "combinatorics"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1746
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(m)"
+  },
+  "hints": [
+    "Go from left to right. What do you need to know about a valid prefix to extend it? Only its last value.",
+    "ways[i][v]: valid fillings of the first i positions that end with v. Then ways[i][v] = ways[i − 1][v − 1] + ways[i − 1][v] + ways[i − 1][v + 1].",
+    "If position i is known, keep only v = xᵢ and set the other values to 0. Two rows of m + 2 counts are enough."
+  ],
+  "notes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-dice-combinations",
+  "title": "Dice Combinations",
+  "number": 49,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "combinatorics"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1633
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Look at the last throw. If it shows d, the throws before it add up to n − d.",
+    "So ways(n) = ways(n − 1) + … + ways(n − 6), with ways(0) = 1 (no throws at all) and ways of a negative total = 0.",
+    "Fill the table from 1 up to n, reducing modulo 10⁹ + 7 after every addition."
+  ],
+  "notes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-removing-digits",
+  "title": "Removing Digits",
+  "number": 53,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "greedy"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1637
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Let steps[v] be the answer for the number v. From v you can move to v − d for any nonzero digit d of v.",
+    "steps[v] = 1 + min(steps[v − d]) over the nonzero digits d of v, with steps[0] = 0. Every move goes down, so fill v = 1 … n in increasing order.",
+    "Always subtracting the largest digit gives the same answers for every n up to 10⁶, but the table needs no proof."
+  ],
+  "notes": []
+}

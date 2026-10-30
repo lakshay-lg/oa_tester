@@ -1,0 +1,38 @@
+{
+  "id": "cses-grid-paths-i",
+  "title": "Grid Paths I",
+  "number": 54,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "grids"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1638
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "A path enters cell (i, j) either from the cell above or from the cell to its left.",
+    "paths[i][j] = paths[i − 1][j] + paths[i][j − 1] for a free cell, and 0 for a trap. The start counts 1 only if it is free.",
+    "Fill the table row by row; one row of memory is enough."
+  ],
+  "notes": []
+}

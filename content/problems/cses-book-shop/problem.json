@@ -1,0 +1,38 @@
+{
+  "id": "cses-book-shop",
+  "title": "Book Shop",
+  "number": 55,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "knapsack"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1158
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·x)",
+    "space": "O(x)"
+  },
+  "hints": [
+    "This is the 0/1 knapsack: the price is the weight, the pages are the value, x is the capacity.",
+    "Let best[c] be the most pages with a budget of c using the books seen so far. Adding a book with price h and s pages: best[c] = max(best[c], best[c − h] + s).",
+    "Go over c from x down to h so that each book is bought at most once. n·x = 10⁸ simple steps is fine."
+  ],
+  "notes": []
+}

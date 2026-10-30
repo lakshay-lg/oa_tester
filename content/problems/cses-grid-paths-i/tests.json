@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4\n....\n.*..\n...*\n*...\n",
+      "output": "3\n"
+    },
+    { "id": "one-free", "kind": "edge", "title": "One free cell", "input": "1\n.\n", "output": "1\n" },
+    {
+      "id": "one-trap",
+      "kind": "edge",
+      "title": "One trapped cell",
+      "input": "1\n*\n",
+      "output": "0\n"
+    },
+    {
+      "id": "start-trap",
+      "kind": "edge",
+      "title": "Trap on the start",
+      "input": "2\n*.\n..\n",
+      "output": "0\n"
+    },
+    {
+      "id": "end-trap",
+      "kind": "edge",
+      "title": "Trap on the end",
+      "input": "2\n..\n.*\n",
+      "output": "0\n"
+    },
+    {
+      "id": "wall",
+      "kind": "edge",
+      "title": "A full row of traps",
+      "input": "3\n...\n***\n...\n",
+      "output": "0\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "p": 0.25, "corners": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["0\n", "0\n", "0\n", "0\n", "0\n", "15\n", "1\n", "0\n"]
+    },
+    {
+      "id": "random-sparse",
+      "kind": "random",
+      "title": "Random small, few traps",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 6, "p": 0.1 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["297\n", "334\n", "155\n", "80\n"]
+    },
+    {
+      "id": "stress-free",
+      "kind": "stress",
+      "title": "n = 1000, no traps",
+      "generator": "random",
+      "params": { "n": 1000, "p": 0 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["965601742\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 1000, 10% traps",
+      "generator": "random",
+      "params": { "n": 1000, "p": 0.1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["42152569\n"]
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = 1000, 40% traps",
+      "generator": "random",
+      "params": { "n": 1000, "p": 0.4 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["0\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "p": 0.05 },
+    "sizeParam": "n",
+    "sizes": [125, 250, 500, 1000],
+    "seed": 1,
+    "expected": ["340467859\n", "693918553\n", "791992524\n", "423952068\n"]
+  }
+}

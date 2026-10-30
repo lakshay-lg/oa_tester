@@ -1,0 +1,38 @@
+{
+  "id": "cses-minimizing-coins",
+  "title": "Minimizing Coins",
+  "number": 50,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "knapsack"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1634
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·x)",
+    "space": "O(x)"
+  },
+  "hints": [
+    "Largest coin first fails: with coins 1, 3, 4 and x = 6 it pays 4 + 1 + 1, but 3 + 3 uses fewer coins.",
+    "Let best[s] be the fewest coins that pay exactly s. The last coin is some c, so best[s] = 1 + min(best[s − c]) over the coins c ≤ s.",
+    "Fill best[0 … x] upwards with best[0] = 0, and a large value for sums that cannot be paid."
+  ],
+  "notes": []
+}

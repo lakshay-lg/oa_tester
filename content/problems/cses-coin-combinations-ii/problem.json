@@ -1,0 +1,38 @@
+{
+  "id": "cses-coin-combinations-ii",
+  "title": "Coin Combinations II",
+  "number": 52,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "knapsack"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1636
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·x)",
+    "space": "O(x)"
+  },
+  "hints": [
+    "To count each combination once, fix the order in which coins are added: all coins of the first value, then all of the second, and so on.",
+    "Process the coin values one at a time. After handling c₁ … cᵢ, let ways[s] be the number of combinations of those values with total s.",
+    "Adding the value c: for s from c up to x, ways[s] += ways[s − c]. Going upwards allows any number of coins of value c."
+  ],
+  "notes": []
+}

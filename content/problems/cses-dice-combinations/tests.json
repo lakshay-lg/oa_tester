@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3\n",
+      "output": "4\n",
+      "explanation": "1 + 1 + 1, 1 + 2, 2 + 1 and 3."
+    },
+    { "id": "one", "kind": "edge", "title": "n = 1", "input": "1\n", "output": "1\n" },
+    {
+      "id": "six",
+      "kind": "edge",
+      "title": "n = 6: every split works",
+      "input": "6\n",
+      "output": "32\n"
+    },
+    {
+      "id": "seven",
+      "kind": "edge",
+      "title": "n = 7: a single throw cannot make 7",
+      "input": "7\n",
+      "output": "63\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small n",
+      "generator": "random",
+      "params": { "n": 18, "nMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["7617\n", "32\n", "125\n", "3840\n", "125\n", "1936\n", "59448\n", "7617\n"]
+    },
+    {
+      "id": "stress-max",
+      "kind": "stress",
+      "title": "n = 10⁶",
+      "generator": "random",
+      "params": { "n": 1000000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["874273980\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n between 5·10⁵ and 10⁶",
+      "generator": "random",
+      "params": { "n": 1000000, "nMin": 500000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["197732853\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [125000, 250000, 500000, 1000000],
+    "seed": 1,
+    "expected": ["641879873\n", "59447339\n", "478310631\n", "874273980\n"]
+  }
+}

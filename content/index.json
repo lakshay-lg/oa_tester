@@ -1,5 +1,5 @@
 {
- "version": "2a1b85e81ea2",
+ "version": "c2c38b681d46",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -1242,6 +1242,206 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-dice-combinations",
+   "number": 49,
+   "title": "Dice Combinations",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "combinatorics"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1633,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-minimizing-coins",
+   "number": 50,
+   "title": "Minimizing Coins",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "knapsack"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1634,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-coin-combinations-i",
+   "number": 51,
+   "title": "Coin Combinations I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "combinatorics"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1635,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-coin-combinations-ii",
+   "number": 52,
+   "title": "Coin Combinations II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "knapsack"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1636,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-removing-digits",
+   "number": 53,
+   "title": "Removing Digits",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "greedy"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1637,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-grid-paths-i",
+   "number": 54,
+   "title": "Grid Paths I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "grids"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1638,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-book-shop",
+   "number": 55,
+   "title": "Book Shop",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "knapsack"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1158,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-array-description",
+   "number": 56,
+   "title": "Array Description",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "combinatorics"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1746,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -1662,54 +1862,54 @@
      "id": "dynamic-programming",
      "title": "Dynamic Programming",
      "count": 23,
-     "built": 0,
+     "built": 8,
      "items": [
       {
        "title": "Dice Combinations",
        "url": "https://cses.fi/problemset/task/1633",
-       "problem": null,
+       "problem": "cses-dice-combinations",
        "cses": 1633
       },
       {
        "title": "Minimizing Coins",
        "url": "https://cses.fi/problemset/task/1634",
-       "problem": null,
+       "problem": "cses-minimizing-coins",
        "cses": 1634
       },
       {
        "title": "Coin Combinations I",
        "url": "https://cses.fi/problemset/task/1635",
-       "problem": null,
+       "problem": "cses-coin-combinations-i",
        "cses": 1635
       },
       {
        "title": "Coin Combinations II",
        "url": "https://cses.fi/problemset/task/1636",
-       "problem": null,
+       "problem": "cses-coin-combinations-ii",
        "cses": 1636
       },
       {
        "title": "Removing Digits",
        "url": "https://cses.fi/problemset/task/1637",
-       "problem": null,
+       "problem": "cses-removing-digits",
        "cses": 1637
       },
       {
        "title": "Grid Paths I",
        "url": "https://cses.fi/problemset/task/1638",
-       "problem": null,
+       "problem": "cses-grid-paths-i",
        "cses": 1638
       },
       {
        "title": "Book Shop",
        "url": "https://cses.fi/problemset/task/1158",
-       "problem": null,
+       "problem": "cses-book-shop",
        "cses": 1158
       },
       {
        "title": "Array Description",
        "url": "https://cses.fi/problemset/task/1746",
-       "problem": null,
+       "problem": "cses-array-description",
        "cses": 1746
       },
       {
@@ -2908,7 +3108,7 @@
     }
    ],
    "count": 231,
-   "built": 35
+   "built": 43
   }
  ],
  "companies": [
@@ -2945,12 +3145,16 @@
  ],
  "topics": [
   {
+   "id": "greedy",
+   "count": 18
+  },
+  {
    "id": "sorting",
    "count": 18
   },
   {
-   "id": "greedy",
-   "count": 17
+   "id": "dynamic-programming",
+   "count": 12
   },
   {
    "id": "hashing",
@@ -2981,7 +3185,7 @@
    "count": 5
   },
   {
-   "id": "dynamic-programming",
+   "id": "combinatorics",
    "count": 4
   },
   {
@@ -2994,6 +3198,10 @@
   },
   {
    "id": "arrays",
+   "count": 3
+  },
+  {
+   "id": "knapsack",
    "count": 3
   },
   {
@@ -3033,11 +3241,11 @@
    "count": 1
   },
   {
-   "id": "combinatorics",
+   "id": "graphs",
    "count": 1
   },
   {
-   "id": "graphs",
+   "id": "grids",
    "count": 1
   },
   {

@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 10\n4 8 5 3\n5 12 8 1\n",
+      "output": "13\n",
+      "explanation": "Books 1 and 3 cost 4 + 5 = 9 and have 5 + 8 = 13 pages."
+    },
+    {
+      "id": "none",
+      "kind": "edge",
+      "title": "Nothing affordable",
+      "input": "2 1\n5 6\n10 20\n",
+      "output": "0\n"
+    },
+    {
+      "id": "all",
+      "kind": "edge",
+      "title": "Everything affordable",
+      "input": "3 100\n10 20 30\n1 2 3\n",
+      "output": "6\n"
+    },
+    {
+      "id": "two-beat-one",
+      "kind": "edge",
+      "title": "Two cheap books beat one big one",
+      "input": "3 10\n5 5 6\n7 7 13\n",
+      "output": "14\n"
+    },
+    {
+      "id": "once",
+      "kind": "edge",
+      "title": "Each book at most once",
+      "input": "1 10\n1\n5\n",
+      "output": "5\n",
+      "note": "an upward loop would buy it ten times"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "xMax": 50, "hMax": 20, "sMax": 50 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["134\n", "19\n", "160\n", "69\n", "135\n", "60\n", "154\n", "158\n"]
+    },
+    {
+      "id": "random-wide",
+      "kind": "random",
+      "title": "Random small, large prices",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 10, "xMax": 5000 },
+      "seeds": [1, 2],
+      "expected": ["1661\n", "3343\n"]
+    },
+    {
+      "id": "stress-max",
+      "kind": "stress",
+      "title": "n = 1000, x = 10⁵",
+      "generator": "random",
+      "params": { "n": 1000, "x": 100000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["260562\n"]
+    },
+    {
+      "id": "stress-cheap",
+      "kind": "stress",
+      "title": "n = 1000, x = 10⁵, cheap books",
+      "generator": "random",
+      "params": { "n": 1000, "x": 100000, "hMax": 100 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["498959\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "x": 100000 },
+    "sizeParam": "n",
+    "sizes": [125, 250, 500, 1000],
+    "seed": 1,
+    "expected": ["65484\n", "117756\n", "182122\n", "253666\n"]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-coin-combinations-i",
+  "title": "Coin Combinations I",
+  "number": 51,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "combinatorics"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1635
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·x)",
+    "space": "O(x)"
+  },
+  "hints": [
+    "Look at the last coin of the sequence: if it is c, the coins before it pay x − c, in any order.",
+    "ways[s] = Σ ways[s − c] over the coins c ≤ s, with ways[0] = 1.",
+    "Loop over the sums on the outside and the coins inside: that counts every order. Swapping the loops counts combinations instead, which is Coin Combinations II."
+  ],
+  "notes": []
+}

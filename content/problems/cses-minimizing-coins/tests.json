@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3 11\n1 5 7\n",
+      "output": "3\n",
+      "explanation": "5 + 5 + 1."
+    },
+    {
+      "id": "impossible",
+      "kind": "edge",
+      "title": "Cannot be paid",
+      "input": "2 3\n2 4\n",
+      "output": "-1\n"
+    },
+    {
+      "id": "greedy-trap",
+      "kind": "edge",
+      "title": "Largest coin first is wrong",
+      "input": "3 6\n1 3 4\n",
+      "output": "2\n",
+      "note": "largest first pays 4 + 1 + 1"
+    },
+    {
+      "id": "one-coin",
+      "kind": "edge",
+      "title": "One coin equal to x",
+      "input": "1 1000000\n1000000\n",
+      "output": "1\n"
+    },
+    {
+      "id": "too-big",
+      "kind": "edge",
+      "title": "A coin larger than x",
+      "input": "2 5\n7 5\n",
+      "output": "1\n"
+    },
+    {
+      "id": "only-ones",
+      "kind": "edge",
+      "title": "Only the coin 1",
+      "input": "1 1000000\n1\n",
+      "output": "1000000\n",
+      "brute": false
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 4, "nMin": 1, "xMax": 40, "cMax": 15 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3\n", "3\n", "3\n", "4\n", "3\n", "1\n", "4\n", "4\n"]
+    },
+    {
+      "id": "random-no-one",
+      "kind": "random",
+      "title": "Random small, no small coins",
+      "generator": "random",
+      "params": { "n": 3, "nMin": 1, "xMax": 200, "cMin": 5, "cMax": 60 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["-1\n", "10\n", "-1\n", "-1\n"]
+    },
+    {
+      "id": "stress-dense",
+      "kind": "stress",
+      "title": "n = 100 coins 1 … 100, x = 10⁶",
+      "generator": "random",
+      "params": { "n": 100, "x": 1000000, "cMax": 100 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["10000\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 100, x = 10⁶, coins up to 10⁴",
+      "generator": "random",
+      "params": { "n": 100, "x": 1000000, "cMax": 10000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["101\n"]
+    },
+    {
+      "id": "stress-impossible",
+      "kind": "stress",
+      "title": "n = 100 even coins, odd x",
+      "generator": "evens",
+      "params": { "n": 100, "cMax": 200 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer −1",
+      "expected": ["-1\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "n": 100, "cMax": 100 },
+    "sizeParam": "x",
+    "sizes": [125000, 250000, 500000, 1000000],
+    "seed": 1,
+    "expected": ["1250\n", "2500\n", "5000\n", "10000\n"]
+  }
+}
