@@ -20,6 +20,9 @@ GitHub Pages, and the judge runs in your browser tab.
   quizzes by topic, bookmarks, per-topic results.
 - **Companies and mock OAs.** Everything grouped by company; a collection replays one real assessment on
   its original clock with hints hidden.
+- **Sheets.** Curated problem lists, starting with ten sections of the CSES Problem Set. Every entry links
+  to its original page and can be ticked off; the ones built here run on the judge and export as a `.cpp`
+  file you can submit on CSES.
 - **Three looks.** Workbench, Editorial and Midnight console, each in light and dark (or following the
   system), from the theme button.
 
