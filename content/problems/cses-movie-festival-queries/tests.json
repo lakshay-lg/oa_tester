@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 3\n2 5\n6 10\n4 7\n9 10\n5 9\n2 10\n7 10\n",
+      "output": "0\n2\n1\n"
+    },
+    {
+      "id": "chain",
+      "kind": "edge",
+      "title": "Movies back to back",
+      "input": "3 1\n1 2\n2 3\n3 4\n1 4\n",
+      "output": "3\n"
+    },
+    {
+      "id": "late",
+      "kind": "edge",
+      "title": "Arriving after every movie starts",
+      "input": "2 2\n1 3\n2 4\n4 10\n1 4\n",
+      "output": "0\n1\n"
+    },
+    {
+      "id": "nested",
+      "kind": "edge",
+      "title": "Two short movies beat one long one",
+      "input": "3 1\n1 10\n2 3\n4 5\n1 10\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "q": 10, "qMin": 1, "T": 20, "maxLen": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["0\n2\n0\n", "0\n1\n1\n3\n3\n0\n", "0\n0\n0\n0\n2\n0\n1\n2\n0\n", "2\n1\n3\n0\n", "1\n0\n", "1\n3\n4\n2\n2\n1\n", "1\n1\n1\n1\n0\n1\n0\n0\n0\n", "0\n0\n0\n0\n0\n0\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000",
+      "generator": "random",
+      "params": { "n": 1000, "T": 5000, "maxLen": 50 },
+      "seeds": [1, 2],
+      "expectedHash": ["a730a1e39d5f26e67db3a75bfec1241c2ddf35b702665cc37c674444566c2f32", "9c561b99363eea703904ea7e74b186f68da93d6bca22c9bc1c056397e8861988"],
+      "expectedPreview": ["43 37 88 204 30 193 208 101 29 90 1 68 59 148 176 58 29 118 173 108 156 35 113 100 73 97 36 13 66 128 233 77 5 36 166 1 47 51 39 53 40 69 127 171 57 133 61 123 …", "88 9 61 107 82 54 120 25 19 0 11 79 23 11 55 160 55 6 31 149 12 41 27 68 58 99 79 35 11 15 115 22 139 8 37 25 66 157 94 163 68 69 10 140 79 63 57 95 49 230 114 …"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["19f562df28b9ef4bb9b9fc61c517bf5ff9ae8bcec65f57fd3b63172cbbdb1850"],
+      "expectedPreview": ["3734 1939 8960 7380 1457 1858 2506 5748 2222 9566 1771 5221 2852 1146 699 3014 1204 2567 5727 4561 8641 3294 1233 670 8485 1044 8261 3850 141 2288 2138 4214 185…"]
+    },
+    {
+      "id": "stress-short",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, short movies, long visits",
+      "generator": "random",
+      "params": { "n": 200000, "maxLen": 10, "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "note": "tens of thousands of movies per visit",
+      "expectedHash": ["07d2b545c179adce502610eacf79a2b0be089376e4d30c7c3a4d23820d8edf05"],
+      "expectedPreview": ["87146 61572 73415 70621 87033 93729 85147 82906 89962 84914 84206 81425 90709 92243 75897 69116 68276 95020 66031 100147 83871 72654 86240 89840 94665 90517 717…"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "maxLen": 10, "wide": 1 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["b1340c394c0b5b8d2115a163487f01eaaf2123205db4adbbb862cc48336e149d", "5cd863aa40b237ec97443152e141d357632844268c772022547545b7b7f04c2d", "98309918326819ce8581f8d9b9cbe96b23fb35c51df3c383a8940b7f516ca977", "b70ea950d580a6a0410149957b99c45f16658ab89e7094965ab972c9c2c88cd3"],
+    "expectedPreview": ["14579 16380 19938 17402 17738 19803 14233 17581 14339 19380 18537 17686 12080 17400 13864 19884 13410 17715 15983 16556 18329 21120 16578 16709 16617 16701 1650…", "28720 29839 32585 29139 33450 25752 25146 26616 28183 37685 39536 33953 27271 25515 26840 29881 35661 26305 33800 28279 30509 34611 30380 31647 27180 30960 3553…", "42679 53493 51484 48633 50620 40872 65899 47776 46253 47254 40077 46568 50001 64534 63094 52003 57297 53628 40916 40718 43257 45326 55350 58309 52108 37871 3909…", "65778 62286 65721 82747 78757 84624 85999 75945 79248 73384 98305 82598 78833 69055 82426 86416 78005 92113 67142 100910 88161 95876 94701 93505 91074 71410 870…"]
+  }
+}

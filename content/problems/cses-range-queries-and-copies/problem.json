@@ -1,0 +1,38 @@
+{
+  "id": "cses-range-queries-and-copies",
+  "title": "Range Queries and Copies",
+  "number": 131,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "persistent-segment-tree",
+    "segment-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1737
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q log n)",
+    "space": "O(n + q log n)"
+  },
+  "hints": [
+    "Copying an array of 2·10⁵ values for every copy query is up to 4·10¹⁰ work and memory.",
+    "Make the segment tree persistent: an update creates new nodes only along one root-to-leaf path and shares every other node with the old version.",
+    "Then each array is just a root. A copy appends the same root to the list; an update replaces array k's root with the new path's root."
+  ],
+  "notes": []
+}

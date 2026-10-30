@@ -1,0 +1,38 @@
+{
+  "id": "cses-range-updates-and-sums",
+  "title": "Range Updates and Sums",
+  "number": 129,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "segment-tree",
+    "lazy-propagation"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1735
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Range changes and range sums together need a segment tree with lazy propagation: a node covered by an update records it instead of passing it down right away.",
+    "Two kinds of pending updates must compose. An assignment wipes out any pending addition; an addition after an assignment just changes the assigned value.",
+    "So a node keeps \"assign to s (if any), then add d\". Values grow to about 2·10¹¹ and sums to 4·10¹⁶: 64-bit."
+  ],
+  "notes": []
+}

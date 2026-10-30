@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n2 9 1 2 7\n2 4\n4 4\n1 5\n",
+      "output": "4\n1\n6\n",
+      "explanation": "The coins are [9, 1, 2], then [2], then [2, 9, 1, 2, 7]."
+    },
+    {
+      "id": "no-one",
+      "kind": "edge",
+      "title": "No coin of value 1",
+      "input": "3 1\n2 3 4\n1 3\n",
+      "output": "1\n"
+    },
+    {
+      "id": "ones",
+      "kind": "edge",
+      "title": "Only ones",
+      "input": "4 2\n1 1 1 1\n1 4\n2 3\n",
+      "output": "5\n3\n"
+    },
+    {
+      "id": "gap",
+      "kind": "edge",
+      "title": "A coin too large to fill the gap",
+      "input": "4 1\n1 2 4 9\n1 4\n",
+      "output": "8\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Large coins after a 1",
+      "input": "3 1\n1 1000000000 1000000000\n1 3\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, values up to 8",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "q": 10, "qMin": 1, "hi": 8, "scale": "uniform" },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["2\n1\n1\n2\n", "1\n2\n", "2\n", "1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n", "1\n1\n", "2\n4\n2\n", "2\n2\n2\n", "1\n1\n1\n"]
+    },
+    {
+      "id": "random-small-log",
+      "kind": "random",
+      "title": "Random small, values on every scale",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "q": 10 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["2\n1\n2\n2\n1\n2\n1\n2\n1\n1\n", "3\n3\n1\n3\n1\n3\n1\n4\n2\n2\n", "1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n", "1\n2\n1\n2\n2\n1\n1\n2\n1\n1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000",
+      "generator": "random",
+      "params": { "n": 1000 },
+      "seeds": [1, 2],
+      "expectedHash": ["035f9480539b6c2b85420a077d7eaef952c7de9aeb133ea13781dc46b10a7c1f", "78f4e62d2618e6744e3acadb7e19517f6febd710bd30fd1c7486f1d1d81c4cb6"],
+      "expectedPreview": ["26357806668 201 47197 23895929032 19224287849 9657265325 4777009527 3930512801 4321685043 26279905663 2934562525 2793115306 15094584065 9254492352 13944846609 2…", "14612208132 6687509032 17072801061 11819438553 26555458082 17516218771 13757119274 22556491702 17522575775 11864735320 6 18158812254 12583671302 2669353490 1623…"]
+    },
+    {
+      "id": "stress-log",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, values on every scale, wide ranges",
+      "generator": "random",
+      "params": { "n": 200000, "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answers near 10¹⁴",
+      "expectedHash": ["3550296170c8f016abc3bd19b1d6e35865c62448a3bb6b1bf21045a927d08902"],
+      "expectedPreview": ["4859959750717 4791757366219 3921115942280 4431265672276 4709599820720 4446065867361 4493322556867 6043730367329 5213038987831 5623057378083 4862910549145 432070…"]
+    },
+    {
+      "id": "stress-ones",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, only ones",
+      "generator": "random",
+      "params": { "n": 200000, "hi": 1, "scale": "uniform" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["f2a7040eb4b2b8d0a8b04048369ed2e862120a543c59b1174c3efe9915d52474"],
+      "expectedPreview": ["55914 66622 48226 104650 77600 42926 87243 56857 59949 14062 9149 7259 52513 10281 22139 8160 19848 55916 60818 64463 20384 14440 122548 45352 771 52598 58700 4…"]
+    },
+    {
+      "id": "stress-uniform",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, uniform values",
+      "generator": "random",
+      "params": { "n": 200000, "scale": "uniform" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["85ffbf2b7ae41a995efdeb6adab583976c346cd752e8e86ffe93ca070fe2396b"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "wide": 1 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["8e8fdc2eef785b1155c9dac59e86372d5ab3820fa2e008f2c45d1879ec670427", "317e4c789026658ead1bd8432422dca9c1cde17b4f1bf52648f18bacaca323c4", "ebe5107034380d6dce1d4d6dcc465b6d3001a35ca7cb4d4c92e54784f38290c3", "1ddba419ab3536e9691598de6a33f7e16888b04ce66ce62e29dbeb7dfe6e5949"],
+    "expectedPreview": ["702312215867 813784200041 575117643491 612666930623 609232158574 571694254957 606729730412 674486042152 554328402067 667277962025 590811093938 620861543944 5664…", "1050214813043 1061838033060 1292251472318 1491445835263 991997548149 1038851129020 1506406640974 1157571094544 1265609578585 1265677393825 867870262165 13858943…", "2010089533588 2608614738905 2343380931811 2168489021214 2044553594374 2802958692307 2213952431496 3205535849920 1794434623763 2124727020004 2988657225219 213998…", "5177598318301 5310720457511 5194921772539 4642560717691 3733780889938 5958365826008 5753039831362 5052466554452 4936489343219 5044883515660 5292969893973 499085…"]
+  }
+}

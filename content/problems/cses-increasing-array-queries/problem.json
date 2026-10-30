@@ -1,0 +1,39 @@
+{
+  "id": "cses-increasing-array-queries",
+  "title": "Increasing Array Queries",
+  "number": 126,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "binary-lifting",
+    "monotonic-stack",
+    "prefix-sums"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2416
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "For one subarray, the cheapest fix raises each value to the maximum of everything before it in the subarray. The cost is (sum of running maxima) − (sum of values).",
+    "From position a, the running maximum is a staircase: it stays xₐ until the first strictly larger value, then jumps to that value, and so on. Each step i covers positions i … next[i] − 1 at height xᵢ.",
+    "With next[] from a monotonic stack, use binary lifting over the staircase, storing both where 2ʲ steps lead and the total height·length they cover. The last, partial step is x_v · (b − v + 1)."
+  ],
+  "notes": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-forest-queries-ii",
+  "title": "Forest Queries II",
+  "number": 128,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "fenwick-tree",
+    "grids"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1739
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n² + q log² n)",
+    "space": "O(n²)"
+  },
+  "hints": [
+    "Two-dimensional prefix sums answer fast but one change invalidates up to n² of them.",
+    "A two-dimensional Fenwick tree: a Fenwick tree of rows whose cells are Fenwick trees of columns. A change and a prefix count both take O(log² n).",
+    "A rectangle is four prefix counts, as with prefix sums. Toggling a square adds +1 or −1."
+  ],
+  "notes": []
+}

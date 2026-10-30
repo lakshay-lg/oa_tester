@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n2 10 4 2 5\n3 5\n2 2\n1 4\n",
+      "output": "2\n0\n14\n"
+    },
+    { "id": "single", "kind": "edge", "title": "One value", "input": "1 1\n5\n1 1\n", "output": "0\n" },
+    {
+      "id": "equal",
+      "kind": "edge",
+      "title": "Equal values need nothing",
+      "input": "3 1\n4 4 4\n1 3\n",
+      "output": "0\n"
+    },
+    {
+      "id": "drop",
+      "kind": "edge",
+      "title": "A big value, then small ones",
+      "input": "3 2\n1000000000 1 1\n1 3\n2 3\n",
+      "output": "1999999998\n0\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "q": 10, "qMin": 1, "hi": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1\n8\n12\n0\n0\n1\n1\n0\n0\n", "1\n0\n1\n1\n0\n0\n1\n1\n0\n0\n", "2\n3\n1\n2\n6\n0\n1\n18\n0\n", "0\n0\n0\n3\n0\n0\n0\n3\n3\n0\n", "0\n", "4\n4\n14\n7\n", "0\n", "12\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000",
+      "generator": "random",
+      "params": { "n": 1000 },
+      "seeds": [1, 2],
+      "expectedHash": ["9e4bd1f4b65b01c34c2330da790d275e5e5076b3b9c2554fd1cf79d2186ec82b", "f68276ac5b28d82849515d3666042100b06b28fac3fc880655c0e000b6b3a399"],
+      "expectedPreview": ["181647935901 419801086585 345968799388 178874550371 17134051512 101346716064 198787038866 121555901680 102442472306 233118378596 7157863831 46672914736 25764756…", "15459802911 182290935316 187726288840 331569466626 191251428921 240296916691 37087589391 136005989183 111510506052 9966999232 152651143151 89764685593 323476820…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["627149fef4a3379a76bb18f3aa9192c51551cd331c3f5a57cc99b9307985e48a"],
+      "expectedPreview": ["52564977213926 78010253805836 34561291591737 9284757928271 42840588856974 6072032790724 3177608090669 44513900991962 23147690903640 24217922947896 1607410076901…"]
+    },
+    {
+      "id": "stress-increasing",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, increasing values, wide ranges",
+      "generator": "random",
+      "params": { "n": 200000, "shape": "increasing", "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "note": "long staircases",
+      "expectedHash": ["4145a0a81a1cbf3d59c1275b3b085ddc8b597f1d420b3775ebf0f88391de5630"],
+      "expectedPreview": ["0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 …"]
+    },
+    {
+      "id": "stress-decreasing",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, decreasing values, wide ranges",
+      "generator": "random",
+      "params": { "n": 200000, "shape": "decreasing", "wide": 1 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answers near 10¹⁴",
+      "expectedHash": ["378882864465e365cb30c47f96a5d79ec8fb653ecc4349032caa84f4e04fb411"],
+      "expectedPreview": ["33964548604894 36271873873199 47724400010168 65507449335385 38585839302828 71770512903627 55792483931116 32457520436544 68200693994408 55481566554407 4153587072…"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "shape": "increasing", "wide": 1 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["012b21026e9c56f40959dd3b24231f025b6db2bce773d55a7dbced90b4fdad61", "7c70f15f482958db8208ac45555ebe7a1b0707c71f1f0392af0d1251d599f5b3", "bd40dabb2e2a3a751f133b402ae7ce4d68c2f69d2ce20f8eb778edf807e74f67", "4145a0a81a1cbf3d59c1275b3b085ddc8b597f1d420b3775ebf0f88391de5630"],
+    "expectedPreview": ["0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 …", "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 …", "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 …", "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 …"]
+  }
+}

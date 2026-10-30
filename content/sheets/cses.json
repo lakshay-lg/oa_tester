@@ -139,13 +139,13 @@
         {"title": "Subarray Sum Queries II", "url": "https://cses.fi/problemset/task/3226", "cses": 3226, "problem": "cses-subarray-sum-queries-ii"},
         {"title": "Distinct Values Queries", "url": "https://cses.fi/problemset/task/1734", "cses": 1734, "problem": "cses-distinct-values-queries"},
         {"title": "Distinct Values Queries II", "url": "https://cses.fi/problemset/task/3356", "cses": 3356, "problem": "cses-distinct-values-queries-ii"},
-        {"title": "Increasing Array Queries", "url": "https://cses.fi/problemset/task/2416", "cses": 2416},
-        {"title": "Movie Festival Queries", "url": "https://cses.fi/problemset/task/1664", "cses": 1664},
-        {"title": "Forest Queries II", "url": "https://cses.fi/problemset/task/1739", "cses": 1739},
-        {"title": "Range Updates and Sums", "url": "https://cses.fi/problemset/task/1735", "cses": 1735},
-        {"title": "Polynomial Queries", "url": "https://cses.fi/problemset/task/1736", "cses": 1736},
-        {"title": "Range Queries and Copies", "url": "https://cses.fi/problemset/task/1737", "cses": 1737},
-        {"title": "Missing Coin Sum Queries", "url": "https://cses.fi/problemset/task/2184", "cses": 2184}
+        {"title": "Increasing Array Queries", "url": "https://cses.fi/problemset/task/2416", "cses": 2416, "problem": "cses-increasing-array-queries"},
+        {"title": "Movie Festival Queries", "url": "https://cses.fi/problemset/task/1664", "cses": 1664, "problem": "cses-movie-festival-queries"},
+        {"title": "Forest Queries II", "url": "https://cses.fi/problemset/task/1739", "cses": 1739, "problem": "cses-forest-queries-ii"},
+        {"title": "Range Updates and Sums", "url": "https://cses.fi/problemset/task/1735", "cses": 1735, "problem": "cses-range-updates-and-sums"},
+        {"title": "Polynomial Queries", "url": "https://cses.fi/problemset/task/1736", "cses": 1736, "problem": "cses-polynomial-queries"},
+        {"title": "Range Queries and Copies", "url": "https://cses.fi/problemset/task/1737", "cses": 1737, "problem": "cses-range-queries-and-copies"},
+        {"title": "Missing Coin Sum Queries", "url": "https://cses.fi/problemset/task/2184", "cses": 2184, "problem": "cses-missing-coin-sum-queries"}
       ]
     },
     {

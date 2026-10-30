@@ -1,0 +1,38 @@
+{
+  "id": "cses-polynomial-queries",
+  "title": "Polynomial Queries",
+  "number": 130,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "segment-tree",
+    "lazy-propagation"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1736
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "An update adds an arithmetic progression 1, 2, 3, … to a range. Sums of progressions are easy: len·first + step·len·(len − 1)/2.",
+    "Two progressions added to the same range add up to another progression (first terms add, steps add). So a lazy segment tree can store a pending (first, step) per node.",
+    "When pushing (first, step) to the children, the left child gets (first, step) and the right child gets (first + step·(size of the left child), step)."
+  ],
+  "notes": []
+}

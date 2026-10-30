@@ -1,0 +1,39 @@
+{
+  "id": "cses-movie-festival-queries",
+  "title": "Movie Festival Queries",
+  "number": 127,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "binary-lifting",
+    "greedy",
+    "intervals"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1664
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(T + (n + q) log n)",
+    "space": "O(T + n log n)"
+  },
+  "hints": [
+    "For one stay, the classic greedy is optimal: from the current time, always watch the movie that starts no earlier and ends first.",
+    "Precompute, for every time t, the movie starting at or after t with the earliest end (a suffix minimum over times up to 10⁶). Following the greedy is then a chain of jumps from movie to movie.",
+    "Binary lifting over movies: up[j][m] is the movie reached after 2ʲ greedy picks from m. For a stay, take the first pick at the arrival time, then every block of picks that still ends by the leaving time."
+  ],
+  "notes": []
+}

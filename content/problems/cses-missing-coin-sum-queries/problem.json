@@ -1,0 +1,39 @@
+{
+  "id": "cses-missing-coin-sum-queries",
+  "title": "Missing Coin Sum Queries",
+  "number": 132,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "sparse-table",
+    "greedy",
+    "bit-manipulation"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Range Queries",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2184
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n + q log C)",
+    "space": "O(n log C)"
+  },
+  "hints": [
+    "For one set of coins: sort them and keep r, the smallest sum not yet reachable (start at 1). A coin c ≤ r extends the reachable sums to r + c − 1; a coin c > r means r is the answer.",
+    "Group coins by their highest bit: level k holds the values in [2ᵏ, 2ᵏ⁺¹). If the smallest coin of a level is ≤ r, then every coin of that level fits (each is less than twice that smallest coin, and r grows by at least that much). So whole levels are added at once.",
+    "Per level, keep prefix sums and a range-minimum structure over that level's coins. A question walks the 30 levels upwards: add the level's sum while its minimum is ≤ r, stop at the first level whose minimum is larger."
+  ],
+  "notes": []
+}
