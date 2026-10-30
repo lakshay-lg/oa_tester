@@ -1,0 +1,37 @@
+{
+  "id": "cses-rectangle-cutting",
+  "title": "Rectangle Cutting",
+  "number": 60,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1744
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(a·b·(a + b))",
+    "space": "O(a·b)"
+  },
+  "hints": [
+    "The first cut splits the rectangle into two rectangles, which are then cut independently.",
+    "cuts[w][h] = 0 for a square; otherwise 1 + the minimum, over every vertical cut position i, of cuts[i][h] + cuts[w − i][h], and over every horizontal position likewise.",
+    "Fill the table for all sizes up to a × b in increasing order. Cutting at i or at w − i gives the same pieces, so trying positions up to half is enough."
+  ],
+  "notes": []
+}

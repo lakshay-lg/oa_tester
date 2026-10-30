@@ -1,0 +1,38 @@
+{
+  "id": "cses-money-sums",
+  "title": "Money Sums",
+  "number": 62,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "dynamic-programming",
+    "knapsack"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1745
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·S)",
+    "space": "O(S)"
+  },
+  "hints": [
+    "Every sum is at most 100 · 1000 = 10⁵, so a table over all possible sums is small.",
+    "can[s]: some selection of the coins seen so far adds up to s. Start with can[0] = true, the empty selection.",
+    "Adding a coin x: for s from the top down to x, can[s] |= can[s − x]. Going downwards uses each coin at most once. (With a bitset: can |= can << x.)"
+  ],
+  "notes": []
+}

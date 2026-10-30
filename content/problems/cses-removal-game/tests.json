@@ -1,0 +1,93 @@
+{
+  "cases": [
+    { "id": "ex1", "kind": "example", "title": "Sample", "input": "4\n4 5 1 3\n", "output": "8\n" },
+    {
+      "id": "one",
+      "kind": "edge",
+      "title": "One negative number",
+      "input": "1\n-5\n",
+      "output": "-5\n"
+    },
+    {
+      "id": "greedy-trap",
+      "kind": "edge",
+      "title": "Taking the larger end is wrong",
+      "input": "4\n2 100 1 1\n",
+      "output": "101\n",
+      "note": "always taking the larger end scores 3"
+    },
+    {
+      "id": "negatives",
+      "kind": "edge",
+      "title": "All negative",
+      "input": "3\n-1 -2 -3\n",
+      "output": "-4\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Large values",
+      "input": "2\n1000000000 1000000000\n",
+      "output": "1000000000\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "lo": -10, "hi": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["-2\n", "2\n", "11\n", "10\n", "12\n", "-14\n", "8\n", "14\n"]
+    },
+    {
+      "id": "random-big",
+      "kind": "random",
+      "title": "Random small, large values",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["-162394578\n", "-100246521\n", "-1548974019\n", "-1726715753\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 5000",
+      "generator": "random",
+      "params": { "n": 5000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["41316328080\n"]
+    },
+    {
+      "id": "stress-max",
+      "kind": "stress",
+      "title": "n = 5000, every value 10⁹",
+      "generator": "random",
+      "params": { "n": 5000, "lo": 1000000000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer 2.5·10¹²",
+      "expected": ["2500000000000\n"]
+    },
+    {
+      "id": "stress-positive",
+      "kind": "stress",
+      "title": "n = 5000, positive values",
+      "generator": "random",
+      "params": { "n": 5000, "lo": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1303867305025\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [625, 1250, 2500, 5000],
+    "seed": 1,
+    "expected": ["-3306295571\n", "-4250528302\n", "1938615645\n", "4781738379\n"]
+  }
+}

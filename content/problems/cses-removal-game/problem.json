@@ -1,0 +1,38 @@
+{
+  "id": "cses-removal-game",
+  "title": "Removal Game",
+  "number": 63,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "game-theory"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1097
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "The two scores always add up to the total of all numbers, so maximizing your own score is the same as maximizing (your score − the opponent's score).",
+    "Let diff[l][r] be the best such difference for the player to move when xₗ … xᵣ remain: diff[l][r] = max(xₗ − diff[l + 1][r], xᵣ − diff[l][r − 1]).",
+    "Compute it by increasing segment length; one array of n values per length is enough. The answer is (total + diff[1][n]) / 2."
+  ],
+  "notes": []
+}

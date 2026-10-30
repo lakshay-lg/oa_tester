@@ -1,0 +1,39 @@
+{
+  "id": "cses-minimal-grid-path",
+  "title": "Minimal Grid Path",
+  "number": 61,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "grids",
+    "greedy"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3359
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)"
+  },
+  "hints": [
+    "Every path has 2n − 1 letters, and its k-th letter always comes from the k-th anti-diagonal (the cells with i + j = k).",
+    "Go diagonal by diagonal, keeping the set of cells that can be reached while spelling the best prefix so far.",
+    "From that set, look at all right and down neighbours on the next diagonal, take the smallest letter among them, and keep only the neighbours holding it. Add each cell once."
+  ],
+  "notes": []
+}

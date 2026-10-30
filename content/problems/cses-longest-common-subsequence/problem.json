@@ -1,0 +1,38 @@
+{
+  "id": "cses-longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "number": 59,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3403
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(n·m)"
+  },
+  "hints": [
+    "Let L[i][j] be the length of a longest common subsequence of the first i values of a and the first j values of b.",
+    "If aᵢ = bⱼ, L[i][j] = L[i − 1][j − 1] + 1; otherwise L[i][j] = max(L[i − 1][j], L[i][j − 1]).",
+    "To print one, walk back from (n, m): on a match record the value and go diagonally, otherwise move towards the larger neighbour. Reverse the recorded values."
+  ],
+  "notes": []
+}

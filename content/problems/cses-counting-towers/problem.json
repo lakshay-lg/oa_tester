@@ -1,0 +1,38 @@
+{
+  "id": "cses-counting-towers",
+  "title": "Counting Towers",
+  "number": 57,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "combinatorics"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2413
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(max n + t)",
+    "space": "O(max n)"
+  },
+  "hints": [
+    "Build the tower from the bottom up and look at its top layer: either one block spans both columns, or each column ends in its own block.",
+    "Let a[i] count towers of height i whose top layer has two separate blocks, and b[i] those whose top layer is one wide block. Going one unit higher, each top block either grows or is closed with a new block on top.",
+    "a[i + 1] = 4·a[i] + b[i] and b[i + 1] = a[i] + 2·b[i], with a[1] = b[1] = 1. Precompute up to 10⁶ once, then answer every test."
+  ],
+  "notes": []
+}

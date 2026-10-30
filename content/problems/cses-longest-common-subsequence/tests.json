@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "8 6\n3 1 3 2 7 4 8 2\n6 5 1 2 3 4\n",
+      "output": "3\n1 2 4\n",
+      "explanation": "1 3 4 is another longest common subsequence; any one is accepted."
+    },
+    {
+      "id": "none",
+      "kind": "edge",
+      "title": "No common value",
+      "input": "2 2\n1 2\n3 4\n",
+      "output": "0\n\n"
+    },
+    {
+      "id": "same",
+      "kind": "edge",
+      "title": "Equal arrays",
+      "input": "3 3\n5 6 7\n5 6 7\n",
+      "output": "3\n5 6 7\n"
+    },
+    {
+      "id": "reversed",
+      "kind": "edge",
+      "title": "Reversed arrays",
+      "input": "3 3\n1 2 3\n3 2 1\n",
+      "output": "1\n3\n"
+    },
+    {
+      "id": "one",
+      "kind": "edge",
+      "title": "One value each",
+      "input": "1 1\n7\n7\n",
+      "output": "1\n7\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Large values",
+      "input": "2 2\n1000000000 1\n1 1000000000\n",
+      "output": "1\n1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "m": 10, "mMin": 1, "hi": 4 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 10, m up to 40",
+      "generator": "random",
+      "params": { "n": 10, "m": 40, "mMin": 20, "hi": 8 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = m = 1000, large values",
+      "generator": "square",
+      "params": { "n": 1000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-small-values",
+      "kind": "stress",
+      "title": "n = m = 1000, values up to 10",
+      "generator": "square",
+      "params": { "n": 1000, "hi": 10 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-same",
+      "kind": "stress",
+      "title": "n = m = 1000, equal arrays",
+      "generator": "same",
+      "params": { "n": 1000 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "square",
+    "params": { "hi": 10 },
+    "sizeParam": "n",
+    "sizes": [125, 250, 500, 1000],
+    "seed": 1
+  }
+}

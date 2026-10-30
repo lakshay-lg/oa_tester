@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4\nAACA\nBABC\nABDA\nAACA\n",
+      "output": "AAABACA\n"
+    },
+    { "id": "one", "kind": "edge", "title": "n = 1", "input": "1\nQ\n", "output": "Q\n" },
+    {
+      "id": "all-same",
+      "kind": "edge",
+      "title": "All letters equal",
+      "input": "3\nAAA\nAAA\nAAA\n",
+      "output": "AAAAA\n"
+    },
+    {
+      "id": "tie",
+      "kind": "edge",
+      "title": "Equal neighbours: keep both directions",
+      "input": "3\nAAB\nABC\nAAA\n",
+      "output": "AAAAA\n",
+      "note": "always going right on ties spells AAB…"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, letters A and B",
+      "generator": "random",
+      "params": { "n": 7, "nMin": 1, "alphabet": "AB" },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["BAAAAAAABAABB\n", "BAAAAAAAABB\n", "BABAAAAAA\n", "AAA\n", "BBABA\n", "AAA\n", "BBAABAABAAABA\n", "A\n"]
+    },
+    {
+      "id": "random-letters",
+      "kind": "random",
+      "title": "Random small, letters A to C",
+      "generator": "random",
+      "params": { "n": 7, "nMin": 4, "alphabet": "ABC" },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["AABAAAC\n", "CAABBAAAB\n", "CACBBAAABABBB\n", "ABAAABAABAB\n"]
+    },
+    {
+      "id": "stress-same",
+      "kind": "stress",
+      "title": "n = 3000, all A",
+      "generator": "random",
+      "params": { "n": 3000, "alphabet": "A" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["abb59d57aae6d85935f15dae40dc3d86303c90730432518c1c43b4157faea74b"],
+      "expectedPreview": ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA…"]
+    },
+    {
+      "id": "stress-two",
+      "kind": "stress",
+      "title": "n = 3000, letters A and B",
+      "generator": "random",
+      "params": { "n": 3000, "alphabet": "AB" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["6b48274cd02c6c0e83c488f643011ee48e6571d6dfcc70be52032323411eed69"],
+      "expectedPreview": ["BAAAAABAAAAAAAAAABBAAABAAAAAABBAAAAABAAAAAAAAAAAAAAAAAAAAABAAAAABAAAAABAAAAAABAABAAAAAABAAABABBAAABAAAAABAAAAABAAAAAAAAAAAAAAAAAABABAAAABBAAAAAAAAABABAAAABAAAAA…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 3000, any letters",
+      "generator": "random",
+      "params": { "n": 3000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["0a1891b3b9ff0f0ce9abb4b80f902480bec735f9f7515ef5d18209285e6d10f9"],
+      "expectedPreview": ["QIMKWFJSKJIQORJMGDORANOOCKDSJRMNIBTOFIIBENKJQETPUGRRXBJLAOACCWAOOHCLCBLQDADJBLNLAJGFFCDAULPHBBGAULHOCCFKOGIPSBUCEMCAHEBXDEPKSJCLPEBAKJAMMNDJBIJZQACEGEAIVIEEGNVC…"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "alphabet": "AB" },
+    "sizeParam": "n",
+    "sizes": [375, 750, 1500, 3000],
+    "seed": 1,
+    "expectedHash": ["366a3d9463c73080b46a0a55e5066f5627377d3ebfa7ab1990918b8059d82561", "e97628601562cd62c4eb449481afd5ffc21c4f01050bc22dd034f401d440fbe4", "20d9d9cd4bec0d22d3d497b0f5250f2c71d718c0f258cb30775661cc6d66f4d7", "6029cf2f013a5b4d85e351d2c9f4d50bf03e07eaf0d30bc7b6e368f6e0f06847"],
+    "expectedPreview": ["BAABAAAAAABABAABAAAAABAAAABBAAAAAAAAAAAAAABAABAAAAAAAAAAAAAAAAAAAAAABAAAABAAABAAAAAAAAAABAABAAAAAAAAAAABBAAAABAAAABAAAABAAAAABAABAAAAABAABAAAAAAAAAAAAAAAAAABAAA", "BABAAAAABAAAAAABAAAABAAAAAAAAAABABAAAAAABBAABAAAABAAAAAAAAAAAABABAAAAAAAABAAAAABAAABAABAAAAAAAAAAABBAAAAABAAAAAAABBAAAAAABAABBAABAAAAAABABAAAAAAAAAAAABBAAAAAAAA", "BAAAAAABAAAAAAAAAAAAAAAABAAAAAAAABAAAAAABAAAAAAAABAAAAAAAAAAAABAAAAAAAAAAAAABAAAABAAAAAAAAAAAAABAABAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAABBABAAAAAAAA…", "BAABAAAAAAAAAAAABAAAAAAAABAAABAAABABAAAAABAAAAABAAAAAABAAABAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAABAAAAABABAAAABAAABAAAAAAABAAAAAAABABAABAAAAAA…"]
+  }
+}

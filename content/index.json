@@ -1,5 +1,5 @@
 {
- "version": "c2c38b681d46",
+ "version": "39568d64f2f8",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -1442,6 +1442,181 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-counting-towers",
+   "number": 57,
+   "title": "Counting Towers",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "combinatorics"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2413,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-edit-distance",
+   "number": 58,
+   "title": "Edit Distance",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "strings"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1639,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-longest-common-subsequence",
+   "number": 59,
+   "title": "Longest Common Subsequence",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 3403,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-rectangle-cutting",
+   "number": 60,
+   "title": "Rectangle Cutting",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1744,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-minimal-grid-path",
+   "number": 61,
+   "title": "Minimal Grid Path",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "grids",
+    "greedy"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3359,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-money-sums",
+   "number": 62,
+   "title": "Money Sums",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "dynamic-programming",
+    "knapsack"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1745,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-removal-game",
+   "number": 63,
+   "title": "Removal Game",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "game-theory"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1097,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -1862,7 +2037,7 @@
      "id": "dynamic-programming",
      "title": "Dynamic Programming",
      "count": 23,
-     "built": 8,
+     "built": 15,
      "items": [
       {
        "title": "Dice Combinations",
@@ -1915,43 +2090,43 @@
       {
        "title": "Counting Towers",
        "url": "https://cses.fi/problemset/task/2413",
-       "problem": null,
+       "problem": "cses-counting-towers",
        "cses": 2413
       },
       {
        "title": "Edit Distance",
        "url": "https://cses.fi/problemset/task/1639",
-       "problem": null,
+       "problem": "cses-edit-distance",
        "cses": 1639
       },
       {
        "title": "Longest Common Subsequence",
        "url": "https://cses.fi/problemset/task/3403",
-       "problem": null,
+       "problem": "cses-longest-common-subsequence",
        "cses": 3403
       },
       {
        "title": "Rectangle Cutting",
        "url": "https://cses.fi/problemset/task/1744",
-       "problem": null,
+       "problem": "cses-rectangle-cutting",
        "cses": 1744
       },
       {
        "title": "Minimal Grid Path",
        "url": "https://cses.fi/problemset/task/3359",
-       "problem": null,
+       "problem": "cses-minimal-grid-path",
        "cses": 3359
       },
       {
        "title": "Money Sums",
        "url": "https://cses.fi/problemset/task/1745",
-       "problem": null,
+       "problem": "cses-money-sums",
        "cses": 1745
       },
       {
        "title": "Removal Game",
        "url": "https://cses.fi/problemset/task/1097",
-       "problem": null,
+       "problem": "cses-removal-game",
        "cses": 1097
       },
       {
@@ -3108,7 +3283,7 @@
     }
    ],
    "count": 231,
-   "built": 43
+   "built": 50
   }
  ],
  "companies": [
@@ -3145,16 +3320,16 @@
  ],
  "topics": [
   {
+   "id": "dynamic-programming",
+   "count": 19
+  },
+  {
    "id": "greedy",
-   "count": 18
+   "count": 19
   },
   {
    "id": "sorting",
    "count": 18
-  },
-  {
-   "id": "dynamic-programming",
-   "count": 12
   },
   {
    "id": "hashing",
@@ -3181,11 +3356,15 @@
    "count": 6
   },
   {
+   "id": "combinatorics",
+   "count": 5
+  },
+  {
    "id": "intervals",
    "count": 5
   },
   {
-   "id": "combinatorics",
+   "id": "knapsack",
    "count": 4
   },
   {
@@ -3201,7 +3380,7 @@
    "count": 3
   },
   {
-   "id": "knapsack",
+   "id": "strings",
    "count": 3
   },
   {
@@ -3213,15 +3392,15 @@
    "count": 2
   },
   {
+   "id": "grids",
+   "count": 2
+  },
+  {
    "id": "heap",
    "count": 2
   },
   {
    "id": "permutations",
-   "count": 2
-  },
-  {
-   "id": "strings",
    "count": 2
   },
   {
@@ -3241,11 +3420,11 @@
    "count": 1
   },
   {
-   "id": "graphs",
+   "id": "game-theory",
    "count": 1
   },
   {
-   "id": "grids",
+   "id": "graphs",
    "count": 1
   },
   {

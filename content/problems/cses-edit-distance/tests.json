@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "LOVE\nMOVIE\n",
+      "output": "2\n",
+      "explanation": "Replace L with M, then insert I."
+    },
+    { "id": "same", "kind": "edge", "title": "Equal strings", "input": "ABC\nABC\n", "output": "0\n" },
+    { "id": "single", "kind": "edge", "title": "One letter each", "input": "A\nB\n", "output": "1\n" },
+    {
+      "id": "inserts",
+      "kind": "edge",
+      "title": "Only insertions",
+      "input": "A\nAAAA\n",
+      "output": "3\n"
+    },
+    {
+      "id": "disjoint",
+      "kind": "edge",
+      "title": "No common letters",
+      "input": "ABC\nDEF\n",
+      "output": "3\n"
+    },
+    {
+      "id": "suffix",
+      "kind": "edge",
+      "title": "One is a suffix of the other",
+      "input": "ABCDE\nCDE\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random short strings",
+      "generator": "random",
+      "params": { "n": 5, "nMin": 1, "m": 5, "mMin": 1, "alphabet": "ABC" },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3\n", "2\n", "2\n", "2\n", "2\n", "3\n", "4\n", "2\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "Random strings of 4 to 6 letters",
+      "generator": "random",
+      "params": { "n": 6, "nMin": 4, "m": 6, "mMin": 4, "alphabet": "ABC" },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["3\n", "5\n", "3\n", "4\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = m = 5000",
+      "generator": "square",
+      "params": { "n": 5000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["4409\n"]
+    },
+    {
+      "id": "stress-two-letters",
+      "kind": "stress",
+      "title": "n = m = 5000, letters A and B",
+      "generator": "square",
+      "params": { "n": 5000, "alphabet": "AB" },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1464\n"]
+    },
+    {
+      "id": "stress-edited",
+      "kind": "stress",
+      "title": "n = 5000, 100 random edits",
+      "generator": "edited",
+      "params": { "n": 5000, "k": 100 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["103\n"]
+    },
+    {
+      "id": "stress-uneven",
+      "kind": "stress",
+      "title": "n = 5000, m = 1",
+      "generator": "random",
+      "params": { "n": 5000, "m": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["4999\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "square",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [625, 1250, 2500, 5000],
+    "seed": 1,
+    "expected": ["560\n", "1115\n", "2217\n", "4414\n"]
+  }
+}

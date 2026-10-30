@@ -1,0 +1,4 @@
+export function random(rng, { n, nMin, lo = 1, hi = 1000 }) {
+  const len = nMin ? rng.int(nMin, n) : n;
+  return `${len}\n${rng.ints(len, lo, hi).join(' ')}\n`;
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cses-edit-distance",
+  "title": "Edit Distance",
+  "number": 58,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "strings"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1639
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(m)"
+  },
+  "hints": [
+    "Compare prefixes: let d[i][j] be the edit distance between the first i letters of one string and the first j letters of the other.",
+    "Look at the last letters: delete one (d[i − 1][j] + 1), insert one (d[i][j − 1] + 1), or match/replace (d[i − 1][j − 1], plus 1 if they differ).",
+    "d[i][0] = i and d[0][j] = j. 25 million cells are fine; keep only two rows."
+  ],
+  "notes": []
+}
