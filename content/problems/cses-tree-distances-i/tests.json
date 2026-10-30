@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5\n1 2\n1 3\n3 4\n3 5\n",
+      "output": "2 3 2 3 3\n"
+    },
+    { "id": "single", "kind": "edge", "title": "One node", "input": "1\n", "output": "0\n" },
+    { "id": "two", "kind": "edge", "title": "Two nodes", "input": "2\n1 2\n", "output": "1 1\n" },
+    {
+      "id": "spider",
+      "kind": "edge",
+      "title": "Legs of different lengths",
+      "input": "7\n1 2\n2 3\n1 4\n4 5\n5 6\n1 7\n",
+      "output": "3 4 5 3 4 5 4\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3 4 3 4 3 3 4 2 3 4\n", "1 1\n", "5 5 5 4 3 4 4 3\n", "2 3 2 3 3\n", "5 4 4 3 6 6 5 4\n", "3 3 2 2 3\n", "1 1\n", "5 4 3 5 4 4 3\n"]
+    },
+    {
+      "id": "random-small-deep",
+      "kind": "random",
+      "title": "Random small, long and thin",
+      "generator": "tree",
+      "params": { "n": 12, "nMin": 2, "w": 2 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["8 7 4 6 7 8 5 7 5 6 8\n", "4 4 2 3 3\n", "3 3 2 4 4\n", "2 1 2\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "tree",
+      "params": { "n": 1000, "w": 20 },
+      "seeds": [1, 2],
+      "expectedHash": ["71fce8760a52fcb9ad4a40ec1d44afba830daf4cf09b4c7ca2fe51253f27c6ef", "56ce1287a4adeff392bd7d64393193cdd55c2334496749745301113ce4858efc"],
+      "expectedPreview": ["132 123 103 86 80 122 72 105 113 108 104 72 88 103 95 84 121 111 121 95 97 76 102 132 83 91 102 111 75 95 101 125 110 114 97 123 114 124 116 106 78 91 105 103 1…", "98 92 78 80 77 108 109 88 63 90 72 101 84 62 103 105 74 91 96 68 83 107 90 65 107 89 104 62 57 96 69 100 105 109 104 104 84 86 75 107 109 93 106 78 103 79 76 80…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, random tree",
+      "generator": "tree",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["78b9ffdf6e09c228942d5e6a5fabcf9281b07cc3a74826ec2d04a1ba0da6503a"],
+      "expectedPreview": ["36 38 35 38 42 41 30 39 37 38 40 37 38 37 36 37 37 34 34 36 35 39 39 35 34 40 32 41 41 34 37 35 36 38 41 36 34 39 37 38 38 39 38 41 34 36 35 40 34 36 38 38 42 3…"]
+    },
+    {
+      "id": "stress-deep",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a 5000-node spine",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "deep" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["69fcb5bac6aa93737b53354260ad567b800fd8298ca904a2cef334aa974506d5"],
+      "expectedPreview": ["4681 3670 3652 2921 4576 4740 4614 4559 2736 3027 4948 4120 4563 2903 2578 2981 3565 2847 3111 3767 2678 2884 2887 4045 3162 4464 4323 4436 2583 2874 2848 3323 …"]
+    },
+    {
+      "id": "stress-brooms",
+      "kind": "stress",
+      "title": "n = 2·10⁵, chains of 2500 from one node",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "brooms" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["e266fc3142bc8de5961c241c485705789750c07737bc1c9248955079882aeed2"],
+      "expectedPreview": ["4881 4234 4976 4208 3799 4718 3500 4846 4905 4892 3420 3777 3907 4156 2852 4036 4911 4021 4136 3532 3306 4887 4630 4572 3408 4951 2776 3386 3898 3418 4747 4241 …"]
+    },
+    {
+      "id": "stress-star",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a star",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "star" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["8f628b2b697a73ba7bee4f9214fda6712e145dc645426ea8d2ebb3d6bfa113f5"],
+      "expectedPreview": ["2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 …"]
+    },
+    {
+      "id": "stress-binary",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a complete binary tree",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "binary" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["cab160375164c52b986033829a50e4b4ab74cbf4689d5fbc356a137ec3b21a39"],
+      "expectedPreview": ["34 32 32 34 34 33 32 33 34 31 32 34 33 30 34 27 34 33 34 33 29 33 34 33 34 33 33 33 33 32 31 31 29 31 33 34 34 31 34 31 32 34 33 30 33 33 30 29 34 33 34 34 33 3…"]
+    }
+  ],
+  "scaling": {
+    "generator": "tree",
+    "params": { "shape": "random" },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["c1f10b4dfdbaef8fb910e39fb596404e6a0d3b27f3c371e378da209d680fc33e", "3759330fdd782f0e6dbb841b7c2f6b055af7af04a20d992a01b12f78de870b66", "16b8223a4e20e492ae7c19d40a219b8d51ffc070eaca7e001e95b187f898bb2a", "1de8bffc85d4e728e3a8283ff22e7d5ffc18bc4885a9520a266e7f2ca65e7fca"],
+    "expectedPreview": ["26 24 31 30 25 28 24 28 27 28 26 27 30 26 31 33 30 27 24 29 28 27 29 27 28 27 26 28 32 25 27 22 25 26 24 32 30 29 28 26 29 32 29 26 30 31 29 24 25 26 22 28 28 2…", "30 32 35 32 30 35 36 34 26 29 32 32 30 27 35 32 27 31 30 32 34 28 27 32 32 25 32 24 26 32 32 27 30 32 28 27 30 34 28 28 26 27 33 29 26 29 29 26 28 25 30 29 28 2…", "31 27 37 34 31 34 35 31 28 36 30 29 31 38 29 34 32 37 39 33 34 32 40 36 32 32 35 33 36 35 37 31 32 34 33 33 29 34 34 28 39 36 30 31 33 38 34 31 32 36 32 29 29 3…", "34 39 38 30 34 30 31 37 39 38 33 34 33 37 37 32 31 32 36 39 39 38 39 32 37 34 40 34 31 34 31 33 34 34 33 34 33 35 33 34 34 40 33 34 36 36 37 33 32 38 33 33 32 3…"]
+  }
+}

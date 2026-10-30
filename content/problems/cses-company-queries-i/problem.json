@@ -1,0 +1,38 @@
+{
+  "id": "cses-company-queries-i",
+  "title": "Company Queries I",
+  "number": 138,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "binary-lifting"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1687
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "Walking up one boss at a time is O(k) per question, up to 2·10⁵ steps each.",
+    "Binary lifting: up[j][v] is the boss 2ʲ levels above v, and up[j][v] = up[j−1][up[j−1][v]].",
+    "Write k in binary and jump by each power of two it contains. Use 0 for \"no boss\" so jumps past the director stay at 0."
+  ],
+  "notes": []
+}

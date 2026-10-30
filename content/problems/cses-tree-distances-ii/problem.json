@@ -1,0 +1,40 @@
+{
+  "id": "cses-tree-distances-ii",
+  "title": "Tree Distances II",
+  "number": 137,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "dynamic-programming"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1133
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "For node 1 alone, the answer is the sum of all depths when the tree is rooted at 1.",
+    "Moving from a node p to its child c, the size(c) nodes in c's subtree get 1 closer and the other n − size(c) get 1 farther.",
+    "So answer(c) = answer(p) + n − 2·size(c): compute subtree sizes bottom-up, then answers top-down. The sums reach about 2·10¹⁰: 64-bit."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

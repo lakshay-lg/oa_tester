@@ -1,5 +1,5 @@
 {
- "version": "5a5c4994032b",
+ "version": "85fc849ce0e8",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -3394,6 +3394,157 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-subordinates",
+   "number": 133,
+   "title": "Subordinates",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "trees",
+    "dfs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1674,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-tree-matching",
+   "number": 134,
+   "title": "Tree Matching",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "greedy",
+    "dynamic-programming"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1130,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-tree-diameter",
+   "number": 135,
+   "title": "Tree Diameter",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "trees",
+    "bfs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1131,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-tree-distances-i",
+   "number": 136,
+   "title": "Tree Distances I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "bfs"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1132,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-tree-distances-ii",
+   "number": 137,
+   "title": "Tree Distances II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "dynamic-programming"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1133,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-company-queries-i",
+   "number": 138,
+   "title": "Company Queries I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "binary-lifting"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1687,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -4342,42 +4493,42 @@
      "id": "tree-algorithms",
      "title": "Tree Algorithms",
      "count": 16,
-     "built": 0,
+     "built": 6,
      "items": [
       {
        "title": "Subordinates",
        "url": "https://cses.fi/problemset/task/1674",
-       "problem": null,
+       "problem": "cses-subordinates",
        "cses": 1674
       },
       {
        "title": "Tree Matching",
        "url": "https://cses.fi/problemset/task/1130",
-       "problem": null,
+       "problem": "cses-tree-matching",
        "cses": 1130
       },
       {
        "title": "Tree Diameter",
        "url": "https://cses.fi/problemset/task/1131",
-       "problem": null,
+       "problem": "cses-tree-diameter",
        "cses": 1131
       },
       {
        "title": "Tree Distances I",
        "url": "https://cses.fi/problemset/task/1132",
-       "problem": null,
+       "problem": "cses-tree-distances-i",
        "cses": 1132
       },
       {
        "title": "Tree Distances II",
        "url": "https://cses.fi/problemset/task/1133",
-       "problem": null,
+       "problem": "cses-tree-distances-ii",
        "cses": 1133
       },
       {
        "title": "Company Queries I",
        "url": "https://cses.fi/problemset/task/1687",
-       "problem": null,
+       "problem": "cses-company-queries-i",
        "cses": 1687
       },
       {
@@ -5060,7 +5211,7 @@
     }
    ],
    "count": 231,
-   "built": 119
+   "built": 125
   }
  ],
  "companies": [
@@ -5102,11 +5253,11 @@
   },
   {
    "id": "dynamic-programming",
-   "count": 31
+   "count": 33
   },
   {
    "id": "greedy",
-   "count": 21
+   "count": 22
   },
   {
    "id": "sorting",
@@ -5141,16 +5292,20 @@
    "count": 8
   },
   {
+   "id": "bfs",
+   "count": 7
+  },
+  {
+   "id": "binary-lifting",
+   "count": 7
+  },
+  {
    "id": "grids",
    "count": 7
   },
   {
    "id": "intervals",
    "count": 7
-  },
-  {
-   "id": "binary-lifting",
-   "count": 6
   },
   {
    "id": "combinatorics",
@@ -5165,7 +5320,11 @@
    "count": 6
   },
   {
-   "id": "bfs",
+   "id": "trees",
+   "count": 6
+  },
+  {
+   "id": "dfs",
    "count": 5
   },
   {
@@ -5186,10 +5345,6 @@
   },
   {
    "id": "cycles",
-   "count": 4
-  },
-  {
-   "id": "dfs",
    "count": 4
   },
   {

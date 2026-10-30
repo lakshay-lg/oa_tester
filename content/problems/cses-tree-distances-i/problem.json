@@ -1,0 +1,40 @@
+{
+  "id": "cses-tree-distances-i",
+  "title": "Tree Distances I",
+  "number": 136,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "bfs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1132
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "A BFS from every node is O(n²).",
+    "Take the two ends a and b of a diameter. For any node v, the farthest node from v is a or b.",
+    "So three BFS runs: one to find a, one from a (which also finds b), one from b. The answer for v is max(dist(a, v), dist(b, v))."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5\n1 1 2 3\n",
+      "output": "4 1 1 0 0\n"
+    },
+    { "id": "single", "kind": "edge", "title": "Only the director", "input": "1\n\n", "output": "0\n" },
+    { "id": "chain", "kind": "edge", "title": "A chain", "input": "4\n1 2 3\n", "output": "3 2 1 0\n" },
+    {
+      "id": "late-boss",
+      "kind": "edge",
+      "title": "A boss numbered after their report",
+      "input": "4\n3 1 2\n",
+      "output": "3 1 2 0\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1 0\n", "0\n", "4 0 0 0 2\n", "1 0\n", "3 0 1 0\n", "7 1 5 0 1 0 0 0\n", "7 0 1 1 0 4 0 1\n", "7 0 1 2 3 0 1 0\n"]
+    },
+    {
+      "id": "random-small-deep",
+      "kind": "random",
+      "title": "Random small, long and thin",
+      "generator": "tree",
+      "params": { "n": 12, "nMin": 2, "w": 2 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["6 0 5 3 2 0 0\n", "8 0 1 5 3 4 0 0 7\n", "10 7 3 1 2 0 6 9 0 0 0\n", "9 1 0 6 4 1 5 0 3 0\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "tree",
+      "params": { "n": 1000, "w": 20 },
+      "seeds": [1, 2],
+      "expectedHash": ["f3ace51b9e2b8b6c7451c8ffb74a70f8afb288c9398f0b7835d5b081c0a00809", "ab163cced9b156d5c176662b85b0d2787422499d08e656fe02c322f78b22a4c7"],
+      "expectedPreview": ["999 9 635 0 32 1 4 1 13 0 3 877 13 636 9 598 26 2 2 4 10 2 4 0 0 1 0 0 0 0 6 1 0 23 651 0 3 13 1 2 0 3 30 0 2 0 5 1 1 0 56 1 0 61 1 0 2 0 0 2 9 9 2 2 4 0 1 0 0 …", "999 1 32 0 1 0 1 1 1 1 14 0 0 29 16 12 0 210 0 0 0 596 78 1 4 19 5 482 0 10 1 1 0 1 5 7 5 798 0 0 1 0 0 34 0 0 0 6 70 19 4 2 16 0 14 17 62 253 11 5 0 0 0 77 0 2…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, random hierarchy",
+      "generator": "tree",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["afcc7b5d11dcdfdc2c620e7a2df8ccd357df54ba9f0a87f44c2c0b4e63dbb23d"],
+      "expectedPreview": ["199999 1 4 0 0 7 0 468 12 1 7 3 0 7 0 0 1 0 1 0 80 0 2 1 9 0 0 1 1 11 0 0 0 2 9 2 0 3 16 1 0 1 0 1 0 0 9 0 1 3 2 4 0 4 1 0 5 1 0 0 5 2 0 0 0 2 6 84 1 3 4 1 0 43…"]
+    },
+    {
+      "id": "stress-deep",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a 5000-level chain of bosses",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "deep" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["25aa4f6910242c10fbfe02a327fad690a215c1a3bc79f7ec260c0d431e833a8d"],
+      "expectedPreview": ["199999 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 80419 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0…"]
+    },
+    {
+      "id": "stress-star",
+      "kind": "stress",
+      "title": "n = 2·10⁵, everyone reports to the director",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "star" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["63ad6e95ecd4cb6bd5f0ec7e7316c3a721dff9519af5b7982c43baf50d2eb7b7"],
+      "expectedPreview": ["199999 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0…"]
+    },
+    {
+      "id": "stress-top",
+      "kind": "stress",
+      "title": "n = 2·10⁵, bosses numbered first",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "brooms", "order": "top" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["1243cbc54e3fe7dfab0ce580fd11af4d23b0abbad2b6a1990702bbe5a5eaa23d"],
+      "expectedPreview": ["199999 2499 2499 2499 2499 2499 2499 2499 2498 2498 2498 2499 2499 2497 2499 2499 2499 2499 2499 2499 2499 2499 2497 2498 2499 2499 2498 2499 2498 2499 2496 249…"]
+    }
+  ],
+  "scaling": {
+    "generator": "tree",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["f79939c5320af6d6c7313face811b09910c0ff66f0287f504dcef47424193b60", "3584604710d5e1db0ed752d467188773384155897838a3ece3d9c49c5b10c095", "9a381adcaa29c372e705f9e13934ad2aa828cd625d4ca35b046e3962a412b989", "8a2d1bb122757fbeb8e165f70b73b12cae5be624249d4591c53da39155c29c9a"],
+    "expectedPreview": ["24999 0 0 1 12 4 0 1 5 0 4 1 0 3 1 0 2 3 0 1 6 5 0 2 0 31 0 0 3 1 0 0 0 0 5 0 0 3 0 4 3 0 5 0 9 7 0 1 5 0 0 0 0 2 0 0 0 0 0 0 0 4 0 15 1 3 1 0 0 0 0 0 1 3 0 0 0…", "49999 3 1 2 3 0 0 7 8 11 152 0 0 0 0 1 0 0 2 3 0 0 1 0 6 1 9 11 1 1 0 1 2 0 2 0 0 0 0 0 1 0 0 0 0 0 2 0 3 0 4 1 0 22 6 1 0 0 0 0 0 8 0 1 0 6 0 2 1 17 0 0 0 0 1 …", "99999 0 0 2 2 1 0 3 0 0 1 3 2 2 1 9 7 2 0 0 4 0 1 4 2 13 0 5 1 5 44 1 0 8 2 0 0 0 4 15 0 2 0 0 3 4 139 0 4 0 0 0 0 20 5 0 16 4 4 1 1 1 11 0 0 1 4 0 0 1 1 15 0 3…", "199999 0 1 52 0 1 0 0 5 1 0 2 1 0 0 4 3 1 0 0 0 0 2 2 2 13 1 0 0 0 0 17 0 2 1 97 1 1 0 2 2 1 0 6 0 4 0 0 0 0 0 1 0 0 7 0 0 4 0 10 0 2 0 0 4 0 0 1 2 0 0 0 0 9 4 …"]
+  }
+}

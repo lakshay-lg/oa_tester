@@ -1,0 +1,40 @@
+{
+  "id": "cses-subordinates",
+  "title": "Subordinates",
+  "number": 133,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "trees",
+    "dfs"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1674
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "An employee's subordinates are everyone below them in the tree: the size of their subtree minus themselves.",
+    "Subtree sizes add up from the bottom: size(v) = 1 + the sizes of v's direct reports.",
+    "Process employees so that everyone comes after their boss (BFS from employee 1), then go through that order backwards adding each size to the boss."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}
