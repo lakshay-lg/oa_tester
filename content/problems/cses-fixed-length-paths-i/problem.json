@@ -1,0 +1,40 @@
+{
+  "id": "cses-fixed-length-paths-i",
+  "title": "Fixed-Length Paths I",
+  "number": 147,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "trees",
+    "centroid-decomposition"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2080
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Counting from every node separately is O(n²).",
+    "Centroid decomposition: pick a centroid c. Every path either passes through c or lies entirely inside one of the parts left after removing c. Count the first kind, then recurse into the parts (each at most half as big, so O(log n) levels).",
+    "Paths through c: go through c's neighbours one part at a time, keeping cnt[d] = nodes seen so far at distance d from c (with cnt[0] = 1 for c). A node at distance d in the current part pairs with cnt[k − d] earlier nodes; add the part to cnt afterwards."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

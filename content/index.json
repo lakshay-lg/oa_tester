@@ -1,5 +1,5 @@
 {
- "version": "aa678aac048f",
+ "version": "5d11d2f8deb7",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -3701,6 +3701,109 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-distinct-colors",
+   "number": 145,
+   "title": "Distinct Colors",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "euler-tour",
+    "offline-queries"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1139,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-finding-a-centroid",
+   "number": 146,
+   "title": "Finding a Centroid",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "trees",
+    "centroid"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 2079,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-fixed-length-paths-i",
+   "number": 147,
+   "title": "Fixed-Length Paths I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "trees",
+    "centroid-decomposition"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2080,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-fixed-length-paths-ii",
+   "number": 148,
+   "title": "Fixed-Length Paths II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "trees",
+    "centroid-decomposition",
+    "two-pointers"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2081,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -4649,7 +4752,7 @@
      "id": "tree-algorithms",
      "title": "Tree Algorithms",
      "count": 16,
-     "built": 12,
+     "built": 16,
      "items": [
       {
        "title": "Subordinates",
@@ -4726,25 +4829,25 @@
       {
        "title": "Distinct Colors",
        "url": "https://cses.fi/problemset/task/1139",
-       "problem": null,
+       "problem": "cses-distinct-colors",
        "cses": 1139
       },
       {
        "title": "Finding a Centroid",
        "url": "https://cses.fi/problemset/task/2079",
-       "problem": null,
+       "problem": "cses-finding-a-centroid",
        "cses": 2079
       },
       {
        "title": "Fixed-Length Paths I",
        "url": "https://cses.fi/problemset/task/2080",
-       "problem": null,
+       "problem": "cses-fixed-length-paths-i",
        "cses": 2080
       },
       {
        "title": "Fixed-Length Paths II",
        "url": "https://cses.fi/problemset/task/2081",
-       "problem": null,
+       "problem": "cses-fixed-length-paths-ii",
        "cses": 2081
       }
      ]
@@ -5367,7 +5470,7 @@
     }
    ],
    "count": 231,
-   "built": 131
+   "built": 135
   }
  ],
  "companies": [
@@ -5420,6 +5523,10 @@
    "count": 18
   },
   {
+   "id": "trees",
+   "count": 16
+  },
+  {
    "id": "segment-tree",
    "count": 14
   },
@@ -5429,10 +5536,6 @@
   },
   {
    "id": "prefix-sums",
-   "count": 12
-  },
-  {
-   "id": "trees",
    "count": 12
   },
   {
@@ -5448,11 +5551,11 @@
    "count": 9
   },
   {
-   "id": "math",
-   "count": 8
+   "id": "two-pointers",
+   "count": 9
   },
   {
-   "id": "two-pointers",
+   "id": "math",
    "count": 8
   },
   {
@@ -5472,6 +5575,10 @@
    "count": 6
   },
   {
+   "id": "euler-tour",
+   "count": 6
+  },
+  {
    "id": "shortest-paths",
    "count": 6
   },
@@ -5481,10 +5588,6 @@
   },
   {
    "id": "dfs",
-   "count": 5
-  },
-  {
-   "id": "euler-tour",
    "count": 5
   },
   {
@@ -5548,6 +5651,10 @@
    "count": 3
   },
   {
+   "id": "offline-queries",
+   "count": 3
+  },
+  {
    "id": "sweep-line",
    "count": 3
   },
@@ -5564,15 +5671,15 @@
    "count": 2
   },
   {
+   "id": "centroid-decomposition",
+   "count": 2
+  },
+  {
    "id": "heap",
    "count": 2
   },
   {
    "id": "lazy-propagation",
-   "count": 2
-  },
-  {
-   "id": "offline-queries",
    "count": 2
   },
   {
@@ -5605,6 +5712,10 @@
   },
   {
    "id": "bipartite-matching",
+   "count": 1
+  },
+  {
+   "id": "centroid",
    "count": 1
   },
   {

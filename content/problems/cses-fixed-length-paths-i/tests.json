@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 2\n1 2\n2 3\n3 4\n3 5\n",
+      "output": "4\n"
+    },
+    { "id": "single", "kind": "edge", "title": "One node", "input": "1 1\n", "output": "0\n" },
+    {
+      "id": "edges",
+      "kind": "edge",
+      "title": "k = 1 counts the edges",
+      "input": "4 1\n1 2\n1 3\n1 4\n",
+      "output": "3\n"
+    },
+    {
+      "id": "too-long",
+      "kind": "edge",
+      "title": "k longer than any path",
+      "input": "3 3\n1 2\n2 3\n",
+      "output": "0\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["0\n", "9\n", "2\n", "2\n", "5\n", "0\n", "0\n", "2\n"]
+    },
+    {
+      "id": "random-small-deep",
+      "kind": "random",
+      "title": "Random small, long and thin",
+      "generator": "tree",
+      "params": { "n": 12, "nMin": 2, "w": 2 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["1\n", "4\n", "0\n", "0\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "tree",
+      "params": { "n": 1000, "w": 10 },
+      "seeds": [1, 2],
+      "expected": ["0\n", "0\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, random tree",
+      "generator": "tree",
+      "params": { "n": 200000, "k": 6 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["6328266\n"]
+    },
+    {
+      "id": "stress-deep",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a 5000-node spine",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "deep", "k": 2500 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["4001127\n"]
+    },
+    {
+      "id": "stress-brooms",
+      "kind": "stress",
+      "title": "n = 2·10⁵, chains of 2500 from one node",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "brooms", "k": 2500 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["7896919\n"]
+    },
+    {
+      "id": "stress-star",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a star",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "star", "k": 2 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["19999700001\n"]
+    },
+    {
+      "id": "stress-binary",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a complete binary tree",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "binary", "k": 20 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["148786428\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "tree",
+    "params": { "shape": "deep", "k": 1000 },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["99430\n", "399531\n", "1600001\n", "6405847\n"]
+  }
+}

@@ -164,10 +164,10 @@
         {"title": "Subtree Queries", "url": "https://cses.fi/problemset/task/1137", "cses": 1137, "problem": "cses-subtree-queries"},
         {"title": "Path Queries", "url": "https://cses.fi/problemset/task/1138", "cses": 1138, "problem": "cses-path-queries"},
         {"title": "Path Queries II", "url": "https://cses.fi/problemset/task/2134", "cses": 2134, "problem": "cses-path-queries-ii"},
-        {"title": "Distinct Colors", "url": "https://cses.fi/problemset/task/1139", "cses": 1139},
-        {"title": "Finding a Centroid", "url": "https://cses.fi/problemset/task/2079", "cses": 2079},
-        {"title": "Fixed-Length Paths I", "url": "https://cses.fi/problemset/task/2080", "cses": 2080},
-        {"title": "Fixed-Length Paths II", "url": "https://cses.fi/problemset/task/2081", "cses": 2081}
+        {"title": "Distinct Colors", "url": "https://cses.fi/problemset/task/1139", "cses": 1139, "problem": "cses-distinct-colors"},
+        {"title": "Finding a Centroid", "url": "https://cses.fi/problemset/task/2079", "cses": 2079, "problem": "cses-finding-a-centroid"},
+        {"title": "Fixed-Length Paths I", "url": "https://cses.fi/problemset/task/2080", "cses": 2080, "problem": "cses-fixed-length-paths-i"},
+        {"title": "Fixed-Length Paths II", "url": "https://cses.fi/problemset/task/2081", "cses": 2081, "problem": "cses-fixed-length-paths-ii"}
       ]
     },
     {

@@ -1,0 +1,41 @@
+{
+  "id": "cses-fixed-length-paths-ii",
+  "title": "Fixed-Length Paths II",
+  "number": 148,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "trees",
+    "centroid-decomposition",
+    "two-pointers"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2081
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "As in Fixed-Length Paths I, use centroid decomposition: count the paths through each centroid c, then recurse into the parts.",
+    "Count with \"at most\" instead of \"between\": paths with k₁ … k₂ edges = f(k₂) − f(k₁ − 1), where f(x) counts paths with at most x edges.",
+    "Paths through c with at most x edges = pairs (u, v) of the whole component with dist(c, u) + dist(c, v) ≤ x, minus such pairs inside the same part. A BFS lists distances in sorted order, so each count is a two-pointer sweep."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "cses-finding-a-centroid",
+  "title": "Finding a Centroid",
+  "number": 146,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "trees",
+    "centroid"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2079
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Root the tree at node 1 and compute subtree sizes. Removing v leaves its children's subtrees and the \"upper\" part with n − size(v) nodes.",
+    "Start at the root. If some child has a subtree larger than n/2, step into it (there is at most one); the upper part you leave behind has fewer than n/2 nodes.",
+    "Stop when no child is larger than n/2: that node is a centroid."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

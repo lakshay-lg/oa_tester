@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5\n1 2\n2 3\n3 4\n3 5\n",
+      "explanation": "Node 3 leaves parts of 2, 1 and 1 nodes."
+    },
+    { "id": "single", "kind": "edge", "title": "One node", "input": "1\n" },
+    { "id": "two", "kind": "edge", "title": "Two nodes: both are centroids", "input": "2\n1 2\n" },
+    {
+      "id": "path",
+      "kind": "edge",
+      "title": "A path of six nodes: two centroids",
+      "input": "6\n1 2\n2 3\n3 4\n4 5\n5 6\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "random-small-deep",
+      "kind": "random",
+      "title": "Random small, long and thin",
+      "generator": "tree",
+      "params": { "n": 12, "nMin": 2, "w": 2 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "tree",
+      "params": { "n": 1000, "w": 10 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵, random tree",
+      "generator": "tree",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-deep",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a 5000-node spine",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "deep" },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-brooms",
+      "kind": "stress",
+      "title": "n = 2·10⁵, chains of 2500 from one node",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "brooms" },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-star",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a star",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "star" },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-binary",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a complete binary tree",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "binary" },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "tree",
+    "params": { "shape": "deep" },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1
+  }
+}

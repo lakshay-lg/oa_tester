@@ -1,0 +1,41 @@
+{
+  "id": "cses-distinct-colors",
+  "title": "Distinct Colors",
+  "number": 145,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "euler-tour",
+    "offline-queries"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1139
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Collecting the colors of every subtree separately is O(n²) on a long path.",
+    "Flatten the tree with a DFS preorder: every subtree becomes a contiguous block of the color array, so the question becomes \"distinct values in a range\", asked n times.",
+    "Answer all the ranges offline as in Distinct Values Queries: sweep positions left to right, keep a Fenwick tree with a 1 at each color's latest position, and answer the ranges ending at the current position. (Small-to-large merging of sets also works.)"
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}
