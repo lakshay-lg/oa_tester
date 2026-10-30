@@ -1,0 +1,42 @@
+{
+  "id": "cses-round-trip-ii",
+  "title": "Round Trip II",
+  "number": 85,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "dfs",
+    "cycles"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1678
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "You need a directed cycle. In a DFS, colour cities white (unvisited), grey (on the current path) and black (finished).",
+    "A flight to a grey city closes a cycle: that city is an ancestor on the current DFS path. A flight to a black city never does.",
+    "Keep each city's parent on the DFS path and walk back from the current city to the grey one to list the cycle."
+  ],
+  "notes": [
+    "No path in the tests has more than 5000 nodes, so a recursive DFS stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have longer paths; check there too."
+  ]
+}

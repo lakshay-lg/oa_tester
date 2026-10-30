@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 5\n1 3\n2 1\n2 4\n3 2\n3 4\n",
+      "output": "4\n2 1 3 2\n",
+      "explanation": "Any valid round trip is accepted."
+    },
+    {
+      "id": "two",
+      "kind": "edge",
+      "title": "Two cities flying to each other",
+      "input": "2 2\n1 2\n2 1\n",
+      "output": "3\n1 2 1\n"
+    },
+    {
+      "id": "dag",
+      "kind": "edge",
+      "title": "No cycle",
+      "input": "3 3\n1 2\n2 3\n1 3\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "finished",
+      "kind": "edge",
+      "title": "A visited city that is not on the path",
+      "input": "4 4\n1 2\n1 3\n3 2\n2 4\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "late",
+      "kind": "edge",
+      "title": "A cycle far from city 1",
+      "input": "5 4\n1 2\n3 4\n4 5\n5 3\n",
+      "output": "4\n3 4 5 3\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small DAGs",
+      "generator": "layered",
+      "params": { "n": 8, "nMin": 2, "m": 10, "layers": 4, "ends": 0 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "random-cycles",
+      "kind": "random",
+      "title": "Random small with back flights",
+      "generator": "layered",
+      "params": { "n": 8, "nMin": 2, "m": 10, "layers": 4, "ends": 0, "back": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 500, one back flight",
+      "generator": "layered",
+      "params": { "n": 500, "m": 1500, "layers": 100, "ends": 0, "back": 1 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-dag",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵, no cycle",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 200000, "layers": 5000, "ends": 0 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-one-back",
+      "kind": "stress",
+      "title": "n = 10⁵, one back flight",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 200000, "layers": 2500, "ends": 0, "back": 1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-shallow",
+      "kind": "stress",
+      "title": "n = 10⁵, 10 layers, back flights",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 200000, "layers": 10, "ends": 0, "back": 50 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "layered",
+    "params": { "m": 200000, "layers": 2500, "ends": 0 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1
+  }
+}

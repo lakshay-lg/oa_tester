@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 5\n1 4 5\n1 2 4\n2 4 5\n1 3 2\n3 4 3\n",
+      "output": "5 2 1 2\n",
+      "explanation": "1 → 4 and 1 → 3 → 4 both cost 5, with one and two flights."
+    },
+    {
+      "id": "one-city",
+      "kind": "edge",
+      "title": "n = 1",
+      "input": "1 1\n1 1 7\n",
+      "output": "0 1 0 0\n",
+      "note": "the empty route"
+    },
+    {
+      "id": "parallel",
+      "kind": "edge",
+      "title": "Parallel cheapest flights",
+      "input": "2 3\n1 2 4\n1 2 4\n1 2 5\n",
+      "output": "4 2 1 1\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Price over 32 bits",
+      "input": "3 2\n1 2 1000000000\n2 3 1000000000\n",
+      "output": "2000000000 1 2 2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small, small prices",
+      "generator": "random",
+      "params": { "n": 7, "nMin": 2, "m": 12, "cMax": 3 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["6 1 4 4\n", "1 1 1 1\n", "2 1 2 2\n", "4 1 2 2\n", "5 1 2 2\n", "1 1 1 1\n", "2 2 1 1\n", "1 4 1 1\n"]
+    },
+    {
+      "id": "random-diamonds",
+      "kind": "random",
+      "title": "6 diamonds",
+      "generator": "diamonds",
+      "params": { "d": 6 },
+      "seeds": [1],
+      "expected": ["12 729 6 12\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵, prices 1 to 3",
+      "generator": "random",
+      "params": { "n": 100000, "m": 200000, "cMax": 3 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["7 1 4 4\n"]
+    },
+    {
+      "id": "stress-diamonds",
+      "kind": "stress",
+      "title": "33 333 diamonds",
+      "generator": "diamonds",
+      "params": { "d": 33333 },
+      "seeds": [1],
+      "brute": false,
+      "note": "3³³³³³ cheapest routes",
+      "expected": ["66666 10335369 33333 66666\n"]
+    },
+    {
+      "id": "stress-wide",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵, large prices",
+      "generator": "random",
+      "params": { "n": 100000, "m": 200000, "via": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["6637311718 1 16 16\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "cMax": 3 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1,
+    "expected": ["10 1 4 4\n", "9 1 4 4\n", "8 1 4 4\n", "8 1 4 4\n"]
+  }
+}

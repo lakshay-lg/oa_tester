@@ -1,0 +1,39 @@
+{
+  "id": "cses-investigation",
+  "title": "Investigation",
+  "number": 89,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "dijkstra",
+    "dynamic-programming"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1202
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + m) log n)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Run Dijkstra from city 1. All prices are positive, so every predecessor of a city on a cheapest route is finalized before the city itself.",
+    "Next to dist[v], keep count[v] (cheapest routes, modulo 10⁹ + 7), fewest[v] and most[v] (flights on a cheapest route).",
+    "Relaxing v → u with price c: if dist[v] + c is smaller, copy v's values plus one flight; if equal, add count[v] and take the min and the max."
+  ],
+  "notes": []
+}

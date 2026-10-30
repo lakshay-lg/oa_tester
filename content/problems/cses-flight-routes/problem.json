@@ -1,0 +1,39 @@
+{
+  "id": "cses-flight-routes",
+  "title": "Flight Routes",
+  "number": 84,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "dijkstra",
+    "shortest-paths"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1196
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(k·m log(k·m))",
+    "space": "O(k·m)"
+  },
+  "hints": [
+    "In Dijkstra each city is finalized the first time it leaves the queue. Here you want the k cheapest arrivals at the last city, routes may repeat cities.",
+    "Let every city leave the queue up to k times. The j-th time city v is popped, its cost is the j-th cheapest way to reach v.",
+    "Pops beyond the k-th for a city can never help, because each route to n extends one of the k cheapest routes to the city before it. Collect the costs of the first k pops of city n."
+  ],
+  "notes": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "cses-longest-flight-route",
+  "title": "Longest Flight Route",
+  "number": 87,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "topological-sort",
+    "dynamic-programming"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1680
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "There are no cycles, so the cities can be put in a topological order, and every route follows that order.",
+    "best[v] = the most cities on a route from 1 to v. Going through cities in topological order, best[u] = max(best[v] + 1) over flights v → u from cities reachable from 1.",
+    "Remember which v gave the maximum, then walk those links back from n."
+  ],
+  "notes": [
+    "No path in the tests has more than 5000 nodes, so a recursive DFS stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have longer paths; check there too."
+  ]
+}

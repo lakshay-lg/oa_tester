@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n1 2\n3 1\n4 5\n",
+      "output": "3 4 1 5 2\n",
+      "explanation": "Any valid order is accepted."
+    },
+    {
+      "id": "one",
+      "kind": "edge",
+      "title": "One course",
+      "input": "1 1\n1 1\n",
+      "output": "IMPOSSIBLE\n",
+      "note": "a course required before itself"
+    },
+    {
+      "id": "cycle",
+      "kind": "edge",
+      "title": "Courses waiting on each other",
+      "input": "3 3\n1 2\n2 3\n3 1\n",
+      "output": "IMPOSSIBLE\n"
+    },
+    {
+      "id": "duplicates",
+      "kind": "edge",
+      "title": "A repeated requirement",
+      "input": "2 2\n2 1\n2 1\n",
+      "output": "2 1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "layered",
+      "params": { "n": 8, "nMin": 1, "m": 10, "layers": 4, "ends": 0 },
+      "seeds": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "id": "random-cyclic",
+      "kind": "random",
+      "title": "Random small with a cycle",
+      "generator": "layered",
+      "params": { "n": 8, "nMin": 2, "m": 10, "layers": 4, "ends": 0, "back": 1 },
+      "seeds": [1, 2, 3, 4]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 1000",
+      "generator": "layered",
+      "params": { "n": 1000, "m": 3000, "layers": 200, "ends": 0 },
+      "seeds": [1, 2]
+    },
+    {
+      "id": "stress-dag",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 200000, "layers": 5000, "ends": 0 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-chain",
+      "kind": "stress",
+      "title": "n = 10⁵, a chain through 5000 layers",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 100000, "layers": 5000, "ends": 0, "chain": 1 },
+      "seeds": [1],
+      "brute": false
+    },
+    {
+      "id": "stress-cycle",
+      "kind": "stress",
+      "title": "n = 10⁵, one cycle",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 200000, "layers": 2500, "ends": 0, "back": 1 },
+      "seeds": [1],
+      "brute": false
+    }
+  ],
+  "scaling": {
+    "generator": "layered",
+    "params": { "m": 200000, "layers": 5000, "ends": 0 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1
+  }
+}

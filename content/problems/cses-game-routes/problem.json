@@ -1,0 +1,41 @@
+{
+  "id": "cses-game-routes",
+  "title": "Game Routes",
+  "number": 88,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "topological-sort",
+    "dynamic-programming"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1681
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "There are no cycles, so the number of ways to reach a level only depends on the levels before it in a topological order.",
+    "ways[1] = 1; for every teleporter v → u taken in topological order of v, add ways[v] to ways[u].",
+    "Reduce modulo 10⁹ + 7 at every addition."
+  ],
+  "notes": [
+    "No path in the tests has more than 5000 nodes, so a recursive DFS stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have longer paths; check there too."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "cses-course-schedule",
+  "title": "Course Schedule",
+  "number": 86,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "topological-sort"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1679
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "This is a topological order of the requirement graph. It exists exactly when the graph has no cycle.",
+    "Kahn's algorithm: count the unmet requirements of each course, start with the courses that have none, and when a course is taken, lower the count of every course it unlocks.",
+    "If fewer than n courses get taken, the rest are stuck on a cycle: print IMPOSSIBLE."
+  ],
+  "notes": [
+    "No path in the tests has more than 5000 nodes, so a recursive DFS stays within this browser's stack (about 10⁴ nested calls). CSES's own tests have longer paths; check there too."
+  ]
+}

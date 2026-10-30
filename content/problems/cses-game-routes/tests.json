@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 5\n1 2\n2 4\n1 3\n3 4\n1 4\n",
+      "output": "3\n"
+    },
+    {
+      "id": "unreachable",
+      "kind": "edge",
+      "title": "Level n cannot be reached",
+      "input": "3 1\n2 3\n",
+      "output": "0\n"
+    },
+    {
+      "id": "parallel",
+      "kind": "edge",
+      "title": "Parallel teleporters",
+      "input": "2 3\n1 2\n1 2\n1 2\n",
+      "output": "3\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "layered",
+      "params": { "n": 8, "nMin": 2, "m": 12, "layers": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1\n", "1\n", "2\n", "3\n", "2\n", "1\n", "1\n", "2\n"]
+    },
+    {
+      "id": "random-diamonds",
+      "kind": "random",
+      "title": "10 diamonds",
+      "generator": "diamonds",
+      "params": { "d": 10 },
+      "seeds": [1],
+      "note": "2¹⁰ routes",
+      "expected": ["1024\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 200000, "layers": 5000, "chain": 1 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["356246704\n"]
+    },
+    {
+      "id": "stress-diamonds",
+      "kind": "stress",
+      "title": "2400 diamonds in a row",
+      "generator": "diamonds",
+      "params": { "d": 2400 },
+      "seeds": [1],
+      "brute": false,
+      "note": "2²⁴⁰⁰ routes; paths stay under 5000 levels",
+      "expected": ["509042474\n"]
+    },
+    {
+      "id": "stress-shallow",
+      "kind": "stress",
+      "title": "n = 10⁵, only 20 layers",
+      "generator": "layered",
+      "params": { "n": 100000, "m": 200000, "layers": 20 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["0\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "layered",
+    "params": { "m": 200000, "layers": 5000, "chain": 1 },
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1,
+    "expected": ["953333943\n", "712782272\n", "102077455\n", "913872370\n"]
+  }
+}
