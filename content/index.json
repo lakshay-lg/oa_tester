@@ -1,5 +1,5 @@
 {
- "version": "65c43cfc595e",
+ "version": "b9186c7c4dcb",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -1983,6 +1983,164 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-monsters",
+   "number": 78,
+   "title": "Monsters",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "bfs",
+    "grids"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1194,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-shortest-routes-i",
+   "number": 79,
+   "title": "Shortest Routes I",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "easy",
+   "topics": [
+    "graphs",
+    "dijkstra",
+    "shortest-paths"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1671,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-shortest-routes-ii",
+   "number": 80,
+   "title": "Shortest Routes II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "floyd-warshall",
+    "shortest-paths"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1672,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-high-score",
+   "number": 81,
+   "title": "High Score",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "bellman-ford",
+    "shortest-paths"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1673,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-flight-discount",
+   "number": 82,
+   "title": "Flight Discount",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "graphs",
+    "dijkstra",
+    "shortest-paths"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1195,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-cycle-finding",
+   "number": 83,
+   "title": "Cycle Finding",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "graphs",
+    "bellman-ford",
+    "cycles"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Graph Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md",
+    "checker.js"
+   ],
+   "cses": 1197,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -2549,7 +2707,7 @@
      "id": "graph-algorithms",
      "title": "Graph Algorithms",
      "count": 36,
-     "built": 6,
+     "built": 12,
      "items": [
       {
        "title": "Counting Rooms",
@@ -2590,37 +2748,37 @@
       {
        "title": "Monsters",
        "url": "https://cses.fi/problemset/task/1194",
-       "problem": null,
+       "problem": "cses-monsters",
        "cses": 1194
       },
       {
        "title": "Shortest Routes I",
        "url": "https://cses.fi/problemset/task/1671",
-       "problem": null,
+       "problem": "cses-shortest-routes-i",
        "cses": 1671
       },
       {
        "title": "Shortest Routes II",
        "url": "https://cses.fi/problemset/task/1672",
-       "problem": null,
+       "problem": "cses-shortest-routes-ii",
        "cses": 1672
       },
       {
        "title": "High Score",
        "url": "https://cses.fi/problemset/task/1673",
-       "problem": null,
+       "problem": "cses-high-score",
        "cses": 1673
       },
       {
        "title": "Flight Discount",
        "url": "https://cses.fi/problemset/task/1195",
-       "problem": null,
+       "problem": "cses-flight-discount",
        "cses": 1195
       },
       {
        "title": "Cycle Finding",
        "url": "https://cses.fi/problemset/task/1197",
-       "problem": null,
+       "problem": "cses-cycle-finding",
        "cses": 1197
       },
       {
@@ -3649,7 +3807,7 @@
     }
    ],
    "count": 231,
-   "built": 64
+   "built": 70
   }
  ],
  "companies": [
@@ -3698,6 +3856,10 @@
    "count": 18
   },
   {
+   "id": "graphs",
+   "count": 13
+  },
+  {
    "id": "binary-search",
    "count": 9
   },
@@ -3712,10 +3874,6 @@
   {
    "id": "two-pointers",
    "count": 8
-  },
-  {
-   "id": "graphs",
-   "count": 7
   },
   {
    "id": "prefix-sums",
@@ -3734,16 +3892,20 @@
    "count": 6
   },
   {
+   "id": "bfs",
+   "count": 5
+  },
+  {
+   "id": "grids",
+   "count": 5
+  },
+  {
    "id": "knapsack",
    "count": 5
   },
   {
-   "id": "bfs",
-   "count": 4
-  },
-  {
-   "id": "grids",
-   "count": 4
+   "id": "shortest-paths",
+   "count": 5
   },
   {
    "id": "ordered-set",
@@ -3770,11 +3932,23 @@
    "count": 3
   },
   {
+   "id": "bellman-ford",
+   "count": 2
+  },
+  {
    "id": "bitmask-dp",
    "count": 2
   },
   {
+   "id": "cycles",
+   "count": 2
+  },
+  {
    "id": "dfs",
+   "count": 2
+  },
+  {
+   "id": "dijkstra",
    "count": 2
   },
   {
@@ -3814,11 +3988,11 @@
    "count": 1
   },
   {
-   "id": "cycles",
+   "id": "digit-dp",
    "count": 1
   },
   {
-   "id": "digit-dp",
+   "id": "floyd-warshall",
    "count": 1
   },
   {
@@ -3855,10 +4029,6 @@
   },
   {
    "id": "sets",
-   "count": 1
-  },
-  {
-   "id": "shortest-paths",
    "count": 1
   },
   {

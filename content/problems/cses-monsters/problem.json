@@ -1,0 +1,40 @@
+{
+  "id": "cses-monsters",
+  "title": "Monsters",
+  "number": 78,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "bfs",
+    "grids"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1194
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom",
+    "storeExpected": false
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(n·m)"
+  },
+  "hints": [
+    "A monster that can reach a square by time t can also be there at any later time: it can wait. So what matters is the earliest time any monster can reach each square.",
+    "Get those times with one breadth-first search started from all monsters at once.",
+    "Then run a BFS for yourself that only enters a square at a time strictly smaller than the monsters' time there. Stop at the first boundary square and rebuild the path."
+  ],
+  "notes": []
+}

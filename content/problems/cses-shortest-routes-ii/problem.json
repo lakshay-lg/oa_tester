@@ -1,0 +1,39 @@
+{
+  "id": "cses-shortest-routes-ii",
+  "title": "Shortest Routes II",
+  "number": 80,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "floyd-warshall",
+    "shortest-paths"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1672
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n³ + q)",
+    "space": "O(n²)"
+  },
+  "hints": [
+    "With n ≤ 500 and up to 10⁵ queries, compute all pairs of distances once, then answer each query from the table.",
+    "Floyd–Warshall: for every k, try every pair (i, j) through k: d[i][j] = min(d[i][j], d[i][k] + d[k][j]).",
+    "Keep the cheapest of parallel roads, start with d[i][i] = 0, and use an infinity that cannot overflow when two are added. Print −1 for infinite distances."
+  ],
+  "notes": []
+}

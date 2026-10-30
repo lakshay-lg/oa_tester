@@ -1,0 +1,39 @@
+{
+  "id": "cses-flight-discount",
+  "title": "Flight Discount",
+  "number": 82,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "dijkstra",
+    "shortest-paths"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1195
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + m) log n)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Think of a state as (city, coupon already used or not): 2n states.",
+    "From (v, 0) a flight of price c leads to (u, 0) for c or to (u, 1) for ⌊c/2⌋; from (v, 1) it only leads to (u, 1) for c.",
+    "Run Dijkstra on those states from (1, 0); the answer is the distance to (n, 1). Prices add up to 10¹⁴: 64-bit."
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cses-high-score",
+  "title": "High Score",
+  "number": 81,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "graphs",
+    "bellman-ford",
+    "shortest-paths"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1673
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Maximizing the score is a shortest-path problem with the signs flipped: scores can be negative, so use Bellman–Ford, not Dijkstra.",
+    "The score is unbounded exactly when a positive cycle can be reached from room 1 and can itself reach room n.",
+    "After n − 1 rounds, any further improvement comes from a positive cycle. Check whether a room improved in round n can be reached from 1 and can reach n."
+  ],
+  "notes": []
+}

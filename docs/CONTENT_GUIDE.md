@@ -379,8 +379,18 @@ built on this site also link to their problem here. Progress is "solved here" or
   ours to copy), with the same constraints and sample. Link back with the `cses` field, not by pasting.
 - Mode `stdio` with the exact CSES input and output format, so the exported file is accepted as is.
 - When CSES accepts any valid answer ("print any solution"), write `checker.js` and set
-  `"checker": { "type": "custom" }`.
+  `"checker": { "type": "custom" }`. On large tests the checker receives `expected: null` (big outputs are
+  stored as a hash), so a checker that must know the optimum (a shortest path's length, whether a cycle
+  exists) computes it itself and uses `"storeExpected": false`.
 - Add `"problem": "<id>"` to the sheet item.
+
+**Recursion depth.** In the browser, C++ recursion overflows at roughly 10⁴ nested calls (about 11 000 for a
+typical DFS frame), far below what CSES allows. For problems whose usual solution is a recursive DFS
+(components, cycles, topological order, SCC, Euler tours, functional graphs), shape the largest tests so
+recursion stays at or below about 5000 levels: components or groups of at most 5000 nodes, DAGs with paths of
+at most 5000, Euler tests with up to about 5000 edges. Say so in `notes` and in the editorial's pitfalls.
+Problems usually solved iteratively (grids with BFS, shortest paths, union-find) keep full-size tests, and
+their editorial warns when a recursive approach would overflow.
 
 ## 7. Commands
 

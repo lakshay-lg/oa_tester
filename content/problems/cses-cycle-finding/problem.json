@@ -1,0 +1,39 @@
+{
+  "id": "cses-cycle-finding",
+  "title": "Cycle Finding",
+  "number": 83,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "graphs",
+    "bellman-ford",
+    "cycles"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1197
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "custom"
+  },
+  "complexity": {
+    "time": "O(n·m)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "Bellman–Ford detects negative cycles: if an edge can still be relaxed after n − 1 rounds, one exists.",
+    "The cycle may be anywhere, not only reachable from node 1: start every distance at 0, as if a new source had a 0-length edge to every node.",
+    "Remember for each node the edge that last improved it. From a node improved in round n, step back n times along those edges to land on the cycle, then walk it once."
+  ],
+  "notes": []
+}

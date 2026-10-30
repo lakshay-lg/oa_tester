@@ -1,0 +1,39 @@
+{
+  "id": "cses-shortest-routes-i",
+  "title": "Shortest Routes I",
+  "number": 79,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "easy",
+  "topics": [
+    "graphs",
+    "dijkstra",
+    "shortest-paths"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Graph Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1671
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + m) log n)",
+    "space": "O(n + m)"
+  },
+  "hints": [
+    "All flight lengths are positive: this is single-source shortest paths, Dijkstra's algorithm.",
+    "Keep a priority queue of (distance, city). When you pop a city whose distance is already smaller than the popped one, skip the entry.",
+    "Distances reach 10⁵ · 10⁹ = 10¹⁴: use 64-bit integers."
+  ],
+  "notes": []
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3 4\n1 2 3\n2 3 1\n1 3 7\n2 1 5\n",
+      "output": "2\n",
+      "explanation": "1 → 2 with the coupon (1), then 2 → 3 (1)."
+    },
+    {
+      "id": "one-flight",
+      "kind": "edge",
+      "title": "One flight",
+      "input": "2 1\n1 2 9\n",
+      "output": "4\n"
+    },
+    {
+      "id": "not-cheapest",
+      "kind": "edge",
+      "title": "The coupon changes the best route",
+      "input": "3 3\n1 2 1\n2 3 1\n1 3 3\n",
+      "output": "1\n"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Prices over 32 bits",
+      "input": "3 2\n1 2 1000000000\n2 3 1000000000\n",
+      "output": "1500000000\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 2, "m": 14, "cMax": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3\n", "32\n", "3\n", "9\n", "5\n", "1\n", "1\n", "5\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 300",
+      "generator": "random",
+      "params": { "n": 300, "m": 1000 },
+      "seeds": [1, 2],
+      "expected": ["1802566779\n", "255679653\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 10⁵, m = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 100000, "m": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["4684460823\n"]
+    },
+    {
+      "id": "stress-chain",
+      "kind": "stress",
+      "title": "n = 10⁵ chain",
+      "generator": "chain",
+      "params": { "n": 100000 },
+      "seeds": [1],
+      "brute": false,
+      "note": "prices up to 10¹⁴",
+      "expected": ["500000000\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [12500, 25000, 50000, 100000],
+    "seed": 1,
+    "expected": ["3942062088\n", "3839190549\n", "3602371529\n", "7476442137\n"]
+  }
+}
