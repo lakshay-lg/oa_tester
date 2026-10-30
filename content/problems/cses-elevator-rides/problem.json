@@ -1,0 +1,38 @@
+{
+  "id": "cses-elevator-rides",
+  "title": "Elevator Rides",
+  "number": 68,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "dynamic-programming",
+    "bitmask-dp"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1653
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(2ⁿ·n)",
+    "space": "O(2ⁿ)"
+  },
+  "hints": [
+    "n ≤ 20 suggests a DP over subsets of people: 2²⁰ ≈ 10⁶ states.",
+    "For a set S of people already taken up, keep the best pair (rides used, weight in the last ride): fewer rides first, then a lighter last ride.",
+    "Adding a person p not in S: if p fits into the last ride, (r, w + wₚ); otherwise p starts a new ride, (r + 1, wₚ). Start from (1, 0) for the empty set."
+  ],
+  "notes": []
+}

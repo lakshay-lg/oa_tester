@@ -1,0 +1,38 @@
+{
+  "id": "cses-counting-tilings",
+  "title": "Counting Tilings",
+  "number": 69,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "dynamic-programming",
+    "bitmask-dp"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2181
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n·m·2ⁿ)",
+    "space": "O(2ⁿ)"
+  },
+  "hints": [
+    "Fill the grid column by column. What matters about the part already filled is which cells of the next column are already covered by horizontal tiles sticking out of it.",
+    "That is an n-bit mask, so count the fillings for each mask: about 1000 columns × 1024 masks.",
+    "Go cell by cell inside a column (a \"broken profile\"): at a free cell, place a horizontal tile (it sticks into the next column) or a vertical tile with the free cell below."
+  ],
+  "notes": []
+}

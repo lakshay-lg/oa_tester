@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "10\n20 15 17 35 25 40 12 19 13 12\n",
+      "output": "5\n",
+      "explanation": "40 → 35 → 20 → 17 → 15."
+    },
+    { "id": "one", "kind": "edge", "title": "One mountain", "input": "1\n7\n", "output": "1\n" },
+    {
+      "id": "equal",
+      "kind": "edge",
+      "title": "Equal heights cannot glide",
+      "input": "3\n5 5 5\n",
+      "output": "1\n"
+    },
+    {
+      "id": "increasing",
+      "kind": "edge",
+      "title": "Increasing heights",
+      "input": "5\n1 2 3 4 5\n",
+      "output": "5\n"
+    },
+    { "id": "peak", "kind": "edge", "title": "One peak", "input": "5\n1 3 5 3 1\n", "output": "3\n" },
+    {
+      "id": "blocked",
+      "kind": "edge",
+      "title": "An equal mountain in between blocks the glide",
+      "input": "3\n4 4 1\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 10, "nMin": 1, "hi": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3\n", "2\n", "3\n", "3\n", "4\n", "2\n", "4\n", "2\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n up to 60",
+      "generator": "random",
+      "params": { "n": 60, "nMin": 30, "hi": 50 },
+      "seeds": [1, 2],
+      "expected": ["9\n", "9\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["40\n"]
+    },
+    {
+      "id": "stress-increasing",
+      "kind": "stress",
+      "title": "n = 2·10⁵, increasing",
+      "generator": "shaped",
+      "params": { "n": 200000, "shape": "inc" },
+      "seeds": [1],
+      "brute": false,
+      "note": "answer n",
+      "expected": ["200000\n"]
+    },
+    {
+      "id": "stress-same",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all equal",
+      "generator": "shaped",
+      "params": { "n": 200000, "shape": "same" },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1\n"]
+    },
+    {
+      "id": "stress-valley",
+      "kind": "stress",
+      "title": "n = 2·10⁵, a valley",
+      "generator": "shaped",
+      "params": { "n": 200000, "shape": "valley" },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["200000\n"]
+    },
+    {
+      "id": "stress-low",
+      "kind": "stress",
+      "title": "n = 2·10⁵, heights up to 10",
+      "generator": "random",
+      "params": { "n": 200000, "hi": 10 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["10\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["39\n", "40\n", "43\n", "44\n"]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cses-increasing-subsequence-ii",
+  "title": "Increasing Subsequence II",
+  "number": 71,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "dynamic-programming",
+    "fenwick-tree",
+    "coordinate-compression"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1748
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Let end[i] be the number of increasing subsequences whose last element is at position i: 1 (xᵢ alone) plus end[j] for every earlier j with xⱼ < xᵢ.",
+    "That sum runs over the elements already seen with a smaller value: a prefix sum over values.",
+    "Compress the values to ranks and keep a Fenwick tree over ranks: query the prefix below xᵢ, then add end[i] at xᵢ. The answer is the sum of all end[i]."
+  ],
+  "notes": []
+}

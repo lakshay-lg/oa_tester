@@ -1,0 +1,67 @@
+{
+  "cases": [
+    { "id": "ex1", "kind": "example", "title": "Sample", "input": "123 321\n", "output": "171\n" },
+    { "id": "zero", "kind": "edge", "title": "Only 0", "input": "0 0\n", "output": "1\n" },
+    {
+      "id": "one-digit",
+      "kind": "edge",
+      "title": "All one-digit numbers",
+      "input": "0 9\n",
+      "output": "10\n"
+    },
+    { "id": "ten-eleven", "kind": "edge", "title": "10 and 11", "input": "10 11\n", "output": "1\n" },
+    { "id": "eleven", "kind": "edge", "title": "Only 11", "input": "11 11\n", "output": "0\n" },
+    {
+      "id": "max",
+      "kind": "edge",
+      "title": "Only 10¹⁸",
+      "input": "1000000000000000000 1000000000000000000\n",
+      "output": "0\n"
+    },
+    {
+      "id": "full",
+      "kind": "stress",
+      "title": "The whole range 0 … 10¹⁸",
+      "input": "0 1000000000000000000\n",
+      "output": "168856464709124011\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random ranges below 10⁵",
+      "generator": "random",
+      "params": { "lo": "0", "hi": "100000", "len": 1000 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["529\n", "0\n", "423\n", "90\n", "353\n", "725\n", "356\n", "674\n"]
+    },
+    {
+      "id": "random-big",
+      "kind": "random",
+      "title": "Short ranges of huge numbers",
+      "generator": "random",
+      "params": { "len": 100000 },
+      "seeds": [1, 2],
+      "expected": ["40255\n", "4390\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "Random wide ranges",
+      "generator": "random",
+      "params": {},
+      "seeds": [1, 2, 3],
+      "brute": false,
+      "expected": ["91026757178289819\n", "9253521333263484\n", "58089830746509981\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "digits",
+    "params": {},
+    "sizeParam": "digits",
+    "sizes": [3, 6, 12, 18],
+    "seed": 1,
+    "expected": ["273\n", "44594\n", "159531148026\n", "69820046087118426\n"]
+  }
+}

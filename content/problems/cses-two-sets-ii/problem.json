@@ -1,0 +1,39 @@
+{
+  "id": "cses-two-sets-ii",
+  "title": "Two Sets II",
+  "number": 64,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "knapsack",
+    "combinatorics"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1093
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n³)",
+    "space": "O(n²)"
+  },
+  "hints": [
+    "The total is n(n + 1)/2. If it is odd there is no split; otherwise each set must add up to half of it.",
+    "Count the subsets with sum S/2 with a subset-sum table: for each number k, ways[s] += ways[s − k], going downwards over s.",
+    "Every split is found twice, once from each side. Run the table over 1 … n − 1 only, so that n always lands in the other set, or multiply by the inverse of 2."
+  ],
+  "notes": []
+}

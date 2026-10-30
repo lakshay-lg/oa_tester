@@ -1,5 +1,5 @@
 {
- "version": "39568d64f2f8",
+ "version": "d9650ce37930",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -1617,6 +1617,211 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-two-sets-ii",
+   "number": 64,
+   "title": "Two Sets II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "knapsack",
+    "combinatorics"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1093,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-mountain-range",
+   "number": 65,
+   "title": "Mountain Range",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "dynamic-programming",
+    "monotonic-stack",
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 3314,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-increasing-subsequence",
+   "number": 66,
+   "title": "Increasing Subsequence",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "binary-search"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1145,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-projects",
+   "number": 67,
+   "title": "Projects",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "dynamic-programming",
+    "binary-search",
+    "intervals"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1140,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-elevator-rides",
+   "number": 68,
+   "title": "Elevator Rides",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "dynamic-programming",
+    "bitmask-dp"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1653,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-counting-tilings",
+   "number": 69,
+   "title": "Counting Tilings",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "dynamic-programming",
+    "bitmask-dp"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2181,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-counting-numbers",
+   "number": 70,
+   "title": "Counting Numbers",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "dynamic-programming",
+    "digit-dp",
+    "math"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2220,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-increasing-subsequence-ii",
+   "number": 71,
+   "title": "Increasing Subsequence II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "dynamic-programming",
+    "fenwick-tree",
+    "coordinate-compression"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Dynamic Programming",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1748,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -2037,7 +2242,7 @@
      "id": "dynamic-programming",
      "title": "Dynamic Programming",
      "count": 23,
-     "built": 15,
+     "built": 23,
      "items": [
       {
        "title": "Dice Combinations",
@@ -2132,49 +2337,49 @@
       {
        "title": "Two Sets II",
        "url": "https://cses.fi/problemset/task/1093",
-       "problem": null,
+       "problem": "cses-two-sets-ii",
        "cses": 1093
       },
       {
        "title": "Mountain Range",
        "url": "https://cses.fi/problemset/task/3314",
-       "problem": null,
+       "problem": "cses-mountain-range",
        "cses": 3314
       },
       {
        "title": "Increasing Subsequence",
        "url": "https://cses.fi/problemset/task/1145",
-       "problem": null,
+       "problem": "cses-increasing-subsequence",
        "cses": 1145
       },
       {
        "title": "Projects",
        "url": "https://cses.fi/problemset/task/1140",
-       "problem": null,
+       "problem": "cses-projects",
        "cses": 1140
       },
       {
        "title": "Elevator Rides",
        "url": "https://cses.fi/problemset/task/1653",
-       "problem": null,
+       "problem": "cses-elevator-rides",
        "cses": 1653
       },
       {
        "title": "Counting Tilings",
        "url": "https://cses.fi/problemset/task/2181",
-       "problem": null,
+       "problem": "cses-counting-tilings",
        "cses": 2181
       },
       {
        "title": "Counting Numbers",
        "url": "https://cses.fi/problemset/task/2220",
-       "problem": null,
+       "problem": "cses-counting-numbers",
        "cses": 2220
       },
       {
        "title": "Increasing Subsequence II",
        "url": "https://cses.fi/problemset/task/1748",
-       "problem": null,
+       "problem": "cses-increasing-subsequence-ii",
        "cses": 1748
       }
      ]
@@ -3283,7 +3488,7 @@
     }
    ],
    "count": 231,
-   "built": 50
+   "built": 58
   }
  ],
  "companies": [
@@ -3321,7 +3526,7 @@
  "topics": [
   {
    "id": "dynamic-programming",
-   "count": 19
+   "count": 27
   },
   {
    "id": "greedy",
@@ -3332,40 +3537,40 @@
    "count": 18
   },
   {
+   "id": "binary-search",
+   "count": 9
+  },
+  {
    "id": "hashing",
    "count": 9
+  },
+  {
+   "id": "math",
+   "count": 8
   },
   {
    "id": "two-pointers",
    "count": 8
   },
   {
-   "id": "binary-search",
-   "count": 7
-  },
-  {
-   "id": "math",
-   "count": 7
-  },
-  {
    "id": "prefix-sums",
    "count": 7
+  },
+  {
+   "id": "combinatorics",
+   "count": 6
+  },
+  {
+   "id": "intervals",
+   "count": 6
   },
   {
    "id": "sliding-window",
    "count": 6
   },
   {
-   "id": "combinatorics",
-   "count": 5
-  },
-  {
-   "id": "intervals",
-   "count": 5
-  },
-  {
    "id": "knapsack",
-   "count": 4
+   "count": 5
   },
   {
    "id": "ordered-set",
@@ -3380,15 +3585,19 @@
    "count": 3
   },
   {
+   "id": "coordinate-compression",
+   "count": 3
+  },
+  {
+   "id": "fenwick-tree",
+   "count": 3
+  },
+  {
    "id": "strings",
    "count": 3
   },
   {
-   "id": "coordinate-compression",
-   "count": 2
-  },
-  {
-   "id": "fenwick-tree",
+   "id": "bitmask-dp",
    "count": 2
   },
   {
@@ -3397,6 +3606,10 @@
   },
   {
    "id": "heap",
+   "count": 2
+  },
+  {
+   "id": "monotonic-stack",
    "count": 2
   },
   {
@@ -3420,6 +3633,10 @@
    "count": 1
   },
   {
+   "id": "digit-dp",
+   "count": 1
+  },
+  {
    "id": "game-theory",
    "count": 1
   },
@@ -3440,10 +3657,6 @@
    "count": 1
   },
   {
-   "id": "monotonic-stack",
-   "count": 1
-  },
-  {
    "id": "parity",
    "count": 1
   },
@@ -3453,6 +3666,10 @@
   },
   {
    "id": "queues",
+   "count": 1
+  },
+  {
+   "id": "segment-tree",
    "count": 1
   },
   {

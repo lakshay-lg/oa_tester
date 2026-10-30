@@ -1,0 +1,38 @@
+{
+  "id": "cses-increasing-subsequence",
+  "title": "Increasing Subsequence",
+  "number": 66,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "binary-search"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1145
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "The O(n²) DP (the longest subsequence ending at each position) is too slow for 2·10⁵.",
+    "Keep tails[k]: the smallest possible last value of an increasing subsequence of length k + 1 so far. It is strictly increasing in k.",
+    "For each x, replace the first tail that is ≥ x (lower_bound), or append x if there is none. The answer is the number of tails."
+  ],
+  "notes": []
+}

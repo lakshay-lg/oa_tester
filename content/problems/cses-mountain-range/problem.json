@@ -1,0 +1,39 @@
+{
+  "id": "cses-mountain-range",
+  "title": "Mountain Range",
+  "number": 65,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "dynamic-programming",
+    "monotonic-stack",
+    "segment-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 3314
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "From mountain i you can reach exactly the mountains strictly between the nearest mountain to its left and the nearest to its right that are at least as tall as i.",
+    "Every glide goes to a lower mountain, so handle the mountains from lowest to highest: best(i) = 1 + the largest best over that range.",
+    "Find the two boundaries with a monotonic stack, and the range maximum with a segment tree, storing best(i) at position i once it is known."
+  ],
+  "notes": []
+}

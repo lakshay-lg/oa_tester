@@ -65,14 +65,14 @@
         {"title": "Minimal Grid Path", "url": "https://cses.fi/problemset/task/3359", "cses": 3359, "problem": "cses-minimal-grid-path"},
         {"title": "Money Sums", "url": "https://cses.fi/problemset/task/1745", "cses": 1745, "problem": "cses-money-sums"},
         {"title": "Removal Game", "url": "https://cses.fi/problemset/task/1097", "cses": 1097, "problem": "cses-removal-game"},
-        {"title": "Two Sets II", "url": "https://cses.fi/problemset/task/1093", "cses": 1093},
-        {"title": "Mountain Range", "url": "https://cses.fi/problemset/task/3314", "cses": 3314},
-        {"title": "Increasing Subsequence", "url": "https://cses.fi/problemset/task/1145", "cses": 1145},
-        {"title": "Projects", "url": "https://cses.fi/problemset/task/1140", "cses": 1140},
-        {"title": "Elevator Rides", "url": "https://cses.fi/problemset/task/1653", "cses": 1653},
-        {"title": "Counting Tilings", "url": "https://cses.fi/problemset/task/2181", "cses": 2181},
-        {"title": "Counting Numbers", "url": "https://cses.fi/problemset/task/2220", "cses": 2220},
-        {"title": "Increasing Subsequence II", "url": "https://cses.fi/problemset/task/1748", "cses": 1748}
+        {"title": "Two Sets II", "url": "https://cses.fi/problemset/task/1093", "cses": 1093, "problem": "cses-two-sets-ii"},
+        {"title": "Mountain Range", "url": "https://cses.fi/problemset/task/3314", "cses": 3314, "problem": "cses-mountain-range"},
+        {"title": "Increasing Subsequence", "url": "https://cses.fi/problemset/task/1145", "cses": 1145, "problem": "cses-increasing-subsequence"},
+        {"title": "Projects", "url": "https://cses.fi/problemset/task/1140", "cses": 1140, "problem": "cses-projects"},
+        {"title": "Elevator Rides", "url": "https://cses.fi/problemset/task/1653", "cses": 1653, "problem": "cses-elevator-rides"},
+        {"title": "Counting Tilings", "url": "https://cses.fi/problemset/task/2181", "cses": 2181, "problem": "cses-counting-tilings"},
+        {"title": "Counting Numbers", "url": "https://cses.fi/problemset/task/2220", "cses": 2220, "problem": "cses-counting-numbers"},
+        {"title": "Increasing Subsequence II", "url": "https://cses.fi/problemset/task/1748", "cses": 1748, "problem": "cses-increasing-subsequence-ii"}
       ]
     },
     {

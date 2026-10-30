@@ -1,0 +1,39 @@
+{
+  "id": "cses-projects",
+  "title": "Projects",
+  "number": 67,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "dynamic-programming",
+    "binary-search",
+    "intervals"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1140
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Sort the projects by their last day. Let best[k] be the most money using only the first k projects in this order.",
+    "Project k is either skipped (best[k − 1]) or taken: then every other taken project must end before its first day.",
+    "The projects that end before day aₖ form a prefix of the sorted order; binary search its length j. best[k] = max(best[k − 1], pₖ + best[j]), in 64-bit."
+  ],
+  "notes": []
+}

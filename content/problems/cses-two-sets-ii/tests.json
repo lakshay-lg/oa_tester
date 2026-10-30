@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "7\n",
+      "output": "4\n",
+      "explanation": "{1, 3, 4, 6} and {2, 5, 7}; {1, 2, 5, 6} and {3, 4, 7}; {1, 2, 4, 7} and {3, 5, 6}; {1, 6, 7} and {2, 3, 4, 5}."
+    },
+    { "id": "one", "kind": "edge", "title": "n = 1", "input": "1\n", "output": "0\n" },
+    {
+      "id": "three",
+      "kind": "edge",
+      "title": "n = 3",
+      "input": "3\n",
+      "output": "1\n",
+      "explanation": "{1, 2} and {3}."
+    },
+    { "id": "four", "kind": "edge", "title": "n = 4", "input": "4\n", "output": "1\n" },
+    { "id": "odd-total", "kind": "edge", "title": "Odd total", "input": "5\n", "output": "0\n" }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random n up to 16",
+      "generator": "random",
+      "params": { "n": 16, "nMin": 1 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["0\n", "0\n", "0\n", "4\n", "62\n", "0\n", "0\n", "7\n"]
+    },
+    {
+      "id": "stress-max",
+      "kind": "stress",
+      "title": "n = 500",
+      "generator": "random",
+      "params": { "n": 500 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["71857061\n"]
+    },
+    {
+      "id": "stress-499",
+      "kind": "stress",
+      "title": "n = 499",
+      "generator": "random",
+      "params": { "n": 499 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["608650075\n"]
+    },
+    {
+      "id": "stress-odd",
+      "kind": "stress",
+      "title": "n = 498, odd total",
+      "generator": "random",
+      "params": { "n": 498 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["0\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [64, 128, 256, 500],
+    "seed": 1,
+    "expected": ["454622296\n", "381523124\n", "817725356\n", "71857061\n"]
+  }
+}

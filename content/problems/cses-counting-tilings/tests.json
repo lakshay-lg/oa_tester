@@ -1,0 +1,69 @@
+{
+  "cases": [
+    { "id": "ex1", "kind": "example", "title": "Sample", "input": "4 7\n", "output": "781\n" },
+    { "id": "one", "kind": "edge", "title": "1 × 1: no tiling", "input": "1 1\n", "output": "0\n" },
+    { "id": "domino", "kind": "edge", "title": "1 × 2", "input": "1 2\n", "output": "1\n" },
+    { "id": "square", "kind": "edge", "title": "2 × 2", "input": "2 2\n", "output": "2\n" },
+    { "id": "odd", "kind": "edge", "title": "Odd number of cells", "input": "3 3\n", "output": "0\n" },
+    { "id": "row", "kind": "edge", "title": "A single row", "input": "1 1000\n", "output": "1\n" },
+    { "id": "fibonacci", "kind": "edge", "title": "2 × 10", "input": "2 10\n", "output": "89\n" }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random boards up to 4 × 6",
+      "generator": "random",
+      "params": { "n": 4, "m": 6 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["1\n", "95\n", "11\n", "1\n", "0\n", "8\n", "13\n", "1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "Random boards from 5 × 5 to 6 × 6",
+      "generator": "random",
+      "params": { "n": 6, "nMin": 5, "m": 6, "mMin": 5 },
+      "seeds": [1, 2],
+      "expected": ["1183\n", "1183\n"]
+    },
+    {
+      "id": "stress-max",
+      "kind": "stress",
+      "title": "10 × 1000",
+      "generator": "fixed",
+      "params": { "n": 10, "m": 1000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["789797918\n"]
+    },
+    {
+      "id": "stress-odd",
+      "kind": "stress",
+      "title": "9 × 999: odd area",
+      "generator": "fixed",
+      "params": { "n": 9, "m": 999 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["0\n"]
+    },
+    {
+      "id": "stress-999",
+      "kind": "stress",
+      "title": "10 × 999",
+      "generator": "fixed",
+      "params": { "n": 10, "m": 999 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["709630856\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "fixed",
+    "params": { "n": 10 },
+    "sizeParam": "m",
+    "sizes": [125, 250, 500, 1000],
+    "seed": 1,
+    "expected": ["852224802\n", "858659093\n", "449662393\n", "789797918\n"]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "4 10\n4 8 6 1\n",
+      "output": "2\n",
+      "explanation": "For example 4 + 6 in one ride and 8 + 1 in the other."
+    },
+    { "id": "one", "kind": "edge", "title": "One person", "input": "1 5\n5\n", "output": "1\n" },
+    {
+      "id": "all-fit",
+      "kind": "edge",
+      "title": "Everyone fits in one ride",
+      "input": "3 100\n10 20 30\n",
+      "output": "1\n"
+    },
+    {
+      "id": "each-alone",
+      "kind": "edge",
+      "title": "Nobody can share",
+      "input": "3 10\n6 7 8\n",
+      "output": "3\n"
+    },
+    {
+      "id": "threes",
+      "kind": "edge",
+      "title": "Three people per ride",
+      "input": "6 9\n3 3 3 3 3 3\n",
+      "output": "2\n",
+      "note": "pairing people two by two needs 3 rides"
+    },
+    {
+      "id": "big",
+      "kind": "edge",
+      "title": "Sum over 32 bits",
+      "input": "2 1000000000\n1000000000 1000000000\n",
+      "output": "2\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 1, "xMax": 20 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "expected": ["7\n", "2\n", "4\n", "2\n", "3\n", "1\n", "1\n", "2\n", "3\n", "2\n"]
+    },
+    {
+      "id": "random-thirds",
+      "kind": "random",
+      "title": "Random small, two to four people per ride",
+      "generator": "random",
+      "params": { "n": 8, "nMin": 6, "x": 100, "wMin": 20, "wMax": 40 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["3\n", "2\n", "2\n", "3\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 20, random",
+      "generator": "random",
+      "params": { "n": 20 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["10\n"]
+    },
+    {
+      "id": "stress-light",
+      "kind": "stress",
+      "title": "n = 20, everyone fits at once",
+      "generator": "random",
+      "params": { "n": 20, "x": 1000000000, "wMax": 50000000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["1\n"]
+    },
+    {
+      "id": "stress-heavy",
+      "kind": "stress",
+      "title": "n = 20, nobody can share",
+      "generator": "random",
+      "params": { "n": 20, "x": 1000000000, "wMin": 500000001 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["20\n"]
+    },
+    {
+      "id": "stress-mixed",
+      "kind": "stress",
+      "title": "n = 20, mixed weights",
+      "generator": "random",
+      "params": { "n": 20, "x": 1000000000, "wMin": 100000000, "wMax": 400000000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["5\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": { "x": 1000000000, "wMin": 100000000, "wMax": 400000000 },
+    "sizeParam": "n",
+    "sizes": [14, 16, 18, 20],
+    "seed": 1,
+    "expected": ["4\n", "4\n", "5\n", "5\n"]
+  }
+}

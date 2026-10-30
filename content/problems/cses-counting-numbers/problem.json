@@ -1,0 +1,39 @@
+{
+  "id": "cses-counting-numbers",
+  "title": "Counting Numbers",
+  "number": 70,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "dynamic-programming",
+    "digit-dp",
+    "math"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Dynamic Programming",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2220
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(log b)",
+    "space": "O(log b)"
+  },
+  "hints": [
+    "Count f(N), the valid numbers in [0, N]. The answer is f(b) − f(a − 1), with f(−1) = 0.",
+    "Numbers with fewer digits than N are easy: with k digits there are 9^k of them (first digit 1–9, then each digit any of the 9 that differ from the previous one). Add 1 for the number 0.",
+    "For numbers with as many digits as N, walk N's digits from the left. At each position count the smaller digits that differ from the previous digit; each is followed by 9 choices per remaining position. Stop as soon as N itself repeats a digit."
+  ],
+  "notes": []
+}

@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "3\n2 1 3\n",
+      "output": "5\n",
+      "explanation": "[2], [1], [3], [2, 3] and [1, 3]."
+    },
+    { "id": "one", "kind": "edge", "title": "One value", "input": "1\n5\n", "output": "1\n" },
+    { "id": "equal", "kind": "edge", "title": "All equal", "input": "4\n7 7 7 7\n", "output": "4\n" },
+    {
+      "id": "increasing",
+      "kind": "edge",
+      "title": "Increasing",
+      "input": "5\n1 2 3 4 5\n",
+      "output": "31\n"
+    },
+    {
+      "id": "decreasing",
+      "kind": "edge",
+      "title": "Decreasing",
+      "input": "4\n4 3 2 1\n",
+      "output": "4\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "random",
+      "params": { "n": 12, "nMin": 1, "hi": 5 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3\n", "100\n", "30\n", "39\n", "69\n", "1\n", "4\n", "60\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = 2000",
+      "generator": "random",
+      "params": { "n": 2000, "hi": 1000 },
+      "seeds": [1, 2],
+      "expected": ["45017448\n", "279020069\n"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = 2·10⁵",
+      "generator": "random",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["111705857\n"]
+    },
+    {
+      "id": "stress-increasing",
+      "kind": "stress",
+      "title": "n = 2·10⁵, increasing",
+      "generator": "sorted",
+      "params": { "n": 200000, "order": "inc" },
+      "seeds": [1],
+      "brute": false,
+      "note": "2ⁿ − 1 modulo 10⁹ + 7",
+      "expected": ["175895281\n"]
+    },
+    {
+      "id": "stress-equal",
+      "kind": "stress",
+      "title": "n = 2·10⁵, all equal",
+      "generator": "sorted",
+      "params": { "n": 200000, "order": "same" },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["200000\n"]
+    },
+    {
+      "id": "stress-small-values",
+      "kind": "stress",
+      "title": "n = 2·10⁵, values up to 100",
+      "generator": "random",
+      "params": { "n": 200000, "hi": 100 },
+      "seeds": [1],
+      "brute": false,
+      "expected": ["414983126\n"]
+    }
+  ],
+  "scaling": {
+    "generator": "random",
+    "params": {},
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expected": ["764261770\n", "70421014\n", "125351216\n", "94581665\n"]
+  }
+}
