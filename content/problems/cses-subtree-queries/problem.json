@@ -1,0 +1,41 @@
+{
+  "id": "cses-subtree-queries",
+  "title": "Subtree Queries",
+  "number": 142,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "euler-tour",
+    "fenwick-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1137
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Summing a subtree node by node is O(n) per question.",
+    "List the nodes in DFS preorder (an Euler tour). Every subtree is then one contiguous block: it starts at the node and has size(node) entries.",
+    "Put the values in a Fenwick tree in preorder: a change is a point update, a subtree sum is a range sum. Sums reach 2·10¹⁴: 64-bit."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

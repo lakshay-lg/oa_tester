@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n1 1 3 3\n4 5\n2 5\n1 4\n",
+      "output": "3\n1\n1\n"
+    },
+    {
+      "id": "self",
+      "kind": "edge",
+      "title": "The same employee twice, and an employee above the other",
+      "input": "3 3\n1 2\n3 3\n3 1\n2 3\n",
+      "output": "3\n1\n2\n"
+    },
+    {
+      "id": "single",
+      "kind": "edge",
+      "title": "Only the director",
+      "input": "1 1\n\n1 1\n",
+      "output": "1\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1, "q": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["4\n4\n1\n1\n7\n1\n1\n1\n1\n4\n", "3\n2\n2\n4\n1\n1\n2\n3\n1\n1\n", "7\n2\n2\n1\n1\n5\n2\n4\n2\n2\n", "1\n1\n2\n2\n2\n2\n1\n1\n1\n1\n", "1\n1\n2\n2\n2\n1\n2\n2\n2\n1\n", "1\n1\n1\n1\n3\n4\n1\n9\n1\n1\n", "1\n1\n1\n1\n1\n1\n1\n1\n7\n3\n", "1\n1\n1\n1\n2\n6\n2\n1\n2\n2\n"]
+    },
+    {
+      "id": "random-small-deep",
+      "kind": "random",
+      "title": "Random small, long and thin",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1, "q": 10, "w": 2 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["2\n1\n1\n2\n1\n4\n1\n1\n2\n2\n", "1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n", "2\n3\n1\n1\n2\n2\n2\n3\n2\n2\n", "1\n1\n1\n6\n3\n7\n3\n1\n1\n1\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000",
+      "generator": "tree",
+      "params": { "n": 1000, "q": 1000, "w": 10 },
+      "seeds": [1, 2],
+      "expectedHash": ["b354de77c90e90b205c732d38a54b9dd58cad3c88fa9d684d1fb3796275f8673", "956046e85a329580ad5ce620bf4dc711b45df567680c999b7a4a2e263e9fe938"],
+      "expectedPreview": ["629 584 283 112 1 283 55 55 165 552 55 524 55 685 337 777 224 238 773 208 406 859 167 247 404 933 56 749 167 55 214 419 396 67 174 553 84 583 552 954 165 654 45…", "502 181 174 685 801 352 7 801 216 151 352 410 366 199 125 7 463 366 268 79 217 217 626 188 7 132 295 161 190 181 7 181 323 217 959 15 7 7 217 59 267 7 217 366 1…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, random tree",
+      "generator": "tree",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["c47c367da2d15225fe7fa65e4dfdb97567974b5b3ad81735bbd1fe27655a56ab"],
+      "expectedPreview": ["4544 1 2508 1 3327 2508 1 5236 1 2508 1 3327 4388 3327 4388 4388 1 1 75 1584 2508 2508 1 2508 1 1 75 1 2508 3327 3327 3327 2508 1 2508 1 1 1 1 2508 2508 3327 75…"]
+    },
+    {
+      "id": "stress-deep",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, a 5000-node spine",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "deep" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["ca8085f81a9b35d61318712bf90d7189bda79b3bff0dc2d31c20f51b28b48c53"],
+      "expectedPreview": ["12185 8527 14680 166332 52113 12015 133194 60725 81181 177015 166895 36825 33959 40415 51453 6118 70786 95449 188266 1899 47439 19345 95476 56173 31316 33211 25…"]
+    },
+    {
+      "id": "stress-brooms",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, chains of 2500 from one node",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "brooms" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["11374562834781badb1f4658a78843afcadde8501ffd383e0789b01ab1650b3d"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 147592 1 1 1 1 1 1 1 1 1 1…"]
+    },
+    {
+      "id": "stress-star",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, a star",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "star" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["85ffbf2b7ae41a995efdeb6adab583976c346cd752e8e86ffe93ca070fe2396b"],
+      "expectedPreview": ["1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 …"]
+    },
+    {
+      "id": "stress-path",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, one chain of 2·10⁵ levels",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "path" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["32332603954b487f052ab2da665dd654211a77c4049eef59c55c058616f34ede"],
+      "expectedPreview": ["6047 54007 14413 61687 142431 23181 20361 14152 70571 61317 13382 156940 97750 70819 17503 103905 183033 186726 175751 162117 47073 104826 49908 66958 1479 2556…"]
+    }
+  ],
+  "scaling": {
+    "generator": "tree",
+    "params": { "shape": "path" },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["e3a8be16e878fdd99824a7e6dbf92dcd93d0dfee1235d122545722fc5748d5a1", "460ca60cda0c504748fb0cadb07d84d0281424ef50e5085b859cc1d8e4e71584", "86fd34510bce0bd99a55c8cd43bb2f830bc80a2511d5e52783016ad05ed6a857", "afd1525b02b912336c2601bdaae4b60fdfbad882a9db5e86a698f37a8fdae2d8"],
+    "expectedPreview": ["8627 8304 889 10423 18898 2152 782 1412 6724 13490 3674 3602 15238 4742 8222 19208 2357 8557 6930 13685 13489 15448 15918 6424 7596 3370 329 16489 12935 712 921…", "17253 16608 1777 20845 37795 4303 1563 2823 13447 26980 7347 7204 30476 9484 16443 38415 4713 17113 13859 27369 26978 30896 31836 12848 15191 6739 657 32978 258…", "34506 33215 3554 41689 75590 8606 3125 5645 26894 53959 14694 14408 60952 18967 32885 76830 9426 34226 27718 54737 53956 61791 63671 25696 30382 13478 1314 6595…", "69012 66429 7107 83377 151180 17212 6250 11289 53788 107917 29387 28816 121904 37934 65770 153659 18852 68451 55436 109473 107911 123582 127342 51392 60764 2695…"]
+  }
+}

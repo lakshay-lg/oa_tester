@@ -1,0 +1,41 @@
+{
+  "id": "cses-counting-paths",
+  "title": "Counting Paths",
+  "number": 141,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "trees",
+    "lowest-common-ancestor",
+    "prefix-sums"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1136
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + m) log n)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "Marking every node of every path is O(n·m) in the worst case.",
+    "Use a difference trick on the tree: if each node stores a value and the final count is the sum over its subtree, then a path a–b is \"+1 at a, +1 at b, −1 at lca(a, b), −1 at the parent of the LCA\".",
+    "After all m paths, sum the values bottom-up (reverse BFS order): each node's subtree sum is how many paths pass through it."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

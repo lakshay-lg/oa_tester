@@ -1,0 +1,41 @@
+{
+  "id": "cses-distance-queries",
+  "title": "Distance Queries",
+  "number": 140,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "binary-lifting",
+    "lowest-common-ancestor"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1135
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "A BFS per question is O(n) each: too slow for 2·10⁵ questions.",
+    "Root the tree anywhere. The path from a to b goes up to their lowest common ancestor and down again.",
+    "So the distance is depth(a) + depth(b) − 2·depth(lca(a, b)), with the LCA from binary lifting."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cses-company-queries-ii",
+  "title": "Company Queries II",
+  "number": 139,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "binary-lifting",
+    "lowest-common-ancestor"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1688
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n log n)"
+  },
+  "hints": [
+    "The lowest common boss is the lowest common ancestor (LCA) of the two employees in the hierarchy.",
+    "With depths and binary lifting (up[j][v] = 2ʲ levels above v), first lift the deeper employee to the other's depth.",
+    "If they now coincide, that is the answer. Otherwise lift both by every power of two (largest first) that keeps them apart; their boss is then the answer."
+  ],
+  "notes": []
+}

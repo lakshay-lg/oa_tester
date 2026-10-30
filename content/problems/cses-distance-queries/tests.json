@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "title": "Sample",
+      "input": "5 3\n1 2\n1 3\n3 4\n3 5\n1 3\n2 5\n1 4\n",
+      "output": "1\n3\n2\n"
+    },
+    { "id": "single", "kind": "edge", "title": "One node", "input": "1 1\n1 1\n", "output": "0\n" },
+    {
+      "id": "same",
+      "kind": "edge",
+      "title": "A node and itself, and a node and its ancestor",
+      "input": "4 2\n1 2\n2 3\n3 4\n4 4\n4 1\n",
+      "output": "0\n3\n"
+    }
+  ],
+  "generated": [
+    {
+      "id": "random-small",
+      "kind": "random",
+      "title": "Random small",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1, "q": 10 },
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "expected": ["3\n5\n2\n4\n1\n3\n2\n3\n4\n2\n", "1\n0\n1\n2\n2\n3\n1\n0\n1\n3\n", "0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n", "2\n0\n1\n3\n3\n2\n2\n2\n2\n0\n", "1\n4\n4\n4\n4\n5\n3\n3\n1\n3\n", "3\n5\n1\n3\n2\n5\n4\n3\n4\n3\n", "2\n2\n1\n2\n1\n1\n0\n1\n1\n3\n", "2\n3\n2\n2\n5\n1\n3\n3\n3\n3\n"]
+    },
+    {
+      "id": "random-small-deep",
+      "kind": "random",
+      "title": "Random small, long and thin",
+      "generator": "tree",
+      "params": { "n": 10, "nMin": 1, "q": 10, "w": 2 },
+      "seeds": [1, 2, 3, 4],
+      "expected": ["0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n", "2\n2\n0\n0\n2\n2\n2\n1\n2\n1\n", "0\n1\n4\n0\n4\n6\n0\n2\n5\n1\n", "1\n1\n2\n2\n2\n3\n2\n2\n3\n3\n"]
+    },
+    {
+      "id": "random-mid",
+      "kind": "random",
+      "title": "n = q = 1000",
+      "generator": "tree",
+      "params": { "n": 1000, "q": 1000, "w": 10 },
+      "seeds": [1, 2],
+      "expectedHash": ["1e25187f71320e9e5b0e22eb410ac82d298eb5711e146cef9a69a5d0e938f603", "da5623c1bd9072cdcb13b0894f0dc89460a669fc9e535f4f3f75e030568eda04"],
+      "expectedPreview": ["73 87 75 22 27 40 110 48 78 33 14 72 28 38 74 29 61 122 6 142 158 13 65 70 93 90 58 76 96 21 108 8 107 31 55 46 55 123 53 116 20 127 5 78 34 37 54 25 104 151 16…", "49 17 179 43 115 33 119 127 5 61 41 86 66 76 65 13 119 118 110 91 49 44 29 113 111 61 5 41 176 64 171 136 22 102 40 53 63 76 16 49 78 45 63 124 18 5 122 86 35 6…"]
+    },
+    {
+      "id": "stress-random",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, random tree",
+      "generator": "tree",
+      "params": { "n": 200000 },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["6056594df1ce05fdb72f51cc35eb2037f0153578557e127cadfd497c80033bca"],
+      "expectedPreview": ["19 19 20 19 19 19 15 15 26 22 20 17 27 28 13 27 24 30 17 16 14 28 19 23 22 24 21 19 18 25 18 29 18 20 18 21 18 17 22 25 29 22 22 23 17 27 24 16 17 20 23 12 16 2…"]
+    },
+    {
+      "id": "stress-deep",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, a 5000-node spine",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "deep" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["2108ae609b7dd654ab163f203885a48686fcc5486acd7d5ef84d5a59599c491d"],
+      "expectedPreview": ["3434 1491 3669 1959 232 225 99 4295 2011 3504 1376 2989 4734 2182 3321 63 4198 2606 666 1721 870 1924 2521 3721 1719 871 1557 2255 159 1994 2550 1203 1262 2438 …"]
+    },
+    {
+      "id": "stress-brooms",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, chains of 2500 from one node",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "brooms" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["81339b50e99b3c5b7188bc001bf40c2c472f5ee601d93d5b9226d6b099ccce21"],
+      "expectedPreview": ["4804 1911 3977 1336 2534 1698 4162 2828 3354 611 1004 3164 661 2555 2473 3604 1552 2055 2669 2311 1639 3206 1670 3895 3654 2188 3584 1255 2838 1777 951 3810 765…"]
+    },
+    {
+      "id": "stress-star",
+      "kind": "stress",
+      "title": "n = q = 2·10⁵, a star",
+      "generator": "tree",
+      "params": { "n": 200000, "shape": "star" },
+      "seeds": [1],
+      "brute": false,
+      "expectedHash": ["cf34274e5ebb93a0a1bacd48dc32e25c3455bc673a94200eae9681dc16f73cae"],
+      "expectedPreview": ["2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 …"]
+    }
+  ],
+  "scaling": {
+    "generator": "tree",
+    "params": { "shape": "deep" },
+    "sizeParam": "n",
+    "sizes": [25000, 50000, 100000, 200000],
+    "seed": 1,
+    "expectedHash": ["09133a27aa08c5c13d613d61fe493b812b087f4c0811a9aab5fd2d8efd2cc6ca", "b69a82e0b9f71f8c4e13794edaeb1e4ff5596c4be30d5cab96e922856df74b83", "c1ccfbb81e2b12a3c3225c2933bb70ffc856c353304ed9476334a0da2158008b", "7967ad58922e47d49f55953aea7ecf2432b696a092d6d4612e137081a753b578"],
+    "expectedPreview": ["594 850 129 930 1008 3170 1289 2194 2734 1109 293 1114 2084 402 2555 4368 156 2079 1134 228 3126 3385 1193 1303 758 183 2137 226 1368 44 3755 757 1493 394 200 2…", "1580 550 3185 2067 3508 2821 1999 4172 412 2147 1089 2005 2770 1254 1062 639 267 2540 2256 756 1173 1524 3316 1615 1821 954 2315 758 2275 4753 1936 3013 929 286…", "1258 1709 3759 1448 1678 2431 819 399 1538 2411 1626 3846 2575 550 258 786 1015 1696 823 3769 166 862 714 1640 2151 3591 349 1645 528 3701 1222 1396 142 1287 96…", "172 1134 1817 1655 1539 3011 606 729 855 3426 1981 862 3467 1562 1513 658 3906 1745 187 1601 1865 581 297 1126 1535 871 1161 1692 2165 1607 1668 1082 3296 593 5…"]
+  }
+}

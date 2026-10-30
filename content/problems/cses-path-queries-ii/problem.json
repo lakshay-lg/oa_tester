@@ -1,0 +1,41 @@
+{
+  "id": "cses-path-queries-ii",
+  "title": "Path Queries II",
+  "number": 144,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "hard",
+  "topics": [
+    "trees",
+    "heavy-light-decomposition",
+    "segment-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 2134
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O(n + q log² n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "The path between a and b is arbitrary, so a single preorder block does not describe it. Walking it is O(n) per question.",
+    "Heavy-light decomposition: from every node, continue to the child with the largest subtree. These heavy chains cover the tree, any root path crosses O(log n) of them, and each chain can be laid out contiguously.",
+    "Put the values in a max segment tree in chain order. A path question jumps chain by chain (always moving the one whose chain head is deeper) and takes the maximum over each contiguous piece."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

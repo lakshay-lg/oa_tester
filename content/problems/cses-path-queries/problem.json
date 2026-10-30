@@ -1,0 +1,41 @@
+{
+  "id": "cses-path-queries",
+  "title": "Path Queries",
+  "number": 143,
+  "type": "coding",
+  "mode": "stdio",
+  "difficulty": "medium",
+  "topics": [
+    "trees",
+    "euler-tour",
+    "fenwick-tree"
+  ],
+  "companies": [],
+  "source": "CSES Problem Set · Tree Algorithms",
+  "added": "2026-10-29",
+  "languages": [
+    "cpp"
+  ],
+  "cses": {
+    "task": 1138
+  },
+  "limits": {
+    "timeMs": 1000,
+    "memoryMB": 512
+  },
+  "checker": {
+    "type": "tokens"
+  },
+  "complexity": {
+    "time": "O((n + q) log n)",
+    "space": "O(n)"
+  },
+  "hints": [
+    "Walking from s up to the root is O(depth) per question.",
+    "Turn it around: a node's value appears in the root-path sum of every node in its subtree. In DFS preorder that subtree is one contiguous block.",
+    "So keep a Fenwick tree over preorder positions with range additions: changing value(s) by d adds d to s's block, and the root-path sum of s is the point value at tin[s]."
+  ],
+  "notes": [
+    "Every tree in the tests has a diameter of at most about 5000, so a recursive DFS from any node stays within this browser's stack (about 10⁴ nested calls). CSES's own tests include paths of 2·10⁵ nodes; check there too, or traverse iteratively."
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "version": "85fc849ce0e8",
+ "version": "aa678aac048f",
  "problems": [
   {
    "id": "palindrome-transformation",
@@ -3545,6 +3545,162 @@
    "sheets": [
     "cses"
    ]
+  },
+  {
+   "id": "cses-company-queries-ii",
+   "number": 139,
+   "title": "Company Queries II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "binary-lifting",
+    "lowest-common-ancestor"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1688,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-distance-queries",
+   "number": 140,
+   "title": "Distance Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "binary-lifting",
+    "lowest-common-ancestor"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1135,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-counting-paths",
+   "number": 141,
+   "title": "Counting Paths",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "trees",
+    "lowest-common-ancestor",
+    "prefix-sums"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1136,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-subtree-queries",
+   "number": 142,
+   "title": "Subtree Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "euler-tour",
+    "fenwick-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1137,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-path-queries",
+   "number": 143,
+   "title": "Path Queries",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "medium",
+   "topics": [
+    "trees",
+    "euler-tour",
+    "fenwick-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 1138,
+   "sheets": [
+    "cses"
+   ]
+  },
+  {
+   "id": "cses-path-queries-ii",
+   "number": 144,
+   "title": "Path Queries II",
+   "type": "coding",
+   "mode": "stdio",
+   "difficulty": "hard",
+   "topics": [
+    "trees",
+    "heavy-light-decomposition",
+    "segment-tree"
+   ],
+   "companies": [],
+   "source": "CSES Problem Set · Tree Algorithms",
+   "added": "2026-10-29",
+   "languages": [
+    "cpp"
+   ],
+   "files": [
+    "editorial.md"
+   ],
+   "cses": 2134,
+   "sheets": [
+    "cses"
+   ]
   }
  ],
  "mcq": [
@@ -4493,7 +4649,7 @@
      "id": "tree-algorithms",
      "title": "Tree Algorithms",
      "count": 16,
-     "built": 6,
+     "built": 12,
      "items": [
       {
        "title": "Subordinates",
@@ -4534,37 +4690,37 @@
       {
        "title": "Company Queries II",
        "url": "https://cses.fi/problemset/task/1688",
-       "problem": null,
+       "problem": "cses-company-queries-ii",
        "cses": 1688
       },
       {
        "title": "Distance Queries",
        "url": "https://cses.fi/problemset/task/1135",
-       "problem": null,
+       "problem": "cses-distance-queries",
        "cses": 1135
       },
       {
        "title": "Counting Paths",
        "url": "https://cses.fi/problemset/task/1136",
-       "problem": null,
+       "problem": "cses-counting-paths",
        "cses": 1136
       },
       {
        "title": "Subtree Queries",
        "url": "https://cses.fi/problemset/task/1137",
-       "problem": null,
+       "problem": "cses-subtree-queries",
        "cses": 1137
       },
       {
        "title": "Path Queries",
        "url": "https://cses.fi/problemset/task/1138",
-       "problem": null,
+       "problem": "cses-path-queries",
        "cses": 1138
       },
       {
        "title": "Path Queries II",
        "url": "https://cses.fi/problemset/task/2134",
-       "problem": null,
+       "problem": "cses-path-queries-ii",
        "cses": 2134
       },
       {
@@ -5211,7 +5367,7 @@
     }
    ],
    "count": 231,
-   "built": 125
+   "built": 131
   }
  ],
  "companies": [
@@ -5265,19 +5421,27 @@
   },
   {
    "id": "segment-tree",
-   "count": 13
+   "count": 14
+  },
+  {
+   "id": "fenwick-tree",
+   "count": 12
+  },
+  {
+   "id": "prefix-sums",
+   "count": 12
+  },
+  {
+   "id": "trees",
+   "count": 12
   },
   {
    "id": "binary-search",
    "count": 11
   },
   {
-   "id": "prefix-sums",
-   "count": 11
-  },
-  {
-   "id": "fenwick-tree",
-   "count": 10
+   "id": "binary-lifting",
+   "count": 9
   },
   {
    "id": "hashing",
@@ -5293,10 +5457,6 @@
   },
   {
    "id": "bfs",
-   "count": 7
-  },
-  {
-   "id": "binary-lifting",
    "count": 7
   },
   {
@@ -5320,11 +5480,11 @@
    "count": 6
   },
   {
-   "id": "trees",
-   "count": 6
+   "id": "dfs",
+   "count": 5
   },
   {
-   "id": "dfs",
+   "id": "euler-tour",
    "count": 5
   },
   {
@@ -5380,11 +5540,11 @@
    "count": 3
   },
   {
-   "id": "euler-tour",
+   "id": "functional-graphs",
    "count": 3
   },
   {
-   "id": "functional-graphs",
+   "id": "lowest-common-ancestor",
    "count": 3
   },
   {
@@ -5469,6 +5629,10 @@
   },
   {
    "id": "group-by",
+   "count": 1
+  },
+  {
+   "id": "heavy-light-decomposition",
    "count": 1
   },
   {

@@ -1,0 +1,46 @@
+import sys
+
+def rooted(n, pairs):
+    """parent and depth arrays for the tree rooted at node 1 (parent[1] = 0)."""
+    adj = [[] for _ in range(n + 1)]
+    for a, b in pairs:
+        adj[a].append(b)
+        adj[b].append(a)
+    parent = [0] * (n + 1)
+    depth = [0] * (n + 1)
+    seen = [False] * (n + 1)
+    seen[1] = True
+    order = [1]
+    for v in order:
+        for u in adj[v]:
+            if not seen[u]:
+                seen[u] = True
+                parent[u] = v
+                depth[u] = depth[v] + 1
+                order.append(u)
+    return parent, depth
+
+def path(parent, depth, a, b):
+    """the nodes on the path from a to b."""
+    left, right = [], []
+    while depth[a] > depth[b]:
+        left.append(a)
+        a = parent[a]
+    while depth[b] > depth[a]:
+        right.append(b)
+        b = parent[b]
+    while a != b:
+        left.append(a)
+        right.append(b)
+        a, b = parent[a], parent[b]
+    return left + [a] + right[::-1]
+
+data = sys.stdin.read().split()
+n, m = int(data[0]), int(data[1])
+parent, depth = rooted(n, [(int(data[2 + 2 * i]), int(data[3 + 2 * i])) for i in range(n - 1)])
+count = [0] * (n + 1)
+for i in range(m):
+    a, b = int(data[2 * n + 2 * i]), int(data[2 * n + 1 + 2 * i])
+    for v in path(parent, depth, a, b):
+        count[v] += 1
+print(' '.join(map(str, count[1:])))
