@@ -1,18 +1,26 @@
 # OA Arena
 
-A practice site for online-assessment questions that are not on LeetCode, or are behind a paywall there:
-coding problems, SQL questions, MCQs and full mock OAs collected from real tests. It is a static site on
-GitHub Pages, and the judge runs in your browser tab.
+Practice coding and SQL problems in the browser, run your own test cases and see how execution time grows with input size. Browse the [problem index](content/index.json), work through a practice sheet or take a timed mock assessment.
 
-- **Judge in the browser.** C++17 (clang 8 compiled to WebAssembly), Python 3.14 (Pyodide) and SQLite
-  (sql.js). Nothing is uploaded; the first C++ run downloads about 19 MB and Python about 14 MB, cached
-  afterwards.
-- **Real test suites.** Every problem has the source's examples, hand-written edge cases, random cases
-  cross-checked against a brute force, maximum-size stress tests, and inputs for a scaling probe.
-- **Realistic limits.** Each problem keeps the original judge's time and memory limits, adjusted for
-  WebAssembly and for slower devices. Verdicts: Accepted, Wrong answer, Time limit, Memory limit, Runtime
-  error, Compilation error. After an accepted submission the scaling probe fits your run times and names
-  the growth rate (O(n log n), O(n²), ...).
+[Run locally](#running-it-locally) · [Add a problem](#adding-problems) · [Inspect the validator](tools/arena.mjs)
+
+## How the judge checks a problem
+
+A fast solution can agree with a flawed example. OA Arena checks the reference answers before using them to grade submissions.
+
+| Stage | What gets checked |
+| --- | --- |
+| Reference solutions | The validator runs C++ and Python implementations on the same inputs and reports disagreements by test ID. |
+| Small cases | An independent brute-force implementation checks examples, edge cases and small random inputs. This catches errors shared by both optimized solutions. |
+| Stress tests | Maximum-size inputs help expose solutions that pass small examples but exceed the time limit. |
+| Scaling probe | After a submission passes, the judge measures runtime across increasing input sizes. The growth estimate is empirical and depends on the device. |
+
+To see a complete example, open [Palindrome Transformation](content/problems/palindrome-transformation/). To check that problem from the repository root, run `node tools/arena.mjs check palindrome-transformation` with Node.js 20+, `g++` and Python 3 installed.
+
+## Practice in the browser
+
+C++17 runs through Clang compiled to WebAssembly, Python runs through Pyodide, and SQL runs in SQLite via sql.js. Submissions stay in the browser. The first C++ run downloads about 19 MB and the first Python run about 14 MB. The browser caches both runtimes.
+
 - **Workspace.** CodeMirror editor with STL and standard-library suggestions, snippets, inline compile
   errors, optional vim keys; hints revealed one at a time; editorial and reference solutions behind a
   reveal; custom tests whose expected output comes from the reference; saved submissions.
@@ -35,8 +43,7 @@ Progress, drafts and submissions stay in your browser (export and import them in
 
 Open a Claude Code session on this repository, paste the prompt from the site's **Add content** page (the
 same text is in [`docs/agent-prompt.md`](docs/agent-prompt.md)), then describe what to add: paste a
-statement, attach screenshots, or describe it loosely. The agent picks the format, writes the statement,
-solutions, brute force and tests, runs the checks, and pushes. Details: [`CLAUDE.md`](CLAUDE.md) and
+statement, attach screenshots, or describe it loosely. The workflow guides Claude Code through writing the statement, reference solutions, brute-force checker and tests, then running validation and publishing the changes. Details: [`CLAUDE.md`](CLAUDE.md) and
 [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md).
 
 ## Running it locally
